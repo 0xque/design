@@ -1,0 +1,373 @@
+/* The site's one stylesheet: Tailwind, the design tokens, and the few things utilities can't express. */
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource/geist-mono/400.css";
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+
+:root {
+  color-scheme: dark;
+  /* two grounds that alternate down the landing page */
+  --black: #09090b;
+  --coal: #18181e;
+  /* surfaces */
+  --card: #212129;
+  --card-2: #2a2a34;
+  --line: rgba(255, 255, 255, .09);
+  --line-2: rgba(255, 255, 255, .18);
+  /* text */
+  --ink: #f4f4f5;
+  --dim: #b0b0ba;
+  --subtle: #96969f;
+  /* the logo's two colours */
+  --cyan: #3ecbf5;
+  --magenta: #ff4f9f;
+  /* the signed-in pages: time the rule counted */
+  --counted: #ffc857;
+
+  --sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Consolas, monospace;
+  --gut: clamp(20px, 5vw, 80px);
+
+  /* names the Bklit charts expect, all drawn from the tokens above */
+  --background: var(--card);
+  --foreground: var(--ink);
+  --muted: var(--card-2);
+  --muted-foreground: var(--dim);
+  --border: var(--line);
+  --popover: var(--card-2);
+  --popover-foreground: var(--ink);
+
+  --chart-1: var(--cyan);
+  --chart-2: var(--magenta);
+  --chart-3: var(--dim);
+  --chart-4: var(--subtle);
+  --chart-5: var(--ink);
+  --chart-positive: var(--cyan);
+  --chart-negative: var(--magenta);
+  --chart-background: var(--card);
+  --chart-foreground: var(--ink);
+  --chart-foreground-muted: var(--subtle);
+  --chart-line-primary: var(--cyan);
+  --chart-line-secondary: var(--magenta);
+  --chart-crosshair: var(--subtle);
+  --chart-grid: var(--line);
+  --chart-brush-border: var(--line);
+  --chart-tooltip-background: var(--card-2);
+  --chart-tooltip-foreground: var(--ink);
+  --chart-tooltip-muted: var(--dim);
+  --chart-marker-background: var(--card-2);
+  --chart-marker-border: var(--line-2);
+  --chart-marker-foreground: var(--ink);
+  --chart-label: var(--subtle);
+  --chart-scale-mix: var(--card);
+  --chart-scale-01: var(--line);
+  --chart-scale-02: color-mix(in oklab, var(--counted) 35%, var(--card));
+  --chart-scale-03: color-mix(in oklab, var(--counted) 55%, var(--card));
+  --chart-scale-04: color-mix(in oklab, var(--counted) 78%, var(--card));
+  --chart-scale-05: var(--counted);
+  --chart-scale-pattern-color: var(--black);
+  --chart-indicator-color: var(--ink);
+  --chart-indicator-secondary-color: var(--black);
+  --chart-marker-badge-background: var(--ink);
+  --chart-marker-badge-foreground: var(--black);
+  --chart-segment-background: rgba(255, 255, 255, .06);
+  --chart-segment-line: rgba(255, 255, 255, .25);
+}
+
+@theme inline {
+  --color-black: var(--black);
+  --color-coal: var(--coal);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-ink: var(--ink);
+  --color-dim: var(--dim);
+  --color-subtle: var(--subtle);
+  --color-cyan: var(--cyan);
+  --color-magenta: var(--magenta);
+  --color-counted: var(--counted);
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+  --shadow-lift: 0 0 0 1px var(--line), 0 30px 60px -28px rgba(0, 0, 0, .8);
+  --animate-nudge: nudge 1.8s ease-in-out infinite;
+  --animate-slide: slide 48s linear infinite;
+  --animate-fill: fill 7s linear forwards;
+
+  /* chart colours (from the Bklit install) */
+  --color-chart-line-primary: var(--chart-line-primary);
+  --color-chart-line-secondary: var(--chart-line-secondary);
+  --color-chart-brush-border: var(--chart-brush-border);
+  --color-chart-tooltip-background: var(--chart-tooltip-background);
+  --color-chart-tooltip-foreground: var(--chart-tooltip-foreground);
+  --color-chart-tooltip-muted: var(--chart-tooltip-muted);
+  --color-chart-scale-02: var(--chart-scale-02);
+  --color-chart-scale-03: var(--chart-scale-03);
+  --color-chart-scale-04: var(--chart-scale-04);
+  --color-chart-scale-05: var(--chart-scale-05);
+  --color-chart-segment-line: var(--chart-segment-line);
+  --color-chart-segment-background: var(--chart-segment-background);
+  --color-chart-marker-badge-foreground: var(--chart-marker-badge-foreground);
+  --color-chart-marker-badge-background: var(--chart-marker-badge-background);
+  --color-chart-indicator-secondary-color: var(--chart-indicator-secondary-color);
+  --color-chart-indicator-color: var(--chart-indicator-color);
+  --color-chart-scale-pattern-color: var(--chart-scale-pattern-color);
+  --chart-scale-05: var(--chart-scale-05);
+  --chart-scale-04: var(--chart-scale-04);
+  --chart-scale-03: var(--chart-scale-03);
+  --chart-scale-02: var(--chart-scale-02);
+  --color-chart-scale-01: var(--chart-scale-01);
+  --color-chart-scale-mix: var(--chart-scale-mix);
+  --color-chart-label: var(--chart-label);
+  --color-chart-marker-foreground: var(--chart-marker-foreground);
+  --color-chart-marker-border: var(--chart-marker-border);
+  --color-chart-marker-background: var(--chart-marker-background);
+  --chart-tooltip-muted: var(--chart-tooltip-muted);
+  --chart-tooltip-foreground: var(--chart-tooltip-foreground);
+  --chart-tooltip-background: var(--chart-tooltip-background);
+  --chart-brush-border: var(--chart-brush-border);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-crosshair: var(--chart-crosshair);
+  --chart-line-secondary: var(--chart-line-secondary);
+  --chart-line-primary: var(--chart-line-primary);
+  --color-chart-foreground-muted: var(--chart-foreground-muted);
+  --color-chart-foreground: var(--chart-foreground);
+  --color-chart-background: var(--chart-background);
+  --color-chart-negative: var(--chart-negative);
+  --color-chart-positive: var(--chart-positive);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+}
+
+@keyframes nudge { 50% { transform: translateY(4px); } }
+@keyframes slide { to { transform: translateX(calc(-100% / 3)); } }
+
+.tools-carousel {
+  --tools-gap: clamp(24px, 3vw, 44px);
+  --tools-fade: clamp(28px, 8vw, 112px);
+  container-type: inline-size;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 var(--tools-fade), #000 calc(100% - var(--tools-fade)), transparent);
+}
+
+.tools-track {
+  display: flex;
+  width: max-content;
+}
+
+@media (hover: hover) {
+  .tools-carousel:hover .tools-track {
+    animation-play-state: paused;
+  }
+}
+
+.tools-list {
+  display: flex;
+  /* Two copies must still cover the viewport at the end of each cycle. */
+  min-width: 50cqi;
+  justify-content: space-around;
+  gap: var(--tools-gap);
+  padding-inline: calc(var(--tools-gap) / 2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tools-carousel {
+    mask-image: none;
+  }
+
+  .tools-track {
+    width: auto;
+    animation: none;
+  }
+
+  .tools-list {
+    flex: 1;
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline: 20px;
+  }
+
+  .tools-list[aria-hidden="true"] {
+    display: none;
+  }
+}
+@keyframes fill { to { width: 100%; } }
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body { background: var(--black); color: var(--ink); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+}
+
+@layer components {
+  .hero-type-art { container-type: inline-size; }
+  .hero-type-word {
+    display: grid;
+    width: max-content;
+    margin-inline: auto;
+    color: var(--ink);
+    font-family: "Bricolage Grotesque", var(--sans);
+    font-size: clamp(2rem, 22cqi, 13rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -.045em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .hero-type-word > span {
+    grid-area: 1 / 1;
+    transform: translateX(var(--hero-type-rest));
+  }
+  .hero-type-upper { --hero-type-rest: -.016em; clip-path: inset(0 0 50%); color: var(--cyan); }
+  .hero-type-lower { --hero-type-rest: .016em; clip-path: inset(51% 0 0); color: var(--magenta); }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .hero-type-word > span {
+      transform: translateX(calc(var(--hero-type-rest) + var(--hero-pointer-shift, 0px)));
+      transition: transform 260ms cubic-bezier(.23, 1, .32, 1);
+    }
+  }
+
+  .section-nav-marker {
+    position: absolute;
+    bottom: 10px;
+    left: -10px;
+    width: 20px;
+    height: 5px;
+    pointer-events: none;
+  }
+  .section-nav-marker::before,
+  .section-nav-marker::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 2px;
+  }
+  .section-nav-marker::before {
+    top: 0;
+    left: 0;
+    background: var(--cyan);
+  }
+  .section-nav-marker::after {
+    bottom: 0;
+    right: 0;
+    background: var(--magenta);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .section-nav-marker {
+      transition: transform 220ms cubic-bezier(.23, 1, .32, 1);
+    }
+
+    .hero-mark-arrival {
+      animation: hero-mark-settle 520ms cubic-bezier(.23, 1, .32, 1) both;
+    }
+    .hero-mark-arrival-top { --hero-entry-x: -1.5px; }
+    .hero-mark-arrival-bottom { --hero-entry-x: 1.5px; }
+
+    .hero-headline-first,
+    .hero-headline-second {
+      animation: hero-headline-reveal 440ms cubic-bezier(.23, 1, .32, 1) both;
+    }
+    .hero-headline-first { --hero-entry-x: -14px; animation-delay: 160ms; }
+    .hero-headline-second { --hero-entry-x: 14px; animation-delay: 280ms; }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .hero-mark-row {
+      transform: translateX(var(--hero-pointer-shift, 0px));
+      transition: transform 320ms cubic-bezier(.23, 1, .32, 1);
+    }
+  }
+
+  .section-wave {
+    --wave-period: clamp(236px, 24vw, 336px);
+    --wave-tint: var(--cyan);
+    --wave-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 336 52' preserveAspectRatio='none'%3E%3Cpath d='M0 24C32 24 41 5 73 5S125 41 160 41 204 20 231 20 274 33 298 33C316 33 320 24 336 24V52H0Z'/%3E%3C/svg%3E");
+    position: absolute;
+    inset-inline: 0;
+    height: 56px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .section-wave[data-edge="bottom"] { bottom: -1px; }
+  .section-wave[data-edge="top"] {
+    top: -1px;
+    transform: scaleY(-1);
+    --wave-tint: var(--magenta);
+  }
+  .section-wave > span {
+    position: absolute;
+    inset-inline: calc(-1 * var(--wave-period));
+    bottom: 0;
+    height: 44px;
+    background: var(--wave-fill);
+    mask: var(--wave-tile) left bottom / var(--wave-period) 100% repeat-x;
+  }
+  .section-wave > span:first-child {
+    bottom: 10px;
+    height: 40px;
+    background: color-mix(in oklab, var(--wave-fill) 77%, var(--wave-tint));
+    mask-position: calc(var(--wave-period) * .38) bottom;
+    opacity: .45;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .section-wave > span { animation: wave-drift 15s linear -3s infinite; }
+    .section-wave > span:first-child {
+      animation-duration: 23s;
+      animation-delay: -8s;
+      animation-direction: reverse;
+    }
+  }
+}
+
+.footer-wordmark-reveal {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .footer-wordmark-reveal {
+    transition: opacity 420ms ease-out;
+  }
+
+  .footer-wordmark[data-revealing] .footer-wordmark-reveal {
+    opacity: 1;
+    transition-duration: 100ms;
+  }
+}
+
+@keyframes hero-mark-settle {
+  from { transform: translateX(var(--hero-entry-x)); }
+  to { transform: translateX(0); }
+}
+
+@keyframes hero-headline-reveal {
+  from { opacity: 0; transform: translateX(var(--hero-entry-x)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes wave-drift {
+  to { transform: translateX(var(--wave-period)); }
+}
+
+
+/* Starlight's shared reset layer comes after Tailwind's margin utilities
+   on the marketing page. Keep these shared wrappers explicitly centered. */
+.landing-wrap,
+.landing-head {
+  margin-inline: auto;
+}
+
+.landing-head {
+  margin-block-end: clamp(40px, 5vw, 64px);
+}
