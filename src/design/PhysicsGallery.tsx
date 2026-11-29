@@ -1,4 +1,5 @@
 "use client";
+import {useGalleryColor} from "./useGalleryTheme";
 import {useState} from "react";
 import type {ReactNode} from "react";
 import {InterruptibleCard,MorphToolbar,ProximityDock,ReactiveField,SpringPlayground,DEFAULT_SPRING,SPRING_PRESETS,type SpringConfig,type ToolbarMode} from "../library/PhysicsMotion";
@@ -22,7 +23,7 @@ function Knob({label,min,max,step=1,value,onChange,suffix=""}:{label:string;min:
 function MotionSettings({config,onChange}:{config:SpringConfig;onChange:(v:SpringConfig)=>void}){
  return <GallerySettings><div className="physics-options"><Knob label="Stiffness" min={60} max={420} value={config.stiffness} onChange={stiffness=>onChange({...config,stiffness})}/><Knob label="Damping" min={6} max={50} value={config.damping} onChange={damping=>onChange({...config,damping})}/><Knob label="Mass" min={.4} max={2} step={.1} value={config.mass} onChange={mass=>onChange({...config,mass})}/><button type="button" className="physics-small-button" onClick={()=>onChange(DEFAULT_SPRING)}>Reset</button></div></GallerySettings>
 }
-function Artwork(){return <svg viewBox="0 0 220 130" preserveAspectRatio="none" aria-hidden="true"><rect width="220" height="130" fill="#39393d"/>{Array.from({length:19},(_,i)=><ellipse key={i} cx="142" cy="78" rx={18+i*10.5} ry={11+i*7.2} stroke="#b0b0b5" strokeOpacity=".68" strokeWidth=".85" fill="none" vectorEffect="non-scaling-stroke"/>)}</svg>}
+function Artwork(){return <svg viewBox="0 0 220 130" preserveAspectRatio="none" aria-hidden="true"><rect width="220" height="130" fill="light-dark(var(--color-surface-section),#39393d)"/>{Array.from({length:19},(_,i)=><ellipse key={i} cx="142" cy="78" rx={18+i*10.5} ry={11+i*7.2} stroke="var(--color-text-secondary,#b0b0b5)" strokeOpacity=".68" strokeWidth=".85" fill="none" vectorEffect="non-scaling-stroke"/>)}</svg>}
 export function InterruptibleCardDemo(){
  const [expanded,setExpanded]=useState(false),[spring,setSpring]=useState(DEFAULT_SPRING),[selected,setSelected]=useState(false);
  return <><MotionSettings config={spring} onChange={setSpring}/><Stage className="physics-card-specimen" footer={<Choices items={["collapse","expand"] as const} value={expanded?"expand":"collapse"} onChange={v=>setExpanded(v==="expand")} label="Card size"/>}><InterruptibleCard expanded={expanded} onExpandedChange={setExpanded} spring={spring} title="Collection" subtitle="6 items" artwork={<Artwork/>} actions={<button className="physics-view" type="button" aria-pressed={selected} onClick={()=>setSelected(v=>!v)}>{selected?"Selected":"View"}</button>}><div className="physics-detail-lines" aria-hidden="true"><i/><i/></div></InterruptibleCard></Stage></>
@@ -39,8 +40,10 @@ export function ProximityDockDemo(){
  return <><GallerySettings><div className="physics-options"><Knob label="Radius" min={40} max={180} value={radius} suffix=" px" onChange={setRadius}/><Knob label="Magnification" min={1} max={2.2} step={.1} value={magnification} suffix="×" onChange={setMagnification}/><button className="physics-small-button" type="button" onClick={()=>{setRadius(106);setMagnification(1.8);setSelected(undefined)}}>Reset</button></div></GallerySettings><Stage className="physics-dock-specimen" footer={<><span>Proximity</span><span className="physics-footer-spacer"/><span>{radius} px radius</span></>}><ProximityDock items={dock} selected={selected} onSelect={setSelected} radius={radius} magnification={magnification}/></Stage></>
 }
 export function ReactiveFieldDemo(){
+ const color=useGalleryColor("--color-text-primary","#eeeeef");
+ const background=useGalleryColor("--color-surface-card","#19191c");
  const [mode,setMode]=useState<"repel"|"attract">("repel"),[radius,setRadius]=useState(126),[strength,setStrength]=useState(38),[spacing,setSpacing]=useState(16);
- return <><GallerySettings><div className="physics-options"><Knob label="Radius" min={40} max={200} value={radius} suffix=" px" onChange={setRadius}/><Knob label="Strength" min={0} max={70} value={strength} onChange={setStrength}/><Knob label="Spacing" min={10} max={26} value={spacing} suffix=" px" onChange={setSpacing}/></div></GallerySettings><Stage className="physics-field-specimen" footer={<><span className="physics-extra-label">Field</span><Choices items={["repel","attract"] as const} value={mode} onChange={setMode} label="Field mode"/><span>{radius} px radius</span></>}><ReactiveField mode={mode} radius={radius} strength={strength} spacing={spacing}/></Stage></>
+ return <><GallerySettings><div className="physics-options"><Knob label="Radius" min={40} max={200} value={radius} suffix=" px" onChange={setRadius}/><Knob label="Strength" min={0} max={70} value={strength} onChange={setStrength}/><Knob label="Spacing" min={10} max={26} value={spacing} suffix=" px" onChange={setSpacing}/></div></GallerySettings><Stage className="physics-field-specimen" footer={<><span className="physics-extra-label">Field</span><Choices items={["repel","attract"] as const} value={mode} onChange={setMode} label="Field mode"/><span>{radius} px radius</span></>}><ReactiveField color={color} background={background} mode={mode} radius={radius} strength={strength} spacing={spacing}/></Stage></>
 }
 const profiles=["Soft","Bouncy","Snappy"] as const;
 export function SpringPlaygroundDemo(){

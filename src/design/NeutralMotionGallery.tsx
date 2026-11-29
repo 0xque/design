@@ -3,12 +3,17 @@ import {useState} from "react";
 import {ActivityIsland,LiquidMenu,RollingNumber,SpotlightSearch,NotificationStack,SpringTabs,StaggeredText,type IslandActivity,type StackNotice,type PatternTheme} from "../library/MotionPatterns";
 import GallerySettings from "./GallerySettings";
 import "./neutral-motion-gallery.css";
+import {useGalleryColor} from "./useGalleryTheme";
 const icon=(kind:string)=><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={kind==="file"?"M6 3h8l4 4v14H6zM14 3v5h4M9 13h6M9 17h6":kind==="folder"?"M3 7V5h7l2 3h9v12H3z":kind==="image"?"M3 4h18v16H3zM3 16l6-6 5 5 3-3 4 4":kind==="grid"?"M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z":"M5 12h14M12 5v14"}/></svg>;
-const light:PatternTheme={"--mp-surface":"#fff","--mp-ink":"#191919","--mp-muted":"#656565","--mp-border":"#00000018","--mp-accent":"#262626","--mp-on-accent":"#fff","--mp-success":"#237a4b","--mp-warning":"#94610d","--mp-error":"#ad3434"};
-function contrast(hex:string){const c=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]>.179?"#101010":"#fff"}
-function useTheme(){const [isLight,setLight]=useState(false);const [accent,setAccent]=useState("");const style:PatternTheme={...(isLight?light:{}),...(accent?{"--mp-accent":accent,"--mp-on-accent":contrast(accent)}:{})};return {isLight,setLight,accent,setAccent,style}}
-function Options({theme,children}:{theme:ReturnType<typeof useTheme>;children?:React.ReactNode}){return <GallerySettings><div className="neutral-options"><label><input type="checkbox" checked={theme.isLight} onChange={e=>theme.setLight(e.target.checked)}/> Light specimen</label><label>Accent <input aria-label="Accent color" type="color" value={theme.accent||(theme.isLight?"#262626":"#ececee")} onChange={e=>theme.setAccent(e.target.value)}/></label><button className="neutral-control" onClick={()=>theme.setAccent("")}>Reset accent</button>{children}</div></GallerySettings>}
-function Stage({theme,children,className=""}:{theme:ReturnType<typeof useTheme>;children:React.ReactNode;className?:string}){return <div className={"neutral-stage "+className} data-light={theme.isLight} style={theme.style}>{children}</div>}
+function contrast(hex:string){const c=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]>.179?"#000":"#fff"}
+function useTheme(){
+ const [accent,setAccent]=useState("");
+ const fallback=useGalleryColor("--color-action-primary","#f4f4f5");
+ const style:PatternTheme=accent ? {"--mp-accent":accent,"--mp-on-accent":contrast(accent)} : {};
+ return {accent:accent||fallback,setAccent,style};
+}
+function Options({theme,children}:{theme:ReturnType<typeof useTheme>;children?:React.ReactNode}){return <GallerySettings><div className="neutral-options"><label>Accent <input aria-label="Accent color" type="color" value={theme.accent} onChange={e=>theme.setAccent(e.target.value)}/></label><button className="neutral-control" onClick={()=>theme.setAccent("")}>Reset accent</button>{children}</div></GallerySettings>}
+function Stage({theme,children,className=""}:{theme:ReturnType<typeof useTheme>;children:React.ReactNode;className?:string}){return <div className={"neutral-stage "+className} style={theme.style}>{children}</div>}
 const actions=[{id:"file",label:"Document",description:"Create a blank document",icon:icon("file")},{id:"folder",label:"Folder",description:"Organize your files",icon:icon("folder")},{id:"image",label:"Image",description:"Add an image",icon:icon("image")}];
 export function LiquidMenuDemo(){const theme=useTheme(),[picked,setPicked]=useState("");return <><Options theme={theme}/><Stage theme={theme} className="neutral-menu-stage"><LiquidMenu align="center" style={theme.style} label="Create" items={actions} onSelect={setPicked}/><span className="neutral-result" aria-live="polite">{picked?actions.find(a=>a.id===picked)?.label:""}</span></Stage></>}
 const initialActivities:IslandActivity[]=[{id:"a",title:"Exporting",detail:"Preparing files",progress:.28,status:"pending"}];
