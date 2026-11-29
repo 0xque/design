@@ -10,8 +10,20 @@ try{
  await page.goto(base,{waitUntil:"networkidle"});
  const github=page.getByRole("link",{name:"GitHub",exact:true});
  assert.equal(await github.getAttribute("href"),"https://github.com/0xque/design");
- const githubColors=await github.evaluate(el=>{const s=getComputedStyle(el);return [s.color,s.backgroundColor,s.borderColor]});
- assert.deepEqual(githubColors,["rgb(228, 228, 231)","rgb(36, 36, 39)","rgb(102, 102, 109)"]);
+ // The Octocat is intentionally unfilled. Check actual icon contrast, not the old chip palette.
+ assert.equal((await github.innerText()).trim(),"");
+ assert.equal(await github.locator("svg").count(),1);
+ const githubContrast=await github.evaluate(el=>{
+   const luminance=color=>{
+     const rgb=color.match(/[\d.]+/g).slice(0,3).map(value=>Number(value)/255);
+     const linear=rgb.map(value=>value<=0.04045?value/12.92:((value+0.055)/1.055)**2.4);
+     return 0.2126*linear[0]+0.7152*linear[1]+0.0722*linear[2];
+   };
+   const values=[luminance(getComputedStyle(el.querySelector("svg")).color),
+     luminance(getComputedStyle(document.body).backgroundColor)].sort((a,b)=>b-a);
+   return (values[0]+0.05)/(values[1]+0.05);
+ });
+ assert.ok(githubContrast>=4.5,"GitHub icon contrast: "+githubContrast);
  assert.equal(await page.getByRole("link",{name:"Download library source",exact:true}).getAttribute("href"),"/library/source.tar.gz");
  await page.waitForFunction(()=>document.documentElement.classList.contains("lenis"));
  await page.mouse.move(8,150);await page.mouse.wheel(0,380);

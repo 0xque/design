@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title">
+  <title id="title">Querencia Design, an interactive component library</title>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#292a2e" stroke-width="1"/>
+    </pattern>
+    <g id="offset">
+      <path d="M40 32H176V80H88Q80 80 80 88V176H32V40Q32 32 40 32Z"/>
+      <rect x="108" y="108" width="116" height="116" rx="8"/>
+    </g>
+  </defs>
+
+  <path fill="#0c0c0e" d="M0 0h1200v630H0z"/>
+  <path fill="none" stroke="#303136" d="M38.5 40.5h1123v549h-1123zM38 115.5h1124M38 514.5h1124M657.5 115v400"/>
+  <g font-family="Geist Mono, monospace" font-size="15" font-weight="500" letter-spacing="1.4">
+    <use href="#offset" transform="translate(64 57) scale(.145)" fill="#ededee"/>
+    <text x="121" y="84" fill="#dddddf">QUERENCIA / COMPONENT LIBRARY</text>
+    <text x="1132" y="84" text-anchor="end" fill="#93939c">INTERACTION STUDIES</text>
+    <text x="68" y="559" fill="#a8a9b0">REACT · TYPESCRIPT · CSS</text>
+    <text x="1132" y="559" text-anchor="end" fill="#d4d5dc">QUERENCIA.ART</text>
+  </g>
+  <text x="65" y="342" font-family="Bricolage Grotesque, sans-serif" font-size="144" font-weight="750" letter-spacing="-8" fill="#f3f2ef">Design<tspan fill="#aab4d2">.</tspan></text>
+  <text x="73" y="405" font-family="Bricolage Grotesque, sans-serif" font-size="32" font-weight="520" fill="#b6b5bd">Interfaces you can play with.</text>
+
+  <path fill="#111115" d="M658 116h503v398H658z"/>
+  <path fill="url(#grid)" d="M659 117h501v396H659z"/>
+  <path d="M795 148v320m280-320v320M703 176h428m-428 280h428" fill="none" stroke="#474957" stroke-dasharray="4 6"/>
+  <path d="M789 176h12m-6-6v12m274-6h12m-6-6v12m-286 274h12m-6-6v12m274-6h12m-6-6v12" stroke="#858898"/>
+  <use href="#offset" transform="translate(769 150) scale(1.08)" fill="none" stroke="#8f98b5" stroke-width="1" opacity=".52"/>
+  <use href="#offset" transform="translate(801 180) scale(1.08)" fill="none" stroke="#818aab" stroke-width="1.6"/>
+  <use href="#offset" transform="translate(824 200) scale(1.08)" fill="#daddE9"/>
+  <path d="M887 443v19h-89m241-243h55v-17" fill="none" stroke="#a2abc7"/>
+  <circle cx="887" cy="443" r="3" fill="#a2abc7"/>
+  <circle cx="1039" cy="219" r="3" fill="#a2abc7"/>
+  <text x="682" y="487" font-family="Geist Mono, monospace" font-size="13" font-weight="500" letter-spacing="1.3" fill="#a8adbf">FIG. 01  /  OFFSET</text>
+</svg>
