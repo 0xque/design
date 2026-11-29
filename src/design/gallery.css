@@ -48,4 +48,3 @@ body.gallery-page{background:#09090b;color:#f4f4f5;margin:0}
 .gallery-stage:has(.repro-marker-stage) :is(button,input):focus-visible{outline-color:#926516}
 .gallery-stage:has(.repro-reader) :is(button,input,summary):focus-visible{outline-color:#926516}
 
-.gallery-orchard .gallery-stage{display:block;overflow:hidden;background:#161314}.gallery-orchard-frame{display:block;width:100%;height:380px;border:0}.gallery-orchard#orchard-charts .gallery-orchard-frame,.gallery-orchard#orchard-landing .gallery-orchard-frame{height:480px}@media(max-width:740px){.gallery-orchard-frame{height:340px}.gallery-orchard#orchard-charts .gallery-orchard-frame,.gallery-orchard#orchard-landing .gallery-orchard-frame{height:420px}}

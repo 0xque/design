@@ -1,0 +1,42 @@
+import assert from "node:assert/strict";
+import {createRequire} from "node:module";
+const require=createRequire(import.meta.url);
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||process.env.HOME+"/Desktop/repro/node_modules/playwright");
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||"/usr/bin/chromium",headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]});
+try{
+ const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];
+ page.on("pageerror",e=>errors.push(e.message));
+ const base=process.env.TEST_URL||"http://127.0.0.1:18745/";
+ await page.goto(base,{waitUntil:"networkidle"});
+ assert.equal(await page.locator(".gallery-orchard-frame").count(),0);
+ assert.equal(await page.locator(".neutral-stage").count(),7);
+ const menu=page.locator("#liquid-menu"),trigger=menu.getByRole("button",{name:"Create",exact:true});
+ await trigger.click();await page.waitForTimeout(500);assert.equal(await trigger.getAttribute("aria-expanded"),"true");assert.equal(await menu.getByRole("menuitem").count(),3);
+ await page.keyboard.press("ArrowDown");assert.match(await page.evaluate(()=>document.activeElement.textContent),/Folder/);
+ await page.keyboard.press("Enter");await menu.locator(".neutral-result").getByText("Folder",{exact:true}).waitFor();await page.waitForTimeout(350);assert.equal(await trigger.getAttribute("aria-expanded"),"false");
+ await trigger.press("ArrowUp");await page.waitForTimeout(250);assert.match(await page.evaluate(()=>document.activeElement.textContent),/Image/);await page.keyboard.press("Escape");assert.equal(await trigger.getAttribute("aria-expanded"),"false");
+ console.log("PASS liquid menu selection and keyboard");
+ const island=page.locator("#activity-island");
+ await island.getByRole("button",{name:"Activity",exact:true}).click();await island.getByRole("progressbar",{name:"Exporting progress"}).waitFor();assert.equal(await island.getByRole("progressbar").getAttribute("aria-valuenow"),"28");
+ await island.getByRole("button",{name:"Advance",exact:true}).click();assert.equal(await island.getByRole("progressbar").getAttribute("aria-valuenow"),"52");
+ await island.getByRole("button",{name:"Add",exact:true}).click();await island.getByRole("progressbar",{name:"Syncing progress"}).waitFor();await island.getByRole("button",{name:"Complete",exact:true}).click();assert.equal(await island.getByRole("progressbar",{name:"Syncing progress"}).getAttribute("aria-valuenow"),"100");
+ await island.getByRole("button",{name:"Dismiss Syncing"}).click();await page.waitForTimeout(400);assert.equal(await island.getByRole("progressbar").count(),1);
+ console.log("PASS activity island progress, completion and dismissal");
+ const roll=page.locator("#rolling-number");await roll.getByRole("button",{name:"Increase count"}).click();await roll.locator('[aria-label="Count: 1,421"]').waitFor();await page.waitForTimeout(400);assert.equal(await roll.locator(".mp-digit-window").count(),4);
+ await roll.getByRole("button",{name:"Jump"}).click();await roll.locator('[aria-label="Count: 1,284"]').waitFor();
+ console.log("PASS digit rolling update");
+ const search=page.locator("#spotlight-search");
+ await search.getByRole("button",{name:/Search/}).click();const field=search.getByRole("combobox",{name:"Search"});await field.fill("doc");assert.equal(await search.getByRole("option").count(),2);
+ await field.press("ArrowDown");await field.press("Enter");await search.locator(".neutral-result").getByText("Draft",{exact:true}).waitFor();await page.waitForTimeout(300);assert.equal(await search.getByRole("button",{name:/Search/}).evaluate(e=>document.activeElement===e),true);
+ console.log("PASS spotlight filter, keyboard and restored focus");
+ const stack=page.locator("#notification-stack");await stack.locator(".mp-stack-toggle").click();await page.waitForTimeout(400);await stack.getByRole("button",{name:"Dismiss Update available"}).click();await page.waitForTimeout(400);assert.equal(await stack.locator(".mp-notice").count(),2);
+ const tabs=page.locator("#spring-tabs");await tabs.getByRole("button",{name:"List",exact:true}).click();assert.equal(await tabs.locator(".neutral-layout").getAttribute("data-view"),"list");await tabs.getByRole("button",{name:"List",exact:true}).press("End");assert.equal(await tabs.locator(".neutral-layout").getAttribute("data-view"),"gallery");
+ const wave=page.locator("#staggered-text");await wave.getByRole("button",{name:"Replay",exact:true}).click();await page.waitForTimeout(150);assert.ok(await wave.locator(".mp-wave-letters>span").count()>2);
+ console.log("PASS notifications, segmented switch and replay");
+ await roll.locator(".gallery-settings summary").click();await roll.getByRole("checkbox",{name:"Light specimen"}).check();await roll.getByLabel("Accent color").fill("#ffcc00");assert.equal(await roll.locator(".neutral-stage").getAttribute("data-light"),"true");assert.equal(await roll.locator(".mp").evaluate(e=>getComputedStyle(e).getPropertyValue("--mp-accent").trim()),"#ffcc00");await roll.locator(".gallery-settings summary").click();
+ await menu.scrollIntoViewIfNeeded();await trigger.click();await page.waitForTimeout(450);await page.screenshot({path:"/tmp/neutral-motion-desktop.png"});
+ for(const width of [390,320]){await page.setViewportSize({width,height:844});await page.reload({waitUntil:"networkidle"});await page.locator("#liquid-menu").scrollIntoViewIfNeeded();await page.locator("#liquid-menu").getByRole("button",{name:"Create",exact:true}).click();await page.waitForTimeout(400);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);const b=await page.locator(".mp-liquid-list").boundingBox();assert.ok(b.x>=0&&b.x+b.width<=width+1);await page.keyboard.press("Escape");}
+ await page.emulateMedia({reducedMotion:"reduce"});await page.reload({waitUntil:"networkidle"});await page.locator("#liquid-menu").getByRole("button",{name:"Create",exact:true}).click();assert.equal(await page.locator("#liquid-menu").getByRole("menuitem").count(),3);
+ console.log("PASS local theme overrides, 320/390px, reduced motion");
+ console.log("PAGE_ERRORS",JSON.stringify(errors));assert.deepEqual(errors,[]);
+}finally{await browser.close()}

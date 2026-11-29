@@ -18,3 +18,4 @@ export {SpringMarker,springMarkerPose} from "./SpringMarker";
 export type {SpringMarkerProps,MarkerPoint} from "./SpringMarker";
 export {FileDisclosure} from "./FileDisclosure";
 export type {FileDisclosureProps} from "./FileDisclosure";
+export * from "./MotionPatterns";

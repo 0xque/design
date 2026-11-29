@@ -26,3 +26,7 @@ REPRO reference: https://repro.querencia.art/ (source revision e910ec8a9a5ca9ba9
 
 ## Orchard source and native specimens
 The gallery includes six featured Orchard specimens and a full native Svelte catalogue at /orchard/. Install both dependency sets: npm ci --ignore-scripts at the root and npm --prefix orchard-preview ci --ignore-scripts. The root build regenerates the isolated native preview. Original source and generated Graft UI package are under orchard-preview/; its README records source and adaptation boundaries. The raw audit and semantic token files are accessible under /audit/ and /library/. All native fixtures are local, not connected to any live infrastructure.
+
+## Brand-neutral motion components
+
+The main gallery uses seven native React specimens rather than the upstream Orchard iframe demos. LiquidMenu, ActivityIsland, RollingNumber, SpotlightSearch, NotificationStack, SpringTabs and StaggeredText are independent implementations of interaction patterns, not copies of Orchard's application screens. They use caller-supplied content, callbacks and local CSS variables. Source and copyable styles are in src/library/MotionPatterns.tsx and motion-patterns.css; the gallery-only fixtures are in src/design/NeutralMotionGallery.tsx. The original Orchard catalogue remains separately available for provenance. See public/library/motion-patterns.md for usage.
