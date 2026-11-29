@@ -12,6 +12,7 @@ import CollectionGallery from "../design/CollectionGallery";
 import {ReadingDemo,FileDemo,MarkerDemo} from "../design/ReproGallery";
 import {LiquidMenuDemo,IslandDemo,RollingDemo,SpotlightDemo,StackDemo,TabsDemo,TextWaveDemo} from "../design/NeutralMotionGallery";
 import {InterruptibleCardDemo,MorphToolbarDemo,ProximityDockDemo,ReactiveFieldDemo,SpringPlaygroundDemo} from "../design/PhysicsGallery";
+import {ElasticDrawerDemo,FluidGridDemo,SpatialMinimapDemo,AdaptiveCursorDemo,ChartMorphDemo} from "../design/InteractionGallery";
 const disciplines=[["motion","Motion"],["input","Input"],["spatial-ui","Spatial UI"],["typography","Typography"],["data","Data"],["materials","Materials"]];
 ---
 <!doctype html>
@@ -44,6 +45,8 @@ const disciplines=[["motion","Motion"],["input","Input"],["spatial-ui","Spatial 
     <div class="gallery-group"><CollectionGallery group="motion" client:load/></div>
   </Discipline>
   <Discipline id="input" name="Input">
+    <Specimen name="Fluid reorder grid" id="fluid-reorder-grid" source="/library/InteractionStudies.tsx"><FluidGridDemo client:visible/></Specimen>
+    <Specimen name="Adaptive cursor" id="adaptive-cursor" source="/library/InteractionStudies.tsx"><AdaptiveCursorDemo client:visible/></Specimen>
     <Specimen name="Proximity dock" id="proximity-dock" source="/library/PhysicsMotion.tsx"><ProximityDockDemo client:visible/></Specimen>
     <Specimen name="Spotlight search" id="spotlight-search" source="/library/MotionPatterns.tsx"><SpotlightDemo client:load/></Specimen>
     <Specimen name="Reading ruler" id="reading-ruler" source="/library/ReadingRuler.tsx"><ReadingDemo client:load/></Specimen>
@@ -51,6 +54,8 @@ const disciplines=[["motion","Motion"],["input","Input"],["spatial-ui","Spatial 
     <div class="gallery-group" id="primitives"><PrimitiveGallery group="input" client:load/></div>
   </Discipline>
   <Discipline id="spatial-ui" name="Spatial UI">
+    <Specimen name="Elastic drawer" id="elastic-drawer" source="/library/InteractionStudies.tsx"><ElasticDrawerDemo client:visible/></Specimen>
+    <Specimen name="Spatial minimap" id="spatial-minimap" source="/library/InteractionStudies.tsx"><SpatialMinimapDemo client:visible/></Specimen>
     <Specimen name="Liquid menu" id="liquid-menu" source="/library/MotionPatterns.tsx"><LiquidMenuDemo client:load/></Specimen>
     <Specimen name="Activity island" id="activity-island" source="/library/MotionPatterns.tsx"><IslandDemo client:load/></Specimen>
     <Specimen name="Notification stack" id="notification-stack" source="/library/MotionPatterns.tsx"><StackDemo client:load/></Specimen>
@@ -64,6 +69,7 @@ const disciplines=[["motion","Motion"],["input","Input"],["spatial-ui","Spatial 
     <Specimen name="Staggered text" id="staggered-text" source="/library/MotionPatterns.tsx"><TextWaveDemo client:load/></Specimen>
   </Discipline>
   <Discipline id="data" name="Data">
+    <Specimen name="Chart morphing" id="chart-morphing" source="/library/InteractionStudies.tsx"><ChartMorphDemo client:visible/></Specimen>
     <div class="gallery-group" id="charts"><ChartGallery client:load/></div>
     <div class="gallery-group"><CollectionGallery group="data" client:load/></div>
   </Discipline>

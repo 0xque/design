@@ -18,3 +18,4 @@ export {FileDisclosure} from "./FileDisclosure";
 export type {FileDisclosureProps} from "./FileDisclosure";
 export * from "./MotionPatterns";
 export * from "./PhysicsMotion";
+export * from "./InteractionStudies";

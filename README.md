@@ -45,3 +45,11 @@ before running scripts/physics-gallery-test.cjs (BASE_URL, PLAYWRIGHT_MODULE, CH
 Use the Node version in .node-version. Install dependencies with `npm ci --ignore-scripts`, then `npx playwright install chromium` (on Linux CI use `--with-deps chromium`). Run `npm test` to build, check the spring solver and run the four public gallery browser suites. The browser runner starts and stops its own local preview. If using an existing Chromium installation, set CHROMIUM_PATH to its executable. No separate project checkout is required.
 
 Create a feature branch from main, commit the change, push the branch and open a pull request. The Gallery checks workflow runs on pull requests and pushes to main. Deployments remain separate from CI; no Cloudflare credentials are required for tests. The archived Orchard reference is excluded from the public gallery and its CI suite.
+
+## Interaction studies
+
+ElasticDrawer, FluidReorderGrid, SpatialMinimap, AdaptiveCursor and ChartMorph
+are exported from InteractionStudies.tsx. They use caller-owned state, content
+and callbacks. See public/library/interaction-studies.md. Their browser suite
+covers real pointer gestures, keyboard controls, continuity, shared geometry,
+mobile widths and reduced-motion behavior.

@@ -25,7 +25,7 @@ try {
     await delay(250);
   }
   if (!ready) throw new Error("Preview did not become ready");
-  for (const script of ["discipline-test.mjs", "physics-gallery-test.cjs", "browser-test.mjs", "neutral-motion-test.mjs"]) {
+  for (const script of ["discipline-test.mjs", "physics-gallery-test.cjs", "browser-test.mjs", "neutral-motion-test.mjs", "interaction-studies-test.mjs"]) {
     console.log("\n=== " + script + " ===");
     active = spawn(process.execPath, ["scripts/" + script], { cwd: root, env: { ...process.env, TEST_URL: url, BASE_URL: url }, stdio: "inherit" });
     const [code, signal] = await once(active, "exit");

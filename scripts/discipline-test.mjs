@@ -11,7 +11,7 @@ try{
  const ids=["motion","input","spatial-ui","typography","data","materials"];
  assert.deepEqual(await page.locator(".gallery-discipline").evaluateAll(els=>els.map(el=>el.id)),ids);
  assert.deepEqual(await page.locator(".discipline-nav a").evaluateAll(els=>els.map(el=>el.hash)),ids.map(id=>"#"+id));
- assert.equal(await page.locator(".gallery-tile").count(),33);
+ assert.equal(await page.locator(".gallery-tile").count(),38);
  assert.equal(await page.locator("a[href=\"/examples/parallax/\"],a[href=\"/orchard/\"],#foil-wordmark,.q-foil").count(),0);
  for(const id of ids){
    await page.locator('.discipline-nav a[href="#'+id+'"]').click();
@@ -30,5 +30,5 @@ try{
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,width+"px horizontal overflow");
  }
  assert.deepEqual(errors,[]);
- console.log("PASS all six categories, 33 specimens, sticky navigation, counts and mobile layout");
+ console.log("PASS all six categories, 38 specimens, sticky navigation, counts and mobile layout");
 }finally{await browser.close()}
