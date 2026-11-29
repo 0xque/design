@@ -44,9 +44,20 @@ try{
  await mouseTo({x:cb.x+cb.width*.45,y:cb.y+cb.height*.5});await wait(600);assert.equal(await canvas.getAttribute("data-active"),"true");assert.ok(Number(await canvas.getAttribute("data-energy"))>1);await contour.screenshot({path:"/tmp/physical-contour.png"});
  await page.mouse.move(2,2);await page.waitForFunction(()=>Number(document.querySelector("#elastic-contour-surface canvas").dataset.energy)<.1,undefined,{timeout:9000});assert.equal(await canvas.getAttribute("data-active"),"false");
  console.log("PASS damped wave excitation and recovery");
- const dither=await ready("dither-dissolve"),dr=dither.locator(".ps-dither");assert.equal(Number(await dr.getAttribute("data-coverage")),1);await dither.getByRole("button",{name:"Dissolve",exact:true}).click();await wait(650);const coverage=Number(await dr.getAttribute("data-coverage"));assert.ok(coverage>.35&&coverage<.65);assert.match(await dr.evaluate(e=>getComputedStyle(e).maskImage),/data:image\/svg/);await dither.screenshot({path:"/tmp/physical-dither.png"});
- await dither.getByRole("button",{name:"Hidden",exact:true}).click();await page.waitForFunction(()=>Number(document.querySelector("#dither-dissolve .ps-dither").dataset.coverage)===0);await dither.getByRole("button",{name:"Visible",exact:true}).click();await page.waitForFunction(()=>Number(document.querySelector("#dither-dissolve .ps-dither").dataset.coverage)===1);
- console.log("PASS deterministic pixel mask and restoration");
+ const dither=await ready("dither-dissolve"),dr=dither.locator(".ps-dither"),play=dither.getByRole("button",{name:"Dissolve",exact:true});
+ const coverageBetween=(low,high)=>page.waitForFunction(([min,max])=>{const n=Number(document.querySelector("#dither-dissolve .ps-dither").dataset.coverage);return n>min&&n<max},[low,high]);
+ assert.equal(Number(await dr.getAttribute("data-coverage")),1);
+ await play.click();await coverageBetween(.28,.7);
+ assert.match(await dr.evaluate(e=>getComputedStyle(e).maskImage),/data:image\/svg/);
+ await play.click();await coverageBetween(.78,1);await coverageBetween(.24,.66);
+ await page.waitForFunction(()=>Number(document.querySelector("#dither-dissolve .ps-dither").dataset.coverage)===0);
+ assert.equal(await dr.evaluate(e=>getComputedStyle(e).visibility),"hidden");
+ await play.click();await coverageBetween(.25,.75);
+ await dither.getByRole("button",{name:"Visible",exact:true}).click();await wait(250);
+ assert.equal(Number(await dr.getAttribute("data-coverage")),1);
+ await dither.getByRole("button",{name:"Hidden",exact:true}).click();
+ await page.waitForFunction(()=>Number(document.querySelector("#dither-dissolve .ps-dither").dataset.coverage)===0);
+ console.log("PASS complete dither sweep, replay, and interruptible visibility");
  const reflow=await ready("kinetic-text-reflow"),rr=reflow.locator(".ps-reflow"),words=rr.locator(".ps-reflow-word");await page.evaluate(()=>document.fonts.ready);await wait(500);const content=await words.allTextContents(),before=await words.evaluateAll(es=>es.map(e=>e.getBoundingClientRect().top));
  await reflow.getByRole("button",{name:"Narrow",exact:true}).click();await wait(750);assert.deepEqual(await words.allTextContents(),content);const after=await words.evaluateAll(es=>es.map(e=>e.getBoundingClientRect().top));assert.ok(Math.max(...after)-Math.min(...after)>12,JSON.stringify(after));await reflow.screenshot({path:"/tmp/physical-reflow.png"});assert.ok(Number(await rr.getAttribute("data-width"))<=204);const wrap=await rr.boundingBox(),panel=await rr.locator(".ps-reflow-panel").boundingBox();assert.ok(Math.abs(wrap.x+wrap.width/2-panel.x-panel.width/2)<3);
  await rr.getByRole("slider",{name:"Text width"}).press("End");await wait(650);assert.ok(Number(await rr.getAttribute("data-width"))>=350);const wide=await words.evaluateAll(es=>es.map(e=>e.getBoundingClientRect().top));assert.ok(Math.max(...wide)-Math.min(...wide)<Math.max(...after)-Math.min(...after));
@@ -58,6 +69,6 @@ try{
  await moving.press("ArrowRight");assert.equal(await moving.getAttribute("data-x"),"221");
  console.log("PASS calculated alignment, exact equal spacing, keyboard nudge");
  for(const width of [390,320]){await page.setViewportSize({width,height:844});await page.reload({waitUntil:"networkidle"});for(const id of ["collective-drag","cross-surface-handoff","semantic-zoom","linked-data-brushing","elastic-contour-surface","dither-dissolve","kinetic-text-reflow","intelligent-snapping"]){const tile=await ready(id);assert.ok(await tile.evaluate(e=>e.scrollWidth<=e.clientWidth+2),id+" overflows "+width);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,width+" page overflow");if(width===320)await tile.screenshot({path:"/tmp/physical-"+id+"-320.png"})}}
- await page.emulateMedia({reducedMotion:"reduce"});await page.reload({waitUntil:"networkidle"});const rm=await ready("dither-dissolve");await rm.getByRole("button",{name:"Dissolve",exact:true}).click();await wait(100);assert.equal(Number(await rm.locator(".ps-dither").getAttribute("data-progress")),.5);const rc=await ready("elastic-contour-surface");await rc.locator("canvas").hover();await wait(100);assert.equal(await rc.locator("canvas").getAttribute("data-active"),"false");
+ await page.emulateMedia({reducedMotion:"reduce"});await page.reload({waitUntil:"networkidle"});const rm=await ready("dither-dissolve");await rm.getByRole("button",{name:"Dissolve",exact:true}).click();await wait(100);assert.equal(Number(await rm.locator(".ps-dither").getAttribute("data-progress")),0);const rc=await ready("elastic-contour-surface");await rc.locator("canvas").hover();await wait(100);assert.equal(await rc.locator("canvas").getAttribute("data-active"),"false");
  assert.deepEqual(errors,[]);console.log("PASS all eight mobile widths, reduced-motion and no browser errors");
 }finally{await browser.close()}
