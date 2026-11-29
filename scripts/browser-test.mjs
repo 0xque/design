@@ -56,7 +56,7 @@ try{
  console.log("PASS marquee pause, reverse");
  await page.locator(".q-split").first().hover({position:{x:20,y:30}});assert.ok(await page.locator(".q-split-layer").first().evaluate(e=>e.style.getPropertyValue("--q-shift")));
  console.log("PASS layered SVG pointer movement");
- await page.getByRole("button",{name:"Continue",exact:true}).click();await page.getByText("Primary action pressed").waitFor();
+ await page.locator("#primitives").getByRole("button",{name:"Continue",exact:true}).click();await page.getByText("Primary action pressed").waitFor();
  await page.getByRole("button",{name:"Save",exact:true}).click();await page.getByText("Enter a project name").waitFor();
  await page.getByRole("textbox",{name:"Project name"}).fill("Example");await page.getByRole("button",{name:"Save",exact:true}).click();await page.getByText("Saved",{exact:true}).waitFor();
  await page.getByRole("button",{name:"View details"}).click();assert.equal(await page.locator(".q-dialog").evaluate(e=>e.open),true);await page.keyboard.press("Escape");await page.waitForTimeout(100);assert.equal(await page.locator(".q-dialog").evaluate(e=>e.open),false);
