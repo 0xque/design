@@ -74,3 +74,10 @@ obstacle-aware connectors, velocity handoff, ink fitting, relief lighting,
 particle typography and temporal comparison. The shared DataReadout popover
 keeps chart inspection compact and attached to the data. See
 public/library/signature-studies.md and scripts/signature-studies-test.mjs.
+
+## Product interactions
+
+Six controlled React studies: query composition, hierarchical drag tree,
+constraint-aware split panes, timeline editing, advanced data table and
+transactional undo. See public/library/product-interactions.md for interfaces,
+constraints and keyboard behavior.
