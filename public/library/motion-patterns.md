@@ -27,4 +27,4 @@ Each component accepts className and style. Override its CSS variables through t
 
 Components do not implement backend operations. For example, ActivityIsland accepts progress and completion from the caller. SpotlightSearch filters caller-supplied items and calls onSelect; it does not navigate on its own.
 
-Reduced-motion preferences are respected, keyboard interactions included, and the sample content is separate in src/design/NeutralMotionGallery.tsx. The original Orchard extraction is preserved separately at /orchard/ as an upstream reference.
+Reduced-motion preferences are respected, keyboard interactions included, and the sample content is separate in src/design/NeutralMotionGallery.tsx. The original Orchard extraction is preserved in source only as an upstream reference.

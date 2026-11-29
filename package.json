@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run build:orchard && astro build",
+    "build": "astro build",
     "preview": "astro preview",
     "build:orchard": "npm --prefix orchard-preview run build"
   },

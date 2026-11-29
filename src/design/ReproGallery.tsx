@@ -1,13 +1,10 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
-import {FoilWordmark,ReadingRuler,SpringMarker,FileDisclosure} from "../library";
-import GallerySettings from "./GallerySettings";
-import {TextField,Button} from "../library";
+import {ReadingRuler,SpringMarker,FileDisclosure} from "../library";
 import "./repro-gallery.css";
 
 function useReduce(){const [reduce,setReduce]=useState(false);useEffect(()=>{const q=matchMedia("(prefers-reduced-motion: reduce)");const change=()=>setReduce(q.matches);change();q.addEventListener("change",change);return()=>q.removeEventListener("change",change)},[]);return reduce}
 
-export function FoilDemo(){const [text,setText]=useState("FORM");return <><GallerySettings><div className="lab-toolbar"><TextField label="Wordmark" value={text} maxLength={10} onChange={e=>setText(e.currentTarget.value)}/></div></GallerySettings><div className="repro-foil-stage"><FoilWordmark text={text||"FORM"} style={{fontSize:"clamp(38px, 23cqi, 140px)"}}/></div></>}
 const entries=[{path:"scenario/",detail:"Recorded actions"},{path:"fixtures/",detail:"Starting data"},{path:"report/",detail:"Saved result"}];
 const changes=[{kind:"before" as const,text:"2 orders"},{kind:"after" as const,text:"1 order"}];
 export function FileDemo(){return <div className="repro-file-stage"><FileDisclosure filename="checkout.trace" entries={entries} changes={changes} command="trace compare checkout.trace before.json after.json"><small className="repro-fixture-note">Saved synthetic results · 5 matched actions</small></FileDisclosure></div>}
@@ -19,7 +16,7 @@ export function ReadingDemo(){
  const to=Math.min(ys.length-1,idx+1),start=Math.max(anchor[idx]??0,(anchor[to]??0)-72),part=idx===to?1:Math.max(0,Math.min(1,(t-start)/Math.max(1,(anchor[to]??0)-start)));
  const y=(n:number)=>ys[n]===undefined?26:ys[n]-t;
  const handoff=reduce?(progress>=.999?1:0):Math.max(0,(progress-.82)/.18);const smooth=handoff*handoff*(3-2*handoff);
- return <div className="repro-reading-stage"><div className="repro-reader"><div className="repro-rail"><ReadingRuler scrollRef={scroll} onProgress={setProgress}/></div><div className="repro-reading-content"><div className="repro-reader-scroll" ref={scroll} tabIndex={0} aria-label="Scrollable reading specimen"><div className="repro-reading-document">{[0,1,2,3].map((n)=><section key={n}><h3 data-reading-anchor>{String(n+1).padStart(2,"0")}</h3><div className="repro-reader-lines" aria-hidden="true">{[1,.92,.76,.96,.54].map((w,i)=><i key={i} style={{width:w*100+"%"}}/>)}</div>{n===1&&<FileDisclosure filename="checkout.trace" changes={changes}/>}</section>)}<div className="repro-reader-end"><FoilWordmark text="END" style={{fontSize:48}}/></div></div></div><div className="repro-reading-overlay" aria-hidden="true"><SpringMarker from={{x:layout.x,y:y(idx)}} to={{x:layout.x,y:y(to)}} progress={part} reduced={reduce} size={9}/><div className="repro-docking-line" style={{top:(1-smooth)*(16+progress*(layout.viewport-35))+smooth*(layout.viewport-37),width:(28+smooth*72)+"%"}}><i>↗</i></div></div></div></div></div>
+ return <div className="repro-reading-stage"><div className="repro-reader"><div className="repro-rail"><ReadingRuler scrollRef={scroll} onProgress={setProgress}/></div><div className="repro-reading-content"><div className="repro-reader-scroll" ref={scroll} tabIndex={0} aria-label="Scrollable reading specimen"><div className="repro-reading-document">{[0,1,2,3].map((n)=><section key={n}><h3 data-reading-anchor>{String(n+1).padStart(2,"0")}</h3><div className="repro-reader-lines" aria-hidden="true">{[1,.92,.76,.96,.54].map((w,i)=><i key={i} style={{width:w*100+"%"}}/>)}</div>{n===1&&<FileDisclosure filename="checkout.trace" changes={changes}/>}</section>)}<div className="repro-reader-end"><span className="repro-reader-end-label">END</span></div></div></div><div className="repro-reading-overlay" aria-hidden="true"><SpringMarker from={{x:layout.x,y:y(idx)}} to={{x:layout.x,y:y(to)}} progress={part} reduced={reduce} size={9}/><div className="repro-docking-line" style={{top:(1-smooth)*(16+progress*(layout.viewport-35))+smooth*(layout.viewport-37),width:(28+smooth*72)+"%"}}><i>↗</i></div></div></div></div></div>
 }
 export function MarkerDemo(){
  const [progress,setProgress]=useState(0),[playing,setPlaying]=useState(false),frame=useRef(0),reduce=useReduce();

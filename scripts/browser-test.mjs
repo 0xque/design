@@ -89,11 +89,10 @@ try{
  const rb=await page.locator(".q-ruler-track").boundingBox();
  await page.mouse.move(rb.x+10,rb.y+rb.height*.2);await page.mouse.down();await page.mouse.move(rb.x+10,rb.y+rb.height*.7,{steps:7});await page.mouse.up();await page.waitForTimeout(200);
  assert.ok(Number(await rail.inputValue())>650&&Number(await rail.inputValue())<750);
- const foil=page.locator("#foil-wordmark .q-foil");await foil.hover();await page.waitForTimeout(100);assert.equal(await foil.getAttribute("data-foil"),"");await page.mouse.move(0,0);await page.waitForTimeout(100);assert.equal(await foil.getAttribute("data-foil"),null);
- await page.locator("#foil-wordmark .gallery-settings summary").click();await page.locator("#foil-wordmark").getByRole("textbox",{name:"Wordmark"}).fill("TYPE");await page.locator("#foil-wordmark .gallery-settings summary").click();assert.equal(await foil.textContent(),"TYPE");
+ assert.equal(await page.locator("#foil-wordmark,.q-foil").count(),0);
  const detail=page.locator("#file-disclosure details.q-file-disclosure");await detail.locator("summary").click();assert.equal(await detail.evaluate(e=>e.open),true);await detail.getByText("2 orders",{exact:false}).waitFor();await detail.locator("summary").click();assert.equal(await detail.evaluate(e=>e.open),false);
  await page.getByRole("button",{name:"Replay marker"}).click();await page.waitForTimeout(800);assert.equal(await page.getByRole("slider",{name:"Marker animation progress"}).inputValue(),"100");
- console.log("PASS REPRO ruler drag + keyboard, foil hover, editable wordmark, file disclosure and spring replay");
+ console.log("PASS REPRO ruler drag + keyboard, file disclosure and spring replay");
  await page.locator("#charts .gallery-tile").first().scrollIntoViewIfNeeded();await page.waitForTimeout(1800);
  const charts=page.locator(".lab-chart-grid svg");assert.ok(await charts.count()>=4,"missing rendered charts");
  await page.getByRole("button",{name:"Stack bars"}).click();await page.getByRole("button",{name:"Group bars"}).waitFor();
@@ -108,8 +107,7 @@ try{
  await page.locator(".q-morph-open").click();await page.waitForTimeout(100);
  assert.equal(await page.locator(".q-morph-open").getAttribute("aria-expanded"),"true");
  console.log("PASS reduced motion discrete morph and static carousel");
- await page.goto(new URL("examples/parallax/",base).href,{waitUntil:"networkidle"});
- assert.equal(await page.locator(".overview-timeline").count(),1);
- console.log("PASS preserved original case study");
+ assert.equal(await page.locator("a[href=\"/examples/parallax/\"],a[href=\"/orchard/\"],#foil-wordmark,.q-foil").count(),0);
+ console.log("PASS single unbranded gallery");
  assert.deepEqual(errors,[]);console.log("PASS no uncaught browser errors");
 } finally{await browser.close()}

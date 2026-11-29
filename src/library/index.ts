@@ -10,8 +10,6 @@ export * from "./Collections";
 export {WaveDivider} from "./WaveDivider";
 export {Icon} from "./Icon";
 export type {IconName} from "./Icon";
-export {FoilWordmark} from "./FoilWordmark";
-export type {FoilWordmarkProps} from "./FoilWordmark";
 export {ReadingRuler} from "./ReadingRuler";
 export type {ReadingRulerProps} from "./ReadingRuler";
 export {SpringMarker,springMarkerPose} from "./SpringMarker";

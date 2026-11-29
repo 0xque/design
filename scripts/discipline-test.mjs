@@ -11,13 +11,15 @@ try{
  const ids=["motion","input","spatial-ui","typography","data","materials"];
  assert.deepEqual(await page.locator(".gallery-discipline").evaluateAll(els=>els.map(el=>el.id)),ids);
  assert.deepEqual(await page.locator(".discipline-nav a").evaluateAll(els=>els.map(el=>el.hash)),ids.map(id=>"#"+id));
- assert.equal(await page.locator(".gallery-tile").count(),34);
+ assert.equal(await page.locator(".gallery-tile").count(),33);
+ assert.equal(await page.locator("a[href=\"/examples/parallax/\"],a[href=\"/orchard/\"],#foil-wordmark,.q-foil").count(),0);
  for(const id of ids){
    await page.locator('.discipline-nav a[href="#'+id+'"]').click();
    await page.waitForTimeout(1100);
    assert.equal(await page.locator('.discipline-nav a[href="#'+id+'"]').getAttribute("aria-current"),"location",id);
    const tileCount=await page.locator("#"+id+" .gallery-tile").count();
-   assert.ok(tileCount>=2);
+   assert.ok(tileCount>=1);
+   if(id==="materials")assert.equal(tileCount,1);
    assert.equal(await page.locator("#"+id+" .discipline-count").textContent(),String(tileCount).padStart(2,"0"));
  }
  await page.locator('.discipline-nav a[href="#motion"]').click();await page.waitForTimeout(1100);
@@ -28,5 +30,5 @@ try{
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,width+"px horizontal overflow");
  }
  assert.deepEqual(errors,[]);
- console.log("PASS all six categories, 34 specimens, sticky navigation, counts and mobile layout");
+ console.log("PASS all six categories, 33 specimens, sticky navigation, counts and mobile layout");
 }finally{await browser.close()}
