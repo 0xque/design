@@ -782,6 +782,15 @@
         "website-inputs.css"
       ],
       "description": "Fixed-height edit-in-place control, explicit save/cancel, validation and focus restoration."
+    },
+    {
+      "name": "SelectedCraftStudies",
+      "files": [
+        "SelectedCraftStudies.tsx",
+        "selected-craft-studies.css",
+        "Icon.tsx"
+      ],
+      "description": "Brightness, WheelInput, ExclusionTabs, CopyPaste, HoldConfirm and CommandMenu. Controlled data, native keyboard interactions and semantic theme tokens."
     }
   ],
   "sourceArchive": "source.tar.gz",
@@ -819,6 +828,11 @@
       "id": "input",
       "label": "Input",
       "specimens": [
+        "brightness",
+        "wheel-input",
+        "exclusion-tabs",
+        "copy-paste",
+        "hold-enter-to-confirm",
         "inline-editing",
         "intelligent-input-field",
         "hierarchical-drag-tree",
@@ -845,6 +859,7 @@
       "id": "spatial-ui",
       "label": "Spatial UI",
       "specimens": [
+        "command-menu",
         "scroll-linked-section-navigator",
         "constraint-aware-split-panes",
         "focus-lens",
