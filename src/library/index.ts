@@ -13,7 +13,7 @@ export type {IconName} from "./Icon";
 export {ReadingRuler} from "./ReadingRuler";
 export type {ReadingRulerProps} from "./ReadingRuler";
 export {SpringMarker,springMarkerPose} from "./SpringMarker";
-export type {SpringMarkerProps,MarkerPoint} from "./SpringMarker";
+export type {SpringMarkerProps,MarkerPoint,MarkerShape} from "./SpringMarker";
 export {FileDisclosure} from "./FileDisclosure";
 export type {FileDisclosureProps} from "./FileDisclosure";
 export * from "./MotionPatterns";

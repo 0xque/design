@@ -1,4 +1,4 @@
-# Querencia design library
+# 0xque design library
 
 Reusable React components, motion primitives, and data visualization. The public gallery is brand-neutral; upstream source is retained for provenance.
 

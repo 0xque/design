@@ -44,7 +44,8 @@ try{
  });
  assert.ok(reversal.before>.05&&reversal.before<.9,JSON.stringify(reversal));assert.equal(reversal.immediate,reversal.before);assert.ok(Math.abs(reversal.next-reversal.before)<.35);
  await settled(0);await open();await settled(1);assert.equal(await detail.evaluate(e=>e.open),true);
- assert.equal(await page.locator("#reading-ruler .q-file-disclosure").getAttribute("data-theme"),"light");
+ // The ruler is now a standalone specimen, with no mock disclosure or document.
+ assert.equal(await page.locator("#reading-ruler .q-file-disclosure").count(),0);
  for(const width of [390,320]){
   await page.setViewportSize({width,height:844});
   await page.reload({waitUntil:"networkidle"});await tile.scrollIntoViewIfNeeded();await open();await settled(1);
@@ -54,5 +55,5 @@ try{
  }
  await page.emulateMedia({reducedMotion:"reduce"});await page.reload({waitUntil:"networkidle"});await tile.scrollIntoViewIfNeeded();await open();await settled(1);await close();await settled(0);
  assert.deepEqual(errors,[]);
- console.log("PASS dark file disclosure: keyboard, controlled state, real clipboard, reset feedback, interrupted springs, preserved light variant, mobile and reduced motion");
+ console.log("PASS dark file disclosure: keyboard, controlled state, real clipboard, reset feedback, interrupted springs, mobile and reduced motion");
 }finally{await browser.close()}

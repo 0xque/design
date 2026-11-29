@@ -8,6 +8,21 @@ try{
  page.on("pageerror",e=>errors.push(e.message));
  const base=process.env.TEST_URL||"http://127.0.0.1:18750/";
  await page.goto(base,{waitUntil:"networkidle"});
+ const github=page.getByRole("link",{name:"GitHub",exact:true});
+ assert.equal(await github.getAttribute("href"),"https://github.com/0xque/design");
+ const githubColors=await github.evaluate(el=>{const s=getComputedStyle(el);return [s.color,s.backgroundColor,s.borderColor]});
+ assert.deepEqual(githubColors,["rgb(228, 228, 231)","rgb(36, 36, 39)","rgb(102, 102, 109)"]);
+ assert.equal(await page.getByRole("link",{name:"Download library source",exact:true}).getAttribute("href"),"/library/source.tar.gz");
+ await page.waitForFunction(()=>document.documentElement.classList.contains("lenis"));
+ await page.mouse.move(8,150);await page.mouse.wheel(0,380);
+ const steps=await page.evaluate(async()=>{const frames=[];for(let i=0;i<18;i++){await new Promise(requestAnimationFrame);frames.push(scrollY)}return frames});
+ assert.ok(new Set(steps.filter(y=>y>10&&y<370)).size>2,JSON.stringify(steps));
+ await page.emulateMedia({reducedMotion:"reduce"});
+ await page.waitForFunction(()=>!document.documentElement.classList.contains("lenis"));
+ await page.getByRole("link",{name:"Skip to components",exact:true}).focus();
+ await page.keyboard.press("Enter");await page.waitForURL("**/#overview");
+ await page.emulateMedia({reducedMotion:"no-preference"});
+ await page.waitForFunction(()=>document.documentElement.classList.contains("lenis"));
  const ids=["selected","motion","input","spatial-ui","typography","data","materials"];
  assert.deepEqual(await page.locator(".gallery-discipline").evaluateAll(els=>els.map(el=>el.id)),ids);
  assert.deepEqual(await page.locator(".discipline-nav a").evaluateAll(els=>els.map(el=>el.hash)),ids.map(id=>"#"+id));
@@ -17,6 +32,7 @@ try{
  assert.equal(await page.locator("#selected .gallery-interaction-hint").count(),6);
  for(const id of featured){assert.equal(await page.locator("#"+id).count(),1);assert.equal(await page.locator('[data-featured-link][href="#'+id+'"]').count(),1)}
  assert.equal(await page.locator(".discipline-nav a[aria-current=location]").getAttribute("href"),"#selected");
+ await page.goto(base,{waitUntil:"networkidle"});
  await page.screenshot({path:"/tmp/selected-studies-desktop.png"});
  await page.locator('#materials [data-featured-link]').click();await page.waitForTimeout(400);
  assert.equal(await page.locator(".discipline-nav a[aria-current=location]").getAttribute("href"),"#selected");
