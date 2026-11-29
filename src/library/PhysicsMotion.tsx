@@ -15,7 +15,7 @@ function useReduced(){
  return value;
 }
 /** Retargeting never resets the current position or velocity. RAF runs only while unsettled. */
-export function useSpringVector(target:readonly number[],config:SpringConfig=DEFAULT_SPRING){
+export function useSpringVector(target:readonly number[],config:SpringConfig=DEFAULT_SPRING,immediate=false){
  const states=useRef<SpringState[]>(target.map(position=>({position,velocity:0})));
  const [values,setValues]=useState<number[]>(()=>[...target]);const reduced=useReduced();
  const key=target.join(",");
@@ -24,7 +24,7 @@ export function useSpringVector(target:readonly number[],config:SpringConfig=DEF
   let frame=0,last=performance.now();
   if(states.current.length!==target.length)states.current=target.map(position=>({position,velocity:0}));
   const snap=()=>{states.current=target.map(position=>({position,velocity:0}));setValues([...target])};
-  if(reduced){snap();return}
+  if(reduced||immediate){snap();return}
   const run=(now:number)=>{
    const dt=Math.max(0,(now-last)/1000);last=now;let moving=false;
    states.current=states.current.map((s,i)=>{const next=springStep(s,target[i],dt,settings.current);if(springSettled(next,target[i]))return {position:target[i],velocity:0};moving=true;return next});
@@ -32,7 +32,7 @@ export function useSpringVector(target:readonly number[],config:SpringConfig=DEF
   };
   if(states.current.every((s,i)=>springSettled(s,target[i])))snap();else frame=requestAnimationFrame(run);
   return()=>cancelAnimationFrame(frame);
- },[key,reduced,config.stiffness,config.damping,config.mass]);
+ },[key,reduced,immediate,config.stiffness,config.damping,config.mass]);
  return values.length===target.length?values:[...target];
 }
 export type InterruptibleCardProps=Styled&{expanded:boolean;onExpandedChange:(value:boolean)=>void;title:ReactNode;subtitle?:ReactNode;artwork:ReactNode;children?:ReactNode;actions?:ReactNode;spring?:SpringConfig;collapsedWidth?:number;expandedWidth?:number;collapsedHeight?:number;expandedHeight?:number;label?:string};
