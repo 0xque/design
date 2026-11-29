@@ -1,7 +1,7 @@
 ---
-const {name,id,source,wide=false}=Astro.props as {name:string;id:string;source?:string;wide?:boolean};
+const {name,id,source,wide=false,hint}=Astro.props as {name:string;id:string;source?:string;wide?:boolean;hint?:string};
 ---
 <article class:list={["gallery-tile",wide&&"gallery-wide"]} id={id}>
   <div class="gallery-stage gallery-motion"><slot/></div>
-  <footer class="gallery-caption"><h3>{name}</h3>{source&&<a href={source} download title={"Download "+name+" source"} aria-label={"Download "+name+" source"}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 4-4 4 4 4m6-8 4 4-4 4M9 3 7 13"/></svg></a>}</footer>
+  <footer class="gallery-caption"><h3>{name}</h3><div class="gallery-caption-actions">{hint&&<span class="gallery-interaction-hint">{hint}</span>}{source&&<a href={source} download title={"Download "+name+" source"} aria-label={"Download "+name+" source"}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 4-4 4 4 4m6-8 4 4-4 4M9 3 7 13"/></svg></a>}</div></footer>
 </article>

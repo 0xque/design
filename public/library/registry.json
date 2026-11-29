@@ -1,6 +1,6 @@
 {
   "name": "querencia-design",
-  "version": "0.10.2",
+  "version": "0.11.0",
   "distribution": "source modules",
   "license": "AGPL-3.0",
   "dependencies": {
@@ -455,7 +455,7 @@
         "physics-motion.css",
         "spring-physics.ts"
       ],
-      "description": "Real rectangular selection drives category totals, plot highlights, and histogram from one dataset."
+      "description": "Rectangular brushing synchronizes scatter points, category totals and histogram counts; optional category colors carry through all three views."
     },
     {
       "name": "ElasticContourSurface",
@@ -829,5 +829,15 @@
       ],
       "groupedSpecimens": []
     }
+  ],
+  "featuredSpecimens": [
+    "fluid-reorder-grid",
+    "linked-data-brushing",
+    "workspace-docking",
+    "elastic-drawer",
+    "spotlight-search",
+    "proximity-dock",
+    "focus-lens",
+    "contextual-toolbar"
   ]
 }
