@@ -39,3 +39,9 @@ with shared CSS and an analytical spring solver. See public/library/physics-moti
 The numerical tests cover the damping regimes, time-step composition and retargeting.
 Run node --experimental-strip-types scripts/physics-test.mjs and serve the built site
 before running scripts/physics-gallery-test.cjs (BASE_URL, PLAYWRIGHT_MODULE, CHROMIUM_PATH).
+
+## Pull requests and checks
+
+Use the Node version in .node-version. Install dependencies with `npm ci --ignore-scripts`, then `npx playwright install chromium` (on Linux CI use `--with-deps chromium`). Run `npm test` to build, check the spring solver and run the four public gallery browser suites. The browser runner starts and stops its own local preview. If using an existing Chromium installation, set CHROMIUM_PATH to its executable. No separate project checkout is required.
+
+Create a feature branch from main, commit the change, push the branch and open a pull request. The Gallery checks workflow runs on pull requests and pushes to main. Deployments remain separate from CI; no Cloudflare credentials are required for tests. The archived Orchard reference is excluded from the public gallery and its CI suite.
