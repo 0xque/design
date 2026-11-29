@@ -22,3 +22,10 @@ The six existing Craft studies from PR 16 are retained. Not all of their
 states were enlarged in the recording. The original site's custom font
 and branded artwork are not distributed; exact pixel parity across fonts,
 browser zoom, video compression and display scaling is not asserted.
+
+ThemeMorphIcon: a standalone React SVG glyph with a continuous moving mask,
+changing disk radius, retracting rays and a lightly overshooting timing curve.
+Pass mode="light" or mode="dark" for controlled use, or omit it to inherit
+the gallery/data-theme ancestor. Copy ThemeMorphIcon.tsx and theme-morph-icon.css.
+The gallery header and proximity dock share this glyph. The initiating SVG is
+isolated from the root view-transition snapshot during the circular reveal.

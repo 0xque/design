@@ -1,6 +1,6 @@
 {
   "name": "querencia-design",
-  "version": "0.14.0",
+  "version": "0.14.1",
   "distribution": "source modules",
   "license": "AGPL-3.0",
   "dependencies": {
@@ -807,6 +807,14 @@
         "reference-interactions.css"
       ],
       "description": "Six-action floating toolbar with shared moving tooltip and configurable items."
+    },
+    {
+      "name": "ThemeMorphIcon",
+      "files": [
+        "ThemeMorphIcon.tsx",
+        "theme-morph-icon.css"
+      ],
+      "description": "Continuous sun/crescent geometry with retracting rays, spring-like overshoot and reduced motion. Controlled mode or inherited theme."
     }
   ],
   "sourceArchive": "source.tar.gz",
