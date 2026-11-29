@@ -44,7 +44,7 @@ body.gallery-page{background:#09090b;color:#f4f4f5;margin:0}
 .gallery-stage:has(.q-pop){overflow:visible}
 .gallery-stage:has(.q-pop) .q-pop{font-family:var(--font-family-sans)}
 .gallery-stage:has(.q-pop) .q-pop input:focus-visible{outline-color:var(--color-focus)}
-.gallery-stage:has(.q-file-disclosure) :is(summary,button,input):focus-visible{outline-color:#926516}
+.gallery-stage:has(.repro-file-stage) :is(summary,button,input):focus-visible{outline-color:#e4e4e8;outline-offset:-2px}
 .gallery-stage:has(.repro-marker-stage) :is(button,input):focus-visible{outline-color:#926516}
 .gallery-stage:has(.repro-reader) :is(button,input,summary):focus-visible{outline-color:#926516}
 
