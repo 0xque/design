@@ -24,3 +24,4 @@ export * from "./PhysicalStudies";
 export * from "./DataReadout";
 export * from "./SignatureStudies";
 export * from "./SignatureMaterials";
+export * from "./ProductInteractions";

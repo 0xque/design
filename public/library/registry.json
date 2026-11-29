@@ -1,6 +1,6 @@
 {
   "name": "querencia-design",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "distribution": "source modules",
   "license": "AGPL-3.0",
   "dependencies": {
@@ -710,6 +710,54 @@
         "tailwindcss"
       ],
       "source": "Use the complete source archive for the shared Bklit TooltipBox/TooltipContent modules, utility imports, and Tailwind theme."
+    },
+    {
+      "name": "SmartQueryComposer",
+      "files": [
+        "ProductInteractions.tsx",
+        "product-interactions.css"
+      ],
+      "description": "Editable nested query AST with field suggestions and actual record matching."
+    },
+    {
+      "name": "HierarchicalDragTree",
+      "files": [
+        "ProductInteractions.tsx",
+        "product-interactions.css"
+      ],
+      "description": "Pointer and keyboard tree moves, hover expansion, cycle-safe nesting and visible drop indicators."
+    },
+    {
+      "name": "ConstraintSplitPanes",
+      "files": [
+        "ProductInteractions.tsx",
+        "product-interactions.css"
+      ],
+      "description": "Direct pointer resizing, constrained widths, snap hysteresis and interruptible collapse/restore."
+    },
+    {
+      "name": "TimelineEditor",
+      "files": [
+        "ProductInteractions.tsx",
+        "product-interactions.css"
+      ],
+      "description": "Controlled clips, collision-aware movement and trim, edge snapping and playhead scrubbing."
+    },
+    {
+      "name": "AdvancedDataTable",
+      "files": [
+        "ProductInteractions.tsx",
+        "product-interactions.css"
+      ],
+      "description": "Controlled column order, width, pinning, sorting and animated column placement."
+    },
+    {
+      "name": "TransactionalUndo",
+      "files": [
+        "ProductInteractions.tsx",
+        "product-interactions.css"
+      ],
+      "description": "Compact in-flow notification and generic inverse-operation state hook."
     }
   ],
   "sourceArchive": "source.tar.gz",
@@ -728,6 +776,7 @@
       "id": "motion",
       "label": "Motion",
       "specimens": [
+        "transactional-undo",
         "momentum-handoff",
         "cross-surface-handoff",
         "directional-navigation",
@@ -746,6 +795,8 @@
       "id": "input",
       "label": "Input",
       "specimens": [
+        "hierarchical-drag-tree",
+        "smart-query-composer",
         "ink-to-geometry",
         "intelligent-connectors",
         "intelligent-snapping",
@@ -768,6 +819,7 @@
       "id": "spatial-ui",
       "label": "Spatial UI",
       "specimens": [
+        "constraint-aware-split-panes",
         "focus-lens",
         "workspace-docking",
         "contextual-toolbar",
@@ -802,6 +854,8 @@
       "id": "data",
       "label": "Data",
       "specimens": [
+        "advanced-data-table",
+        "timeline-editor",
         "temporal-comparison",
         "linked-data-brushing",
         "semantic-zoom",
