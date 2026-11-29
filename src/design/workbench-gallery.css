@@ -1,0 +1,18 @@
+.gallery-workbench-sample {
+  width: min(100%, 38rem);
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--space-5);
+  display: grid;
+  gap: var(--space-2);
+}
+.gallery-workbench-sample > astro-island {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-2);
+}
+#breadcrumb-overflow .gallery-stage { overflow: visible; }
+#breadcrumb-overflow:has(details[open]) { position: relative; z-index: 3; }
+@media (max-width: 740px) {
+  .gallery-workbench-sample { padding: var(--space-4); }
+}

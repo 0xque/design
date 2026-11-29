@@ -67,7 +67,7 @@ try{
  await page.keyboard.press("Escape");
  assert.equal(await page.locator(".q-table tbody tr").count(),1);
  await page.getByRole("button",{name:"Category: Research"}).click();
- await page.getByRole("button",{name:"Clear selection"}).click();
+ await page.getByRole("dialog",{name:"Category: Research"}).getByRole("button",{name:"Clear selection",exact:true}).click();
  await page.keyboard.press("Escape");
  assert.equal(await page.locator(".q-table tbody tr").count(),3);
  await page.getByRole("button",{name:"Minutes",exact:false}).click();

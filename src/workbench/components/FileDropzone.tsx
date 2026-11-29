@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 import { Button } from "../../library/Primitives";
 import { collectFiles, type FileRules } from "./capture-state";
 import "./workbench.css";
@@ -8,15 +8,16 @@ export type FileDropzoneProps = FileRules & {
   description?: string;
   files: readonly File[];
   onChange: (files: File[]) => void;
+  renderActions?: (addFiles: (files: Iterable<File>) => void) => ReactNode;
 };
 
-export function FileDropzone({ label, description, files, onChange, accept, maxBytes, maxFiles }: FileDropzoneProps) {
+export function FileDropzone({ label, description, files, onChange, accept, maxBytes, maxFiles, renderActions }: FileDropzoneProps) {
   const id = useId();
   const picker = useRef<HTMLInputElement>(null);
   const dragDepth = useRef(0);
   const [dragging, setDragging] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
-  function add(incoming: FileList) {
+  function add(incoming: Iterable<File>) {
     const result = collectFiles(files, incoming, { accept, maxBytes, maxFiles });
     setErrors(result.errors);
     if (result.files.length !== files.length) onChange(result.files);
@@ -45,6 +46,7 @@ export function FileDropzone({ label, description, files, onChange, accept, maxB
         }}/>
       <Button id={id + "-choose"} aria-describedby={description ? id : undefined} onClick={() => picker.current?.click()}>Choose files</Button>
     </div>
+    {renderActions?.(add)}
     {files.length > 0 && <ul className="wb-rows" aria-label="Selected files">
       {files.map((file, index) => <li key={`${file.name}-${file.lastModified}-${file.size}-${file.type}`}>
         <span><b>{file.name}</b> <small className="wb-muted">{file.size} B</small></span>

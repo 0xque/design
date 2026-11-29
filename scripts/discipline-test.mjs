@@ -38,7 +38,7 @@ try{
  const ids=["selected","motion","input","spatial-ui","typography","data","materials"];
  assert.deepEqual(await page.locator(".gallery-discipline").evaluateAll(els=>els.map(el=>el.id)),ids);
  assert.deepEqual(await page.locator(".discipline-nav a").evaluateAll(els=>els.map(el=>el.hash)),ids.map(id=>"#"+id));
- assert.equal(await page.locator(".gallery-tile").count(),76);
+ assert.equal(await page.locator(".gallery-tile").count(),92);
  const featured=["fluid-reorder-grid", "linked-data-brushing", "workspace-docking", "elastic-drawer", "spotlight-search", "proximity-dock", "focus-lens", "contextual-toolbar"];
  assert.deepEqual(await page.locator("#selected .gallery-tile").evaluateAll(els=>els.map(el=>el.id)),featured);
  assert.equal(await page.locator("#selected .gallery-interaction-hint").count(),8);
@@ -68,5 +68,5 @@ try{
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,width+"px horizontal overflow");
  }
  assert.deepEqual(errors,[]);
- console.log("PASS curated opening, six categories, 76 unique specimens, sticky navigation, counts and mobile layout");
+ console.log("PASS curated opening, six categories, 92 unique specimens, sticky navigation, counts and mobile layout");
 }finally{await browser.close()}

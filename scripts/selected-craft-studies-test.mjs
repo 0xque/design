@@ -11,10 +11,10 @@ try{
  await page.goto(base,{waitUntil:"networkidle"});
  const ids=["brightness","wheel-input","exclusion-tabs","copy-paste","hold-enter-to-confirm","command-menu"];
  const ready=async id=>{const tile=page.locator("#"+id);await tile.scrollIntoViewIfNeeded();await page.waitForFunction(id=>!document.querySelector("#"+id+" astro-island[ssr]"),id);return tile;};
- assert.equal(await page.locator(".gallery-tile").count(),76);
+ assert.equal(await page.locator(".gallery-tile").count(),92);
  for(const id of ids){assert.equal(await page.locator("#"+id).count(),1);assert.equal(await page.locator("#"+id+" .gallery-caption a").getAttribute("href"),"/library/SelectedCraftStudies.tsx");}
  for(const file of ["SelectedCraftStudies.tsx","selected-craft-studies.css","index.ts"]){const response=await page.request.get(base+"library/"+file);assert.equal(response.status(),200);assert.equal(await response.text(),await readFile("src/library/"+file,"utf8"));}
- results.push("PASS 76 specimens, six unique cards and matching source downloads");
+ results.push("PASS 92 specimens, six unique cards and matching source downloads");
  const bright=await ready("brightness"),slider=bright.getByRole("slider");
  await slider.focus();await slider.press("End");assert.equal(await slider.getAttribute("aria-valuenow"),"100");assert.equal(await bright.locator(".sc-light-preview").evaluate(el=>getComputedStyle(el).filter),"brightness(1)");
  await slider.press("Home");assert.equal(await bright.locator(".sc-light-preview").evaluate(el=>getComputedStyle(el).filter),"brightness(0)");

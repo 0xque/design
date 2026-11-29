@@ -815,6 +815,204 @@
         "theme-morph-icon.css"
       ],
       "description": "Continuous sun/crescent geometry with retracting rays, spring-like overshoot and reduced motion. Controlled mode or inherited theme."
+    },
+    {
+      "name": "ShortcutRecorder",
+      "files": [
+        "components/ShortcutRecorder.tsx",
+        "components/workbench.css",
+        "components/capture-state.ts",
+        "Primitives.tsx",
+        "primitives.css"
+      ],
+      "description": "Record a key chord and detect conflicts against existing assignments.",
+      "specimen": "shortcut-recorder",
+      "discipline": "input"
+    },
+    {
+      "name": "FileDropzone",
+      "files": [
+        "components/FileDropzone.tsx",
+        "components/workbench.css",
+        "components/capture-state.ts",
+        "Primitives.tsx",
+        "primitives.css"
+      ],
+      "description": "Select or drop files with type, size, count and duplicate validation.",
+      "specimen": "file-dropzone",
+      "discipline": "input"
+    },
+    {
+      "name": "TokenComposer",
+      "files": [
+        "components/TokenComposer.tsx",
+        "components/workbench.css",
+        "components/editing-state.ts",
+        "Primitives.tsx",
+        "primitives.css"
+      ],
+      "description": "Create, paste, edit and delete tokens with the keyboard.",
+      "specimen": "token-composer",
+      "discipline": "input"
+    },
+    {
+      "name": "NumberScrubber",
+      "files": [
+        "components/NumberScrubber.tsx",
+        "components/workbench.css",
+        "components/editing-state.ts"
+      ],
+      "description": "Edit a bounded number by dragging or typing.",
+      "specimen": "number-scrubber",
+      "discipline": "input"
+    },
+    {
+      "name": "AsyncCombobox",
+      "files": [
+        "components/AsyncCombobox.tsx",
+        "components/workbench.css",
+        "components/lookup-state.ts",
+        "Primitives.tsx",
+        "primitives.css"
+      ],
+      "description": "Search asynchronous options with keyboard controls, cancellation, retry and offline states.",
+      "specimen": "async-combobox",
+      "discipline": "input"
+    },
+    {
+      "name": "UnitAwareMeasurementField",
+      "files": [
+        "components/UnitAwareMeasurementField.tsx",
+        "components/workbench.css",
+        "components/reference-state.ts"
+      ],
+      "description": "Edit a measurement and convert between units with validation.",
+      "specimen": "measurement-field",
+      "discipline": "input"
+    },
+    {
+      "name": "BreadcrumbOverflow",
+      "files": [
+        "components/BreadcrumbOverflow.tsx",
+        "components/workbench.css",
+        "components/editing-state.ts"
+      ],
+      "description": "Collapse middle breadcrumb links into an accessible disclosure.",
+      "specimen": "breadcrumb-overflow",
+      "discipline": "spatial-ui"
+    },
+    {
+      "name": "ScrollRestorationRegion",
+      "files": [
+        "components/ScrollRestorationRegion.tsx",
+        "components/workbench.css",
+        "components/lookup-state.ts"
+      ],
+      "description": "Preserve independent scroll positions while changing records or views.",
+      "specimen": "scroll-restoration-region",
+      "discipline": "spatial-ui"
+    },
+    {
+      "name": "InPageShortcutsOverlay",
+      "files": [
+        "components/InPageShortcutsOverlay.tsx",
+        "components/workbench.css",
+        "components/reference-state.ts",
+        "Primitives.tsx",
+        "primitives.css"
+      ],
+      "description": "An in-page shortcut guide with searchable groups and native modal focus handling.",
+      "specimen": "shortcuts-overlay",
+      "discipline": "spatial-ui"
+    },
+    {
+      "name": "ConflictResolver",
+      "files": [
+        "components/ConflictResolver.tsx",
+        "components/workbench.css",
+        "components/editing-state.ts",
+        "Primitives.tsx",
+        "primitives.css"
+      ],
+      "description": "Compare incoming and local fields, then confirm choices per conflict.",
+      "specimen": "conflict-resolver",
+      "discipline": "spatial-ui"
+    },
+    {
+      "name": "ChangeGutter",
+      "files": [
+        "components/ChangeGutter.tsx",
+        "components/workbench.css",
+        "components/capture-state.ts",
+        "Primitives.tsx",
+        "primitives.css"
+      ],
+      "description": "Navigate annotated lines with review markers and next/previous actions.",
+      "specimen": "change-gutter",
+      "discipline": "data"
+    },
+    {
+      "name": "KeyValueInspector",
+      "files": [
+        "components/KeyValueInspector.tsx",
+        "components/workbench.css",
+        "components/lookup-state.ts",
+        "Primitives.tsx",
+        "primitives.css"
+      ],
+      "description": "Inspect nested records and copy individual values.",
+      "specimen": "key-value-inspector",
+      "discipline": "data"
+    },
+    {
+      "name": "JobQueueControls",
+      "files": [
+        "components/JobQueueControls.tsx",
+        "components/workbench.css",
+        "components/lookup-state.ts",
+        "Primitives.tsx",
+        "primitives.css"
+      ],
+      "description": "Present, pause, retry and cancel caller-owned background jobs.",
+      "specimen": "job-queue-controls",
+      "discipline": "data"
+    },
+    {
+      "name": "AvailabilityPicker",
+      "files": [
+        "components/AvailabilityPicker.tsx",
+        "components/workbench.css",
+        "components/lookup-state.ts",
+        "Primitives.tsx",
+        "primitives.css"
+      ],
+      "description": "Select a contiguous booking range across enabled time slots.",
+      "specimen": "availability-picker",
+      "discipline": "data"
+    },
+    {
+      "name": "VirtualList",
+      "files": [
+        "components/VirtualList.tsx",
+        "components/workbench.css",
+        "components/capture-state.ts"
+      ],
+      "description": "Render a moving window of a large list with keyboard navigation and selection.",
+      "specimen": "virtual-list",
+      "discipline": "data"
+    },
+    {
+      "name": "CodeRangeSelector",
+      "files": [
+        "components/CodeRangeSelector.tsx",
+        "components/workbench.css",
+        "components/reference-state.ts",
+        "Primitives.tsx",
+        "primitives.css"
+      ],
+      "description": "Select and copy source lines with precise range metadata.",
+      "specimen": "code-range-selector",
+      "discipline": "data"
     }
   ],
   "sourceArchive": "source.tar.gz",
