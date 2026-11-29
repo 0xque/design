@@ -1,0 +1,4712 @@
+{
+  "source": {
+    "repo": "https://github.com/hackclub/orchard",
+    "revision": "57787ae019484f48281d6ae844c9608f6782d6bb",
+    "license": "AGPL-3.0-only",
+    "tracked_paths": 3695,
+    "audited_source_files": 891,
+    "counts": {
+      "Documentation components": 13,
+      "Documentation overrides": 10,
+      "Application components": 224,
+      "Patterns": 32,
+      "Primitives": 117,
+      "Landing components": 27
+    },
+    "scope": "Source audit, not computed DOM. App-specific components are inventoried and extracted as reference source; native demos only for isolated fixture-backed components. Fonts are named but not included."
+  },
+  "declarations": [
+    {
+      "token": "--neutral-1",
+      "value": "#f7eded",
+      "line": 2,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-2",
+      "value": "#f2e6e6",
+      "line": 3,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-3",
+      "value": "#eddfdf",
+      "line": 4,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-4",
+      "value": "#e6d8d8",
+      "line": 5,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-5",
+      "value": "#d8cbcb",
+      "line": 6,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-6",
+      "value": "#beb1b1",
+      "line": 7,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-7",
+      "value": "#9c9191",
+      "line": 8,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-8",
+      "value": "#877c7c",
+      "line": 9,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-9",
+      "value": "#594f50",
+      "line": 10,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-10",
+      "value": "#221e1e",
+      "line": 11,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-app",
+      "value": "#f7eeee",
+      "line": 12,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-surface",
+      "value": "#fffafa",
+      "line": 13,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-raised",
+      "value": "#fffbfb",
+      "line": 14,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-border",
+      "value": "#eddedd",
+      "line": 15,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-chrome",
+      "value": "#fffafa",
+      "line": 16,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-chrome-mix",
+      "value": "84%",
+      "line": 17,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-1",
+      "value": "#faf6f5",
+      "line": 18,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-2",
+      "value": "#f8eded",
+      "line": 19,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-3",
+      "value": "#f6e3e2",
+      "line": 20,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-4",
+      "value": "#f3d2d1",
+      "line": 21,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-5",
+      "value": "#efb7b6",
+      "line": 22,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-6",
+      "value": "#ee9494",
+      "line": 23,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-7",
+      "value": "#df3047",
+      "line": 24,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-8",
+      "value": "#c42b3e",
+      "line": 25,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-9",
+      "value": "#ad2c3a",
+      "line": 26,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-10",
+      "value": "#4c1c1e",
+      "line": 27,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-contrast",
+      "value": "#ffffff",
+      "line": 28,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-solid",
+      "value": "#df3047",
+      "line": 29,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-solid-hover",
+      "value": "#cf193a",
+      "line": 30,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-1",
+      "value": "#faf5f5",
+      "line": 31,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-2",
+      "value": "#f8edec",
+      "line": 32,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-3",
+      "value": "#f7e3e0",
+      "line": 33,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-4",
+      "value": "#f4d1ce",
+      "line": 34,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-5",
+      "value": "#f1b7b1",
+      "line": 35,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-6",
+      "value": "#f1948c",
+      "line": 36,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-7",
+      "value": "#e42933",
+      "line": 37,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-8",
+      "value": "#c8252d",
+      "line": 38,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-9",
+      "value": "#b1282b",
+      "line": 39,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-10",
+      "value": "#4e1b19",
+      "line": 40,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-contrast",
+      "value": "#ffffff",
+      "line": 41,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-solid",
+      "value": "#e42933",
+      "line": 42,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-solid-hover",
+      "value": "#d40a24",
+      "line": 43,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-1",
+      "value": "#faf6f1",
+      "line": 44,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-2",
+      "value": "#f8efe2",
+      "line": 45,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-3",
+      "value": "#f7e5ce",
+      "line": 46,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-4",
+      "value": "#f4d6ad",
+      "line": 47,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-5",
+      "value": "#f0bd76",
+      "line": 48,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-6",
+      "value": "#e0a54a",
+      "line": 49,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-7",
+      "value": "#f6ae36",
+      "line": 50,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-8",
+      "value": "#e29f31",
+      "line": 51,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-9",
+      "value": "#815b1e",
+      "line": 52,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-10",
+      "value": "#3a2b16",
+      "line": 53,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-contrast",
+      "value": "#191510",
+      "line": 54,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-solid",
+      "value": "#a16c00",
+      "line": 55,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-solid-hover",
+      "value": "#906000",
+      "line": 56,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-1",
+      "value": "#effaf2",
+      "line": 57,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-2",
+      "value": "#def8e3",
+      "line": 58,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-3",
+      "value": "#c4f7d0",
+      "line": 59,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-4",
+      "value": "#93f4af",
+      "line": 60,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-5",
+      "value": "#6de493",
+      "line": 61,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-6",
+      "value": "#53cd7d",
+      "line": 62,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-7",
+      "value": "#279753",
+      "line": 63,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-8",
+      "value": "#319054",
+      "line": 64,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-9",
+      "value": "#237542",
+      "line": 65,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-10",
+      "value": "#193521",
+      "line": 66,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-contrast",
+      "value": "#121813",
+      "line": 67,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-solid",
+      "value": "#0c8845",
+      "line": 68,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-solid-hover",
+      "value": "#00793b",
+      "line": 69,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-1",
+      "value": "#f5f7fa",
+      "line": 70,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-2",
+      "value": "#ebf1f8",
+      "line": 71,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-3",
+      "value": "#dfe9f6",
+      "line": 72,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-4",
+      "value": "#cbddf3",
+      "line": 73,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-5",
+      "value": "#adcaf0",
+      "line": 74,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-6",
+      "value": "#86b4ef",
+      "line": 75,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-7",
+      "value": "#227fe7",
+      "line": 76,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-8",
+      "value": "#3180dc",
+      "line": 77,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-9",
+      "value": "#1f63b1",
+      "line": 78,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-10",
+      "value": "#162e4c",
+      "line": 79,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-contrast",
+      "value": "#12161b",
+      "line": 80,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-solid",
+      "value": "#1476dd",
+      "line": 81,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-solid-hover",
+      "value": "#0068cb",
+      "line": 82,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-1",
+      "value": "#231819",
+      "line": 86,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-2",
+      "value": "#2a1d1e",
+      "line": 87,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-3",
+      "value": "#322425",
+      "line": 88,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-4",
+      "value": "#37292a",
+      "line": 89,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-5",
+      "value": "#473839",
+      "line": 90,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-6",
+      "value": "#625354",
+      "line": 91,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-7",
+      "value": "#8f8081",
+      "line": 92,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-8",
+      "value": "#837475",
+      "line": 93,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-9",
+      "value": "#a19594",
+      "line": 94,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-10",
+      "value": "#f2ecec",
+      "line": 95,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-app",
+      "value": "#180c0d",
+      "line": 96,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-surface",
+      "value": "#1c1111",
+      "line": 97,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-raised",
+      "value": "#241919",
+      "line": 98,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-border",
+      "value": "#2f2222",
+      "line": 99,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-chrome",
+      "value": "#241919",
+      "line": 100,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--neutral-chrome-mix",
+      "value": "86%",
+      "line": 101,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-1",
+      "value": "#271515",
+      "line": 102,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-2",
+      "value": "#321a1a",
+      "line": 103,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-3",
+      "value": "#412021",
+      "line": 104,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-4",
+      "value": "#562829",
+      "line": 105,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-5",
+      "value": "#743335",
+      "line": 106,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-6",
+      "value": "#9a3e43",
+      "line": 107,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-7",
+      "value": "#eb4b58",
+      "line": 108,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-8",
+      "value": "#ec7477",
+      "line": 109,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-9",
+      "value": "#e8acab",
+      "line": 110,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-10",
+      "value": "#f1e9e8",
+      "line": 111,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-contrast",
+      "value": "#1b1414",
+      "line": 112,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-solid",
+      "value": "#da394a",
+      "line": 113,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--accent-solid-hover",
+      "value": "#ca273d",
+      "line": 114,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-1",
+      "value": "#281413",
+      "line": 115,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-2",
+      "value": "#331917",
+      "line": 116,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-3",
+      "value": "#42201e",
+      "line": 117,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-4",
+      "value": "#582724",
+      "line": 118,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-5",
+      "value": "#76322e",
+      "line": 119,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-6",
+      "value": "#9c3d39",
+      "line": 120,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-7",
+      "value": "#ee4848",
+      "line": 121,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-8",
+      "value": "#ef736c",
+      "line": 122,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-9",
+      "value": "#eaaca6",
+      "line": 123,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-10",
+      "value": "#f2e9e8",
+      "line": 124,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-contrast",
+      "value": "#1b1413",
+      "line": 125,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-solid",
+      "value": "#dd363a",
+      "line": 126,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--red-solid-hover",
+      "value": "#cd222c",
+      "line": 127,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-1",
+      "value": "#1f1a12",
+      "line": 128,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-2",
+      "value": "#282016",
+      "line": 129,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-3",
+      "value": "#34291c",
+      "line": 130,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-4",
+      "value": "#433522",
+      "line": 131,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-5",
+      "value": "#5b462a",
+      "line": 132,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-6",
+      "value": "#775b33",
+      "line": 133,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-7",
+      "value": "#f2af48",
+      "line": 134,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-8",
+      "value": "#dda145",
+      "line": 135,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-9",
+      "value": "#e7b36a",
+      "line": 136,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-10",
+      "value": "#f2eae0",
+      "line": 137,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-contrast",
+      "value": "#191510",
+      "line": 138,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-solid",
+      "value": "#a16c00",
+      "line": 139,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--amber-solid-hover",
+      "value": "#906000",
+      "line": 140,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-1",
+      "value": "#131d16",
+      "line": 141,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-2",
+      "value": "#18251b",
+      "line": 142,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-3",
+      "value": "#1e3023",
+      "line": 143,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-4",
+      "value": "#253f2c",
+      "line": 144,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-5",
+      "value": "#2e5439",
+      "line": 145,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-6",
+      "value": "#386e48",
+      "line": 146,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-7",
+      "value": "#3aa460",
+      "line": 147,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-8",
+      "value": "#46b86e",
+      "line": 148,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-9",
+      "value": "#74d791",
+      "line": 149,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-10",
+      "value": "#dcf2e1",
+      "line": 150,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-contrast",
+      "value": "#121813",
+      "line": 151,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-solid",
+      "value": "#118846",
+      "line": 152,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--green-solid-hover",
+      "value": "#00793c",
+      "line": 153,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-1",
+      "value": "#121b27",
+      "line": 154,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-2",
+      "value": "#162232",
+      "line": 155,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-3",
+      "value": "#1c2c41",
+      "line": 156,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-4",
+      "value": "#223956",
+      "line": 157,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-5",
+      "value": "#2b4b74",
+      "line": 158,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-6",
+      "value": "#34629a",
+      "line": 159,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-7",
+      "value": "#3e8dec",
+      "line": 160,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-8",
+      "value": "#64a1ed",
+      "line": 161,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-9",
+      "value": "#a1c0e9",
+      "line": 162,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-10",
+      "value": "#e7ecf2",
+      "line": 163,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-contrast",
+      "value": "#12161b",
+      "line": 164,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-solid",
+      "value": "#2576d4",
+      "line": 165,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--blue-solid-hover",
+      "value": "#1268c5",
+      "line": 166,
+      "source": "apps/frontend/src/lib/design/scales.css"
+    },
+    {
+      "token": "--bg-app",
+      "value": "var(--neutral-app)",
+      "line": 8,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--bg-sheet",
+      "value": "var(--neutral-surface)",
+      "line": 9,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--bg-surface",
+      "value": "var(--neutral-surface)",
+      "line": 10,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--bg-raised",
+      "value": "var(--neutral-raised)",
+      "line": 11,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--bg-sunken",
+      "value": "var(--neutral-1)",
+      "line": 12,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--bg-hover",
+      "value": "var(--neutral-2)",
+      "line": 13,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--bg-active",
+      "value": "var(--neutral-3)",
+      "line": 14,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--bg-overlay",
+      "value": "var(--neutral-raised)",
+      "line": 15,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--ink",
+      "value": "var(--neutral-10)",
+      "line": 17,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-default",
+      "value": "var(--neutral-10)",
+      "line": 19,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-muted",
+      "value": "var(--neutral-9)",
+      "line": 20,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-faint",
+      "value": "var(--neutral-8)",
+      "line": 21,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-link",
+      "value": "var(--accent-9)",
+      "line": 22,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-on-accent",
+      "value": "var(--accent-contrast)",
+      "line": 23,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--border-default",
+      "value": "var(--neutral-border)",
+      "line": 25,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--border-strong",
+      "value": "var(--neutral-5)",
+      "line": 26,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--accent",
+      "value": "var(--accent-7)",
+      "line": 28,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--accent-hover",
+      "value": "var(--accent-8)",
+      "line": 29,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--accent-subtle",
+      "value": "var(--accent-2)",
+      "line": 30,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--focus-ring",
+      "value": "color-mix(in oklab, var(--accent-7) 24%, transparent)",
+      "line": 31,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--focus-ring-color",
+      "value": "var(--accent-7)",
+      "line": 32,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--focus-ring-width",
+      "value": "2px",
+      "line": 33,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--focus-ring-offset",
+      "value": "2px",
+      "line": 34,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-success",
+      "value": "var(--green-9)",
+      "line": 36,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-warning",
+      "value": "var(--amber-9)",
+      "line": 37,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-error",
+      "value": "var(--red-9)",
+      "line": 38,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-info",
+      "value": "var(--blue-9)",
+      "line": 39,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-neutral",
+      "value": "var(--neutral-9)",
+      "line": 40,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-progress",
+      "value": "var(--amber-9)",
+      "line": 41,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-success-solid",
+      "value": "var(--green-7)",
+      "line": 43,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-warning-solid",
+      "value": "var(--amber-7)",
+      "line": 44,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-error-solid",
+      "value": "var(--red-7)",
+      "line": 45,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-info-solid",
+      "value": "var(--blue-7)",
+      "line": 46,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-neutral-solid",
+      "value": "var(--neutral-7)",
+      "line": 47,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-progress-solid",
+      "value": "var(--amber-7)",
+      "line": 48,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-deploy-solid",
+      "value": "oklch(0.62 0.19 293)",
+      "line": 49,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-deploy",
+      "value": "oklch(0.5 0.19 293)",
+      "line": 50,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-deploy-bg",
+      "value": "oklch(0.96 0.03 293)",
+      "line": 51,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-success-bg",
+      "value": "var(--green-2)",
+      "line": 53,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-success-border",
+      "value": "var(--green-4)",
+      "line": 54,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-warning-bg",
+      "value": "var(--amber-2)",
+      "line": 55,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-warning-border",
+      "value": "var(--amber-4)",
+      "line": 56,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-error-bg",
+      "value": "var(--red-2)",
+      "line": 57,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-error-border",
+      "value": "var(--red-4)",
+      "line": 58,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-info-bg",
+      "value": "var(--blue-2)",
+      "line": 59,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-info-border",
+      "value": "var(--blue-4)",
+      "line": 60,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-neutral-bg",
+      "value": "var(--neutral-1)",
+      "line": 61,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-neutral-border",
+      "value": "var(--neutral-4)",
+      "line": 62,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-progress-bg",
+      "value": "var(--amber-2)",
+      "line": 63,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-progress-border",
+      "value": "var(--amber-4)",
+      "line": 64,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--material-glass-bg",
+      "value": "color-mix(in oklab, var(--neutral-raised) 78%, transparent)",
+      "line": 66,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--material-glass-filter",
+      "value": "blur(16px) saturate(1.5)",
+      "line": 67,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--material-glass-edge",
+      "value": "color-mix(in oklab, var(--neutral-10) 10%, transparent)",
+      "line": 68,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--shadow-raised",
+      "value": "0 0 0 1px var(--border-default), 0 1px 2px rgb(0 0 0 / 0.04)",
+      "line": 70,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--shadow-glass",
+      "value": "0 1px 2px rgb(0 0 0 / 0.06), 0 20px 44px -22px rgb(0 0 0 / 0.32)",
+      "line": 71,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--bevel-glass",
+      "value": "inset 0 1px 14px rgb(255 255 255 / 0.08)",
+      "line": 72,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--rim-glass",
+      "value": "linear-gradient( 135deg, rgb(255 255 255 / 0.95) 0%, rgb(255 255 255 / 0.45) 12%, rgb(255 255 255 / 0.2) 32%, rgb(255 255 255 / 0.14) 55%, rgb(255 255 255 / 0.3) 82%, rgb(255 255 255 / 0.8) 100% )",
+      "line": 73,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--shadow-floating",
+      "value": "0 0 0 1px var(--material-glass-edge), 0 4px 12px rgb(0 0 0 / 0.06), 0 12px 32px rgb(0 0 0 / 0.08)",
+      "line": 82,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--shadow-overlay",
+      "value": "0 0 0 1px var(--material-glass-edge), 0 12px 24px rgb(0 0 0 / 0.1), 0 32px 64px rgb(0 0 0 / 0.14)",
+      "line": 85,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--radius-control",
+      "value": "0.625rem",
+      "line": 89,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--radius-card",
+      "value": "0.875rem",
+      "line": 90,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--radius-panel",
+      "value": "1.125rem",
+      "line": 91,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--radius-widget",
+      "value": "1.375rem",
+      "line": 92,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--radius-sheet",
+      "value": "1.75rem",
+      "line": 93,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--float-pad",
+      "value": "0.375rem",
+      "line": 94,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--float-r",
+      "value": "calc(var(--radius-panel) * var(--corner-scale))",
+      "line": 95,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--float-item-r",
+      "value": "calc((var(--radius-panel) - var(--float-pad)) * var(--corner-scale))",
+      "line": 96,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--float-item-h",
+      "value": "2.25rem",
+      "line": 97,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--float-item-px",
+      "value": "0.5rem",
+      "line": 98,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--float-item-gap",
+      "value": "0.625rem",
+      "line": 99,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--float-hover",
+      "value": "color-mix(in oklab, var(--neutral-10) 7%, transparent)",
+      "line": 100,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--float-press",
+      "value": "color-mix(in oklab, var(--neutral-10) 11%, transparent)",
+      "line": 101,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--radius-floor",
+      "value": "0.25rem",
+      "line": 102,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--corner",
+      "value": "round",
+      "line": 103,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--corner-scale",
+      "value": "1",
+      "line": 104,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--weight-regular",
+      "value": "450",
+      "line": 106,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--weight-medium",
+      "value": "550",
+      "line": 107,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--weight-semibold",
+      "value": "650",
+      "line": 108,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--weight-display",
+      "value": "800",
+      "line": 109,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--z-base",
+      "value": "0",
+      "line": 111,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--z-sticky",
+      "value": "10",
+      "line": 112,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--z-nav",
+      "value": "40",
+      "line": 113,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--z-dropdown",
+      "value": "600",
+      "line": 114,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--z-modal",
+      "value": "800",
+      "line": 115,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--z-toast",
+      "value": "900",
+      "line": 116,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--z-tooltip",
+      "value": "1000",
+      "line": 117,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--nav-active-bg",
+      "value": "var(--bg-surface)",
+      "line": 119,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--nav-active-fg",
+      "value": "var(--text-default)",
+      "line": 120,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--nav-active-icon",
+      "value": "var(--accent-9)",
+      "line": 121,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--nav-active-shadow",
+      "value": "0 1px 3px color-mix(in oklab, var(--neutral-10) 8%, transparent)",
+      "line": 122,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--material-chrome-bg",
+      "value": "color-mix( in oklab, var(--neutral-chrome) var(--neutral-chrome-mix), transparent )",
+      "line": 123,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--material-chrome-edge",
+      "value": "color-mix(in oklab, var(--neutral-10) 9%, transparent)",
+      "line": 128,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--on-solid",
+      "value": "oklch(1 0 0)",
+      "line": 129,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--solid-sheen",
+      "value": "linear-gradient(oklch(1 0 0 / 0.16), oklch(1 0 0 / 0))",
+      "line": 130,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--solid-edge",
+      "value": "oklch(1 0 0 / 0.28)",
+      "line": 131,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--on-media",
+      "value": "oklch(1 0 0)",
+      "line": 132,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--on-media-muted",
+      "value": "oklch(1 0 0 / 0.74)",
+      "line": 133,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--on-media-fill",
+      "value": "oklch(1 0 0 / 0.16)",
+      "line": 134,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--on-media-fill-hover",
+      "value": "oklch(1 0 0 / 0.26)",
+      "line": 135,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--on-media-edge",
+      "value": "oklch(1 0 0 / 0.22)",
+      "line": 136,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--on-media-shadow",
+      "value": "0 2px 8px oklch(0 0 0 / 0.18)",
+      "line": 137,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--media-veil",
+      "value": "linear-gradient( 90deg, oklch(0 0 0 / 0.58) 0%, oklch(0 0 0 / 0.34) 46%, oklch(0 0 0 / 0.2) 100% ), linear-gradient(180deg, oklch(0 0 0 / 0.06) 0%, oklch(0 0 0 / 0.22) 100%)",
+      "line": 138,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--on-media-pill",
+      "value": "oklch(0 0 0 / 0.26)",
+      "line": 146,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--brand-field",
+      "value": "var(--accent-solid)",
+      "line": 148,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--on-brand",
+      "value": "oklch(1 0 0)",
+      "line": 149,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--on-brand-muted",
+      "value": "color-mix(in oklab, oklch(0.99 0.02 95) 80%, transparent)",
+      "line": 150,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--mark-github",
+      "value": "var(--text-default)",
+      "line": 151,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--mark-gitlab",
+      "value": "#e24329",
+      "line": 152,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--mark-gitlab-mid",
+      "value": "#fc6d26",
+      "line": 153,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--mark-gitlab-light",
+      "value": "#fca326",
+      "line": 154,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--mark-codeberg",
+      "value": "#2185d0",
+      "line": 155,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--mark-gitea",
+      "value": "#609926",
+      "line": 156,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--mark-bitbucket",
+      "value": "#2684ff",
+      "line": 157,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--toast-fill",
+      "value": "var(--bg-raised)",
+      "line": 158,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--toast-ink",
+      "value": "var(--text-default)",
+      "line": 159,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--toast-muted",
+      "value": "var(--text-muted)",
+      "line": 160,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--toast-success",
+      "value": "var(--green-solid)",
+      "line": 161,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--toast-success-on",
+      "value": "var(--on-solid)",
+      "line": 162,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--toast-error",
+      "value": "var(--red-solid)",
+      "line": 163,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--toast-error-on",
+      "value": "var(--on-solid)",
+      "line": 164,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--toast-warning",
+      "value": "var(--amber-solid)",
+      "line": 165,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--toast-warning-on",
+      "value": "var(--on-solid)",
+      "line": 166,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--toast-info",
+      "value": "var(--blue-solid)",
+      "line": 167,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--toast-info-on",
+      "value": "var(--on-solid)",
+      "line": 168,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--toast-loading",
+      "value": "color-mix(in oklab, var(--text-default) 10%, transparent)",
+      "line": 169,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--toast-loading-on",
+      "value": "var(--text-default)",
+      "line": 170,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--page-narrow",
+      "value": "44rem",
+      "line": 172,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--page-default",
+      "value": "64rem",
+      "line": 173,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--page-wide",
+      "value": "84rem",
+      "line": 174,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--setup-field",
+      "value": "#f4f1ea",
+      "line": 176,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--setup-paper",
+      "value": "#fdfbf7",
+      "line": 177,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--setup-paper-deep",
+      "value": "#f8f2e7",
+      "line": 178,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--setup-ink",
+      "value": "#2a2320",
+      "line": 179,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--setup-ink-soft",
+      "value": "#8a7f76",
+      "line": 180,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--setup-ink-faint",
+      "value": "#b5aba2",
+      "line": 181,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--setup-line",
+      "value": "rgba(42, 35, 32, 0.13)",
+      "line": 182,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--setup-crimson",
+      "value": "#bf3747",
+      "line": 183,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--setup-crimson-deep",
+      "value": "#96222f",
+      "line": 184,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--setup-glow-warm",
+      "value": "rgba(250, 178, 96, 0.62)",
+      "line": 185,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--setup-glow-rose",
+      "value": "rgba(233, 120, 140, 0.62)",
+      "line": 186,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--hue-gray",
+      "value": "#6b7280",
+      "line": 188,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--hue-slate",
+      "value": "#64748b",
+      "line": 189,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--hue-blue",
+      "value": "#3b82f6",
+      "line": 190,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--hue-green",
+      "value": "#10b981",
+      "line": 191,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--hue-emerald",
+      "value": "#22c55e",
+      "line": 192,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--hue-violet",
+      "value": "#8b5cf6",
+      "line": 193,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--hue-pink",
+      "value": "#ec4899",
+      "line": 194,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--hue-red",
+      "value": "#ef4444",
+      "line": 195,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--hue-amber",
+      "value": "#f59e0b",
+      "line": 196,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--skeleton-base",
+      "value": "color-mix(in srgb, var(--ink) 9%, transparent)",
+      "line": 198,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--skeleton-sheen",
+      "value": "color-mix(in srgb, var(--ink) 4%, transparent)",
+      "line": 199,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--skullet-base",
+      "value": "var(--skeleton-base)",
+      "line": 200,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--skullet-highlight",
+      "value": "var(--skeleton-sheen)",
+      "line": 201,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--space-1",
+      "value": "0.25rem",
+      "line": 203,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--space-2",
+      "value": "0.5rem",
+      "line": 204,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--space-3",
+      "value": "0.75rem",
+      "line": 205,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--space-4",
+      "value": "1rem",
+      "line": 206,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--space-5",
+      "value": "1.25rem",
+      "line": 207,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--space-6",
+      "value": "1.5rem",
+      "line": 208,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--space-8",
+      "value": "2rem",
+      "line": 209,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--space-10",
+      "value": "2.5rem",
+      "line": 210,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--space-12",
+      "value": "3rem",
+      "line": 211,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--space-16",
+      "value": "4rem",
+      "line": 212,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--radius-xs",
+      "value": "0.375rem",
+      "line": 214,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--radius-sm",
+      "value": "0.5rem",
+      "line": 215,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--radius-md",
+      "value": "0.625rem",
+      "line": 216,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--radius-lg",
+      "value": "0.875rem",
+      "line": 217,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--radius-xl",
+      "value": "1.125rem",
+      "line": 218,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--radius-2xl",
+      "value": "1.375rem",
+      "line": 219,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--radius-pill",
+      "value": "999px",
+      "line": 220,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-display",
+      "value": "2rem",
+      "line": 222,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-title-1",
+      "value": "1.5rem",
+      "line": 223,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-title-2",
+      "value": "1.25rem",
+      "line": 224,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-title-3",
+      "value": "1.0625rem",
+      "line": 225,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-headline",
+      "value": "0.9375rem",
+      "line": 226,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-body",
+      "value": "0.875rem",
+      "line": 227,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-callout",
+      "value": "0.8125rem",
+      "line": 228,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-footnote",
+      "value": "0.8125rem",
+      "line": 229,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-caption",
+      "value": "0.75rem",
+      "line": 230,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-micro",
+      "value": "0.6875rem",
+      "line": 231,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--lh-display",
+      "value": "2.375rem",
+      "line": 233,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--lh-title-1",
+      "value": "1.875rem",
+      "line": 234,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--lh-title-2",
+      "value": "1.625rem",
+      "line": 235,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--lh-title-3",
+      "value": "1.375rem",
+      "line": 236,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--lh-headline",
+      "value": "1.25rem",
+      "line": 237,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--lh-body",
+      "value": "1.25rem",
+      "line": 238,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--lh-callout",
+      "value": "1.125rem",
+      "line": 239,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--lh-footnote",
+      "value": "1.125rem",
+      "line": 240,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--lh-caption",
+      "value": "1rem",
+      "line": 241,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--lh-micro",
+      "value": "0.875rem",
+      "line": 242,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--track-title",
+      "value": "-0.012em",
+      "line": 244,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--track-headline",
+      "value": "-0.012em",
+      "line": 245,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--track-body",
+      "value": "-0.006em",
+      "line": 246,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--rule",
+      "value": "color-mix(in srgb, var(--ink) 10%, transparent)",
+      "line": 248,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--rule-strong",
+      "value": "color-mix(in srgb, var(--ink) 15%, transparent)",
+      "line": 249,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--fill-quiet",
+      "value": "color-mix(in srgb, var(--ink) 4%, transparent)",
+      "line": 250,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--fill-soft",
+      "value": "color-mix(in srgb, var(--ink) 6%, transparent)",
+      "line": 251,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--fill-medium",
+      "value": "color-mix(in srgb, var(--ink) 10%, transparent)",
+      "line": 252,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--elev-1",
+      "value": "var(--shadow-raised)",
+      "line": 254,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--elev-2",
+      "value": "0 0 0 1px var(--border-default), 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 12px rgb(0 0 0 / 0.04)",
+      "line": 255,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--elev-3",
+      "value": "var(--shadow-floating)",
+      "line": 257,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--elev-4",
+      "value": "var(--shadow-overlay)",
+      "line": 258,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--ease-out",
+      "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "line": 260,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--dur-fast",
+      "value": "140ms",
+      "line": 261,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--dur-base",
+      "value": "220ms",
+      "line": 262,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--console-bg",
+      "value": "color-mix(in srgb, var(--bg-surface) 96%, var(--ink))",
+      "line": 264,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--console-text",
+      "value": "var(--text-default)",
+      "line": 265,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--console-dim",
+      "value": "var(--text-muted)",
+      "line": 266,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--console-faint",
+      "value": "var(--text-faint)",
+      "line": 267,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--console-edge",
+      "value": "color-mix(in srgb, var(--ink) 11%, transparent)",
+      "line": 268,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--console-raised",
+      "value": "color-mix(in srgb, var(--bg-raised) 90%, var(--ink))",
+      "line": 269,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--console-hover",
+      "value": "color-mix(in srgb, var(--ink) 7%, transparent)",
+      "line": 270,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--console-quiet",
+      "value": "color-mix(in srgb, var(--ink) 4%, transparent)",
+      "line": 271,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--console-strong",
+      "value": "var(--ink)",
+      "line": 272,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--syntax-mix",
+      "value": "62%",
+      "line": 274,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--syntax-keyword",
+      "value": "color-mix(in oklab, var(--hue-violet) var(--syntax-mix), var(--console-text))",
+      "line": 275,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--syntax-string",
+      "value": "color-mix(in oklab, var(--hue-green) var(--syntax-mix), var(--console-text))",
+      "line": 276,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--syntax-number",
+      "value": "color-mix(in oklab, var(--hue-amber) var(--syntax-mix), var(--console-text))",
+      "line": 277,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--syntax-literal",
+      "value": "color-mix(in oklab, var(--hue-pink) var(--syntax-mix), var(--console-text))",
+      "line": 278,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--syntax-key",
+      "value": "color-mix(in oklab, var(--hue-blue) var(--syntax-mix), var(--console-text))",
+      "line": 279,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--syntax-tag",
+      "value": "color-mix(in oklab, var(--hue-blue) var(--syntax-mix), var(--console-text))",
+      "line": 280,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--syntax-heading",
+      "value": "var(--console-text)",
+      "line": 281,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--syntax-comment",
+      "value": "var(--console-faint)",
+      "line": 282,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--syntax-punct",
+      "value": "var(--console-dim)",
+      "line": 283,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--border-default",
+      "value": "var(--neutral-6)",
+      "line": 287,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-muted",
+      "value": "color-mix(in oklab, var(--neutral-9) 70%, var(--neutral-10))",
+      "line": 288,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-faint",
+      "value": "var(--neutral-9)",
+      "line": 289,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--surface-border",
+      "value": "#9a7c7e !important",
+      "line": 290,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--dropdown-border",
+      "value": "#9a7c7e !important",
+      "line": 291,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--surface-muted",
+      "value": "#645254 !important",
+      "line": 292,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--border-strong",
+      "value": "var(--neutral-7)",
+      "line": 293,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--border-default",
+      "value": "var(--neutral-6)",
+      "line": 297,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--border-strong",
+      "value": "var(--neutral-7)",
+      "line": 298,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--surface-border",
+      "value": "#80696b !important",
+      "line": 299,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--dropdown-border",
+      "value": "#80696b !important",
+      "line": 300,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--surface-muted",
+      "value": "#efdddf !important",
+      "line": 301,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--material-chrome-bg",
+      "value": "var(--neutral-chrome)",
+      "line": 322,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--material-glass-bg",
+      "value": "var(--bg-raised)",
+      "line": 323,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--material-glass-filter",
+      "value": "none",
+      "line": 324,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--glass-bg",
+      "value": "var(--bg-surface)",
+      "line": 325,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--glass-blur",
+      "value": "none",
+      "line": 326,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--glass-border",
+      "value": "var(--border-default)",
+      "line": 327,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--glass-shadow",
+      "value": "0 6px 24px rgb(0 0 0 / 0.08)",
+      "line": 328,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--on-media-muted",
+      "value": "oklch(0.86 0 0)",
+      "line": 329,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--on-media-fill",
+      "value": "oklch(0.28 0 0)",
+      "line": 330,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--on-media-fill-hover",
+      "value": "oklch(0.34 0 0)",
+      "line": 331,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--on-media-edge",
+      "value": "oklch(0.4 0 0)",
+      "line": 332,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-deploy-solid",
+      "value": "oklch(0.68 0.17 293)",
+      "line": 342,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-deploy",
+      "value": "oklch(0.78 0.13 293)",
+      "line": 343,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--status-deploy-bg",
+      "value": "oklch(0.3 0.08 293)",
+      "line": 344,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--nav-active-bg",
+      "value": "var(--neutral-3)",
+      "line": 345,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--nav-active-fg",
+      "value": "var(--text-default)",
+      "line": 346,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--nav-active-icon",
+      "value": "var(--accent-9)",
+      "line": 347,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--nav-active-shadow",
+      "value": "inset 0 0 0 0.5px var(--border-default)",
+      "line": 348,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--border-strong",
+      "value": "var(--neutral-4)",
+      "line": 349,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--brand-field",
+      "value": "color-mix(in oklab, var(--accent-solid) 82%, black)",
+      "line": 350,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--shadow-raised",
+      "value": "0 0 0 1px var(--border-default), 0 1px 2px rgb(0 0 0 / 0.3)",
+      "line": 352,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--shadow-glass",
+      "value": "0 1px 2px rgb(0 0 0 / 0.4), 0 24px 52px -20px rgb(0 0 0 / 0.65)",
+      "line": 353,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--bevel-glass",
+      "value": "inset 0 1px 16px rgb(255 255 255 / 0.05)",
+      "line": 354,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--rim-glass",
+      "value": "linear-gradient(rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.07))",
+      "line": 355,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--shadow-floating",
+      "value": "0 0 0 1px var(--material-glass-edge), 0 4px 12px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.4)",
+      "line": 356,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--shadow-overlay",
+      "value": "0 0 0 1px var(--material-glass-edge), 0 12px 24px rgb(0 0 0 / 0.4), 0 32px 64px rgb(0 0 0 / 0.5)",
+      "line": 358,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--hue-gray",
+      "value": "#9ca3af",
+      "line": 361,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--hue-slate",
+      "value": "#94a3b8",
+      "line": 362,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--hue-blue",
+      "value": "#60a5fa",
+      "line": 363,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--hue-green",
+      "value": "#34d399",
+      "line": 364,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--hue-emerald",
+      "value": "#4ade80",
+      "line": 365,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--hue-violet",
+      "value": "#a78bfa",
+      "line": 366,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--hue-pink",
+      "value": "#f472b6",
+      "line": 367,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--hue-red",
+      "value": "#f87171",
+      "line": 368,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--hue-amber",
+      "value": "#fbbf24",
+      "line": 369,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--console-bg",
+      "value": "color-mix(in srgb, var(--bg-surface) 93%, var(--ink))",
+      "line": 371,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--syntax-mix",
+      "value": "78%",
+      "line": 372,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-display",
+      "value": "2rem",
+      "line": 376,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-display--line-height",
+      "value": "2.375rem",
+      "line": 377,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-display--letter-spacing",
+      "value": "-0.012em",
+      "line": 378,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-display--font-weight",
+      "value": "650",
+      "line": 379,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-title-1",
+      "value": "1.5rem",
+      "line": 380,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-title-1--line-height",
+      "value": "1.875rem",
+      "line": 381,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-title-1--letter-spacing",
+      "value": "-0.01em",
+      "line": 382,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-title-1--font-weight",
+      "value": "650",
+      "line": 383,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-title-2",
+      "value": "1.25rem",
+      "line": 384,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-title-2--line-height",
+      "value": "1.625rem",
+      "line": 385,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-title-2--letter-spacing",
+      "value": "-0.008em",
+      "line": 386,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-title-2--font-weight",
+      "value": "650",
+      "line": 387,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-title-3",
+      "value": "1.0625rem",
+      "line": 388,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-title-3--line-height",
+      "value": "1.375rem",
+      "line": 389,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-title-3--letter-spacing",
+      "value": "-0.006em",
+      "line": 390,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-title-3--font-weight",
+      "value": "650",
+      "line": 391,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-headline",
+      "value": "0.9375rem",
+      "line": 392,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-headline--line-height",
+      "value": "1.25rem",
+      "line": 393,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-headline--font-weight",
+      "value": "650",
+      "line": 394,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-body",
+      "value": "0.875rem",
+      "line": 395,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-body--line-height",
+      "value": "1.25rem",
+      "line": 396,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-callout",
+      "value": "0.8125rem",
+      "line": 397,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-callout--line-height",
+      "value": "1.125rem",
+      "line": 398,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-caption",
+      "value": "0.75rem",
+      "line": 399,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-caption--line-height",
+      "value": "1rem",
+      "line": 400,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-micro",
+      "value": "0.6875rem",
+      "line": 401,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--text-micro--line-height",
+      "value": "0.875rem",
+      "line": 402,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--font-weight-normal",
+      "value": "450",
+      "line": 404,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--font-weight-medium",
+      "value": "550",
+      "line": 405,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--font-weight-semibold",
+      "value": "650",
+      "line": 406,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--radius-control",
+      "value": "0.625rem",
+      "line": 408,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--radius-card",
+      "value": "0.875rem",
+      "line": 409,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--radius-panel",
+      "value": "1.125rem",
+      "line": 410,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--radius-widget",
+      "value": "1.375rem",
+      "line": 411,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--radius-sheet",
+      "value": "1.75rem",
+      "line": 412,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--radius-floor",
+      "value": "0.25rem",
+      "line": 413,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--font-features-body",
+      "value": "normal",
+      "line": 417,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--font-features-ident",
+      "value": "'ss02', 'zero', 'tnum'",
+      "line": 418,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--font-features-caps",
+      "value": "'case'",
+      "line": 419,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--font-features-figures",
+      "value": "'tnum'",
+      "line": 420,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--font-features-fractions",
+      "value": "'frac'",
+      "line": 421,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--font-rond-sharp",
+      "value": "0",
+      "line": 422,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--font-rond-friendly",
+      "value": "50",
+      "line": 423,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--font-rond-round",
+      "value": "100",
+      "line": 424,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--rond-body",
+      "value": "50",
+      "line": 425,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--rond-heading",
+      "value": "70",
+      "line": 426,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--rond-control",
+      "value": "85",
+      "line": 427,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--rond-press",
+      "value": "100",
+      "line": 428,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--rond-selected",
+      "value": "100",
+      "line": 429,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--rond-hero",
+      "value": "100",
+      "line": 430,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--rond-data",
+      "value": "30",
+      "line": 431,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--rond-caps",
+      "value": "40",
+      "line": 432,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--rond-ident",
+      "value": "10",
+      "line": 433,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--font-opsz-display",
+      "value": "32",
+      "line": 434,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--font-wave-stride",
+      "value": "40ms",
+      "line": 435,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--weight-regular",
+      "value": "430",
+      "line": 439,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--weight-medium",
+      "value": "530",
+      "line": 440,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--weight-semibold",
+      "value": "630",
+      "line": 441,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--weight-display",
+      "value": "780",
+      "line": 442,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--font-weight-normal",
+      "value": "430",
+      "line": 443,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--font-weight-medium",
+      "value": "530",
+      "line": 444,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--font-weight-semibold",
+      "value": "630",
+      "line": 445,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-fg",
+      "value": "var(--text-default)",
+      "line": 449,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-muted",
+      "value": "var(--text-muted)",
+      "line": 450,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-faint",
+      "value": "var(--text-faint)",
+      "line": 451,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-app",
+      "value": "var(--bg-app)",
+      "line": 452,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-sheet",
+      "value": "var(--bg-sheet)",
+      "line": 453,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-surface",
+      "value": "var(--bg-surface)",
+      "line": 454,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-raised",
+      "value": "var(--bg-raised)",
+      "line": 455,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-sunken",
+      "value": "var(--bg-sunken)",
+      "line": 456,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-hover",
+      "value": "var(--bg-hover)",
+      "line": 457,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-active",
+      "value": "var(--bg-active)",
+      "line": 458,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-edge",
+      "value": "var(--border-default)",
+      "line": 459,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-edge-strong",
+      "value": "var(--border-strong)",
+      "line": 460,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-accent",
+      "value": "var(--accent)",
+      "line": 461,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-accent-soft",
+      "value": "var(--accent-subtle)",
+      "line": 462,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-on-accent",
+      "value": "var(--text-on-accent)",
+      "line": 463,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-link",
+      "value": "var(--text-link)",
+      "line": 464,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-success",
+      "value": "var(--status-success)",
+      "line": 465,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-success-soft",
+      "value": "var(--status-success-bg)",
+      "line": 466,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-warning",
+      "value": "var(--status-warning)",
+      "line": 467,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-warning-soft",
+      "value": "var(--status-warning-bg)",
+      "line": 468,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-error",
+      "value": "var(--status-error)",
+      "line": 469,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-error-soft",
+      "value": "var(--status-error-bg)",
+      "line": 470,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-info",
+      "value": "var(--status-info)",
+      "line": 471,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--color-info-soft",
+      "value": "var(--status-info-bg)",
+      "line": 472,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--skullet-animation",
+      "value": "none",
+      "line": 511,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--mo-amp",
+      "value": "0",
+      "line": 541,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--corner",
+      "value": "superellipse(1.4)",
+      "line": 568,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--corner-scale",
+      "value": "1.25",
+      "line": 569,
+      "source": "apps/frontend/src/lib/design/tokens.css"
+    },
+    {
+      "token": "--tempo",
+      "value": "1",
+      "line": 2,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--curve-out",
+      "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "line": 3,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--curve-in",
+      "value": "cubic-bezier(0.4, 0, 1, 1)",
+      "line": 4,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--curve-in-out",
+      "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+      "line": 5,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--fade-in",
+      "value": "calc(90ms * var(--tempo))",
+      "line": 6,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--fade-out",
+      "value": "calc(110ms * var(--tempo))",
+      "line": 7,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--fade-long",
+      "value": "calc(260ms * var(--tempo))",
+      "line": 8,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-snap",
+      "value": "linear( 0, 0.0921 4.5%, 0.2701 9.1%, 0.4571 13.6%, 0.6194 18.2%, 0.7462 22.7%, 0.8388 27.3%, 0.9026 31.8%, 0.9445 36.4%, 0.9707 40.9%, 0.9863 45.5%, 0.995 50%, 0.9994 54.5%, 1.0014 59.1%, 1.002 63.6%, 1.002 68.2%, 1.0016 72.7%, 1.0013 77.3%, 1.0009 81.8%, 1.0006 86.4%, 1.0004 90.9%, 1.0002 95.5%, 1 100%, 1 )",
+      "line": 9,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-snap-duration",
+      "value": "calc(367ms * var(--tempo))",
+      "line": 35,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-snap-exit",
+      "value": "linear( 0, 0.1294 5%, 0.3454 10%, 0.5422 15%, 0.6932 20%, 0.7999 25%, 0.8719 30%, 0.919 35%, 0.9493 40%, 0.9685 45%, 0.9805 50%, 0.988 55%, 0.9926 60%, 0.9955 65%, 0.9972 70%, 0.9983 75%, 0.999 80%, 0.9994 85%, 0.9996 90%, 0.9998 95%, 1 100%, 1 )",
+      "line": 36,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-snap-exit-duration",
+      "value": "calc(333ms * var(--tempo))",
+      "line": 60,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-pop",
+      "value": "linear( 0, 0.0812 4.4%, 0.2484 8.9%, 0.4355 13.3%, 0.6067 17.8%, 0.7464 22.2%, 0.851 26.7%, 0.9238 31.1%, 0.9706 35.6%, 0.998 40%, 1.0119 44.4%, 1.0172 48.9%, 1.0175 53.3%, 1.0152 57.8%, 1.012 62.2%, 1.0087 66.7%, 1.0059 71.1%, 1.0037 75.6%, 1.002 80%, 1.001 84.4%, 1.0003 88.9%, 0.9999 93.3%, 0.9997 97.8%, 1 )",
+      "line": 61,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-pop-duration",
+      "value": "calc(375ms * var(--tempo))",
+      "line": 87,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-pop-exit",
+      "value": "linear( 0, 0.1122 4.7%, 0.3083 9.3%, 0.4961 14%, 0.6475 18.6%, 0.7599 23.3%, 0.8394 27.9%, 0.894 32.6%, 0.9308 37.2%, 0.9551 41.9%, 0.971 46.5%, 0.9814 51.2%, 0.9881 55.8%, 0.9924 60.5%, 0.9952 65.1%, 0.9969 69.8%, 0.998 74.4%, 0.9988 79.1%, 0.9992 83.7%, 0.9995 88.4%, 0.9997 93%, 0.9998 97.7%, 1 )",
+      "line": 88,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-pop-exit-duration",
+      "value": "calc(358ms * var(--tempo))",
+      "line": 113,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-settle",
+      "value": "linear( 0, 0.0444 2.6%, 0.1369 5.1%, 0.248 7.7%, 0.3609 10.3%, 0.4666 12.8%, 0.5608 15.4%, 0.6422 17.9%, 0.7109 20.5%, 0.768 23.1%, 0.8149 25.6%, 0.8529 28.2%, 0.8836 30.8%, 0.9082 33.3%, 0.9278 35.9%, 0.9433 38.5%, 0.9556 41%, 0.9653 43.6%, 0.9729 46.2%, 0.9789 48.7%, 0.9835 51.3%, 0.9872 53.8%, 0.99 56.4%, 0.9923 59%, 0.994 61.5%, 0.9953 64.1%, 0.9964 66.7%, 0.9972 69.2%, 0.9978 71.8%, 0.9983 74.4%, 0.9987 76.9%, 0.999 79.5%, 0.9992 82.1%, 0.9994 84.6%, 0.9995 87.2%, 0.9996 89.7%, 0.9997 92.3%, 0.9998 94.9%, 0.9998 97.4%, 1 100%, 1 )",
+      "line": 114,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-settle-duration",
+      "value": "calc(325ms * var(--tempo))",
+      "line": 157,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-settle-exit",
+      "value": "linear( 0, 0.0662 3.1%, 0.1942 6.3%, 0.3361 9.4%, 0.4693 12.5%, 0.5846 15.6%, 0.6797 18.8%, 0.7558 21.9%, 0.8155 25%, 0.8615 28.1%, 0.8965 31.3%, 0.9231 34.4%, 0.943 37.5%, 0.9579 40.6%, 0.9689 43.8%, 0.9771 46.9%, 0.9832 50%, 0.9877 53.1%, 0.991 56.3%, 0.9934 59.4%, 0.9952 62.5%, 0.9965 65.6%, 0.9974 68.8%, 0.9981 71.9%, 0.9986 75%, 0.999 78.1%, 0.9993 81.3%, 0.9995 84.4%, 0.9996 87.5%, 0.9997 90.6%, 0.9998 93.8%, 0.9998 96.9%, 1 100%, 1 )",
+      "line": 158,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-settle-exit-duration",
+      "value": "calc(267ms * var(--tempo))",
+      "line": 194,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-glide",
+      "value": "linear( 0, 0.0598 4.7%, 0.1847 9.3%, 0.3293 14%, 0.4689 18.6%, 0.5919 23.3%, 0.6942 27.9%, 0.7758 32.6%, 0.839 37.2%, 0.8866 41.9%, 0.9216 46.5%, 0.9469 51.2%, 0.9648 55.8%, 0.9773 60.5%, 0.9857 65.1%, 0.9914 69.8%, 0.995 74.4%, 0.9973 79.1%, 0.9988 83.7%, 0.9996 88.4%, 1 93%, 1.0003 97.7%, 1 )",
+      "line": 195,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-glide-duration",
+      "value": "calc(358ms * var(--tempo))",
+      "line": 220,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-glide-exit",
+      "value": "linear( 0, 0.0866 4.1%, 0.2492 8.2%, 0.4178 12.2%, 0.5648 16.3%, 0.6826 20.4%, 0.7726 24.5%, 0.8392 28.6%, 0.8875 32.7%, 0.9218 36.7%, 0.9461 40.8%, 0.9629 44.9%, 0.9747 49%, 0.9827 53.1%, 0.9882 57.1%, 0.992 61.2%, 0.9946 65.3%, 0.9963 69.4%, 0.9975 73.5%, 0.9983 77.6%, 0.9989 81.6%, 0.9992 85.7%, 0.9995 89.8%, 0.9997 93.9%, 0.9998 98%, 1 )",
+      "line": 221,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-glide-exit-duration",
+      "value": "calc(408ms * var(--tempo))",
+      "line": 249,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-press",
+      "value": "linear( 0, 0.0824 3.4%, 0.2339 6.9%, 0.3932 10.3%, 0.535 13.8%, 0.6514 17.2%, 0.7428 20.7%, 0.8123 24.1%, 0.8642 27.6%, 0.9024 31%, 0.9302 34.5%, 0.9503 37.9%, 0.9647 41.4%, 0.9749 44.8%, 0.9823 48.3%, 0.9875 51.7%, 0.9912 55.2%, 0.9938 58.6%, 0.9956 62.1%, 0.9969 65.5%, 0.9978 69%, 0.9985 72.4%, 0.9989 75.9%, 0.9992 79.3%, 0.9995 82.8%, 0.9996 86.2%, 0.9997 89.7%, 0.9998 93.1%, 0.9999 96.6%, 1 100%, 1 )",
+      "line": 250,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-press-duration",
+      "value": "calc(242ms * var(--tempo))",
+      "line": 283,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-press-exit",
+      "value": "linear( 0, 0.1204 4.2%, 0.3191 8.3%, 0.5055 12.5%, 0.654 16.7%, 0.7634 20.8%, 0.8407 25%, 0.8939 29.2%, 0.9298 33.3%, 0.9538 37.5%, 0.9697 41.7%, 0.9802 45.8%, 0.9871 50%, 0.9916 54.2%, 0.9945 58.3%, 0.9964 62.5%, 0.9977 66.7%, 0.9985 70.8%, 0.999 75%, 0.9994 79.2%, 0.9996 83.3%, 0.9997 87.5%, 0.9998 91.7%, 0.9999 95.8%, 1 100%, 1 )",
+      "line": 284,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-press-exit-duration",
+      "value": "calc(200ms * var(--tempo))",
+      "line": 312,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-bouncy",
+      "value": "linear( 0, 0.1027 3.5%, 0.3208 7%, 0.5633 10.5%, 0.7754 14%, 0.9328 17.4%, 1.0315 20.9%, 1.0802 24.4%, 1.0926 27.9%, 1.0828 31.4%, 1.0624 34.9%, 1.04 38.4%, 1.0204 41.9%, 1.006 45.3%, 0.9969 48.8%, 0.9925 52.3%, 0.9914 55.8%, 0.9924 59.3%, 0.9943 62.8%, 0.9963 66.3%, 0.9981 69.8%, 0.9995 73.3%, 1.0003 76.7%, 1.0007 80.2%, 1.0008 83.7%, 1.0007 87.2%, 1.0005 90.7%, 1.0003 94.2%, 1.0002 97.7%, 1 )",
+      "line": 313,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-bouncy-duration",
+      "value": "calc(717ms * var(--tempo))",
+      "line": 345,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-bouncy-exit",
+      "value": "linear( 0, 0.0688 3.6%, 0.2052 7.3%, 0.3551 10.9%, 0.4938 14.5%, 0.6117 18.2%, 0.7071 21.8%, 0.7818 25.5%, 0.8391 29.1%, 0.8823 32.7%, 0.9144 36.4%, 0.9381 40%, 0.9554 43.6%, 0.968 47.3%, 0.9771 50.9%, 0.9837 54.5%, 0.9884 58.2%, 0.9917 61.8%, 0.9941 65.5%, 0.9958 69.1%, 0.997 72.7%, 0.9979 76.4%, 0.9985 80%, 0.999 83.6%, 0.9993 87.3%, 0.9995 90.9%, 0.9996 94.5%, 0.9997 98.2%, 1 )",
+      "line": 346,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-bouncy-exit-duration",
+      "value": "calc(458ms * var(--tempo))",
+      "line": 377,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-morph",
+      "value": "linear( 0, 0.0541 3.5%, 0.1734 7%, 0.3183 10.5%, 0.4642 14%, 0.597 17.5%, 0.71 21.1%, 0.8011 24.6%, 0.8714 28.1%, 0.9232 31.6%, 0.9597 35.1%, 0.9842 38.6%, 0.9995 42.1%, 1.0083 45.6%, 1.0124 49.1%, 1.0136 52.6%, 1.013 56.1%, 1.0115 59.6%, 1.0095 63.2%, 1.0075 66.7%, 1.0057 70.2%, 1.0041 73.7%, 1.0028 77.2%, 1.0018 80.7%, 1.0011 84.2%, 1.0006 87.7%, 1.0002 91.2%, 1 94.7%, 0.9999 98.2%, 1 )",
+      "line": 378,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-morph-duration",
+      "value": "calc(475ms * var(--tempo))",
+      "line": 410,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-morph-exit",
+      "value": "linear( 0, 0.0769 3.8%, 0.2256 7.7%, 0.3848 11.5%, 0.5279 15.4%, 0.6462 19.2%, 0.7395 23.1%, 0.8106 26.9%, 0.8637 30.8%, 0.9027 34.6%, 0.9309 38.5%, 0.9512 42.3%, 0.9657 46.2%, 0.976 50%, 0.9832 53.8%, 0.9883 57.7%, 0.9919 61.5%, 0.9943 65.4%, 0.9961 69.2%, 0.9973 73.1%, 0.9981 76.9%, 0.9987 80.8%, 0.9991 84.6%, 0.9994 88.5%, 0.9996 92.3%, 0.9997 96.2%, 1 100%, 1 )",
+      "line": 411,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-morph-exit-duration",
+      "value": "calc(433ms * var(--tempo))",
+      "line": 441,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-cinematic",
+      "value": "linear( 0, 0.039 3.1%, 0.1294 6.3%, 0.2441 9.4%, 0.3652 12.6%, 0.4816 15.7%, 0.5871 18.9%, 0.6788 22%, 0.7558 25.2%, 0.8187 28.3%, 0.8688 31.5%, 0.9078 34.6%, 0.9375 37.8%, 0.9595 40.9%, 0.9754 44.1%, 0.9866 47.2%, 0.9942 50.4%, 0.9992 53.5%, 1.0022 56.7%, 1.0038 59.8%, 1.0045 63%, 1.0046 66.1%, 1.0043 69.3%, 1.0039 72.4%, 1.0033 75.6%, 1.0028 78.7%, 1.0023 81.9%, 1.0018 85%, 1.0014 88.2%, 1.001 91.3%, 1.0008 94.5%, 1.0006 97.6%, 1 )",
+      "line": 442,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-cinematic-duration",
+      "value": "calc(1058ms * var(--tempo))",
+      "line": 477,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-cinematic-exit",
+      "value": "linear( 0, 0.0343 2.8%, 0.112 5.5%, 0.2096 8.3%, 0.3127 11%, 0.4126 13.8%, 0.5046 16.5%, 0.5867 19.3%, 0.6582 22%, 0.7193 24.8%, 0.7709 27.5%, 0.814 30.3%, 0.8496 33%, 0.8789 35.8%, 0.9028 38.5%, 0.9222 41.3%, 0.9379 44%, 0.9506 46.8%, 0.9607 49.5%, 0.9689 52.3%, 0.9753 55%, 0.9805 57.8%, 0.9846 60.6%, 0.9879 63.3%, 0.9904 66.1%, 0.9925 68.8%, 0.9941 71.6%, 0.9954 74.3%, 0.9964 77.1%, 0.9971 79.8%, 0.9978 82.6%, 0.9982 85.3%, 0.9986 88.1%, 0.9989 90.8%, 0.9992 93.6%, 0.9993 96.3%, 0.9995 99.1%, 1 )",
+      "line": 478,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-cinematic-exit-duration",
+      "value": "calc(908ms * var(--tempo))",
+      "line": 518,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-smooth",
+      "value": "linear( 0, 0.0598 4.7%, 0.1847 9.3%, 0.3293 14%, 0.4689 18.6%, 0.5919 23.3%, 0.6942 27.9%, 0.7758 32.6%, 0.839 37.2%, 0.8866 41.9%, 0.9216 46.5%, 0.9469 51.2%, 0.9648 55.8%, 0.9773 60.5%, 0.9857 65.1%, 0.9914 69.8%, 0.995 74.4%, 0.9973 79.1%, 0.9988 83.7%, 0.9996 88.4%, 1 93%, 1.0003 97.7%, 1 )",
+      "line": 519,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-smooth-duration",
+      "value": "calc(358ms * var(--tempo))",
+      "line": 544,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-smooth-exit",
+      "value": "linear( 0, 0.0866 4.1%, 0.2492 8.2%, 0.4178 12.2%, 0.5648 16.3%, 0.6826 20.4%, 0.7726 24.5%, 0.8392 28.6%, 0.8875 32.7%, 0.9218 36.7%, 0.9461 40.8%, 0.9629 44.9%, 0.9747 49%, 0.9827 53.1%, 0.9882 57.1%, 0.992 61.2%, 0.9946 65.3%, 0.9963 69.4%, 0.9975 73.5%, 0.9983 77.6%, 0.9989 81.6%, 0.9992 85.7%, 0.9995 89.8%, 0.9997 93.9%, 0.9998 98%, 1 )",
+      "line": 545,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-smooth-exit-duration",
+      "value": "calc(408ms * var(--tempo))",
+      "line": 573,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-snappy",
+      "value": "linear( 0, 0.0921 4.5%, 0.2701 9.1%, 0.4571 13.6%, 0.6194 18.2%, 0.7462 22.7%, 0.8388 27.3%, 0.9026 31.8%, 0.9445 36.4%, 0.9707 40.9%, 0.9863 45.5%, 0.995 50%, 0.9994 54.5%, 1.0014 59.1%, 1.002 63.6%, 1.002 68.2%, 1.0016 72.7%, 1.0013 77.3%, 1.0009 81.8%, 1.0006 86.4%, 1.0004 90.9%, 1.0002 95.5%, 1 100%, 1 )",
+      "line": 574,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-snappy-duration",
+      "value": "calc(367ms * var(--tempo))",
+      "line": 600,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-snappy-exit",
+      "value": "linear( 0, 0.1294 5%, 0.3454 10%, 0.5422 15%, 0.6932 20%, 0.7999 25%, 0.8719 30%, 0.919 35%, 0.9493 40%, 0.9685 45%, 0.9805 50%, 0.988 55%, 0.9926 60%, 0.9955 65%, 0.9972 70%, 0.9983 75%, 0.999 80%, 0.9994 85%, 0.9996 90%, 0.9998 95%, 1 100%, 1 )",
+      "line": 601,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-snappy-exit-duration",
+      "value": "calc(333ms * var(--tempo))",
+      "line": 625,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-interactive",
+      "value": "linear( 0, 0.0824 3.4%, 0.2339 6.9%, 0.3932 10.3%, 0.535 13.8%, 0.6514 17.2%, 0.7428 20.7%, 0.8123 24.1%, 0.8642 27.6%, 0.9024 31%, 0.9302 34.5%, 0.9503 37.9%, 0.9647 41.4%, 0.9749 44.8%, 0.9823 48.3%, 0.9875 51.7%, 0.9912 55.2%, 0.9938 58.6%, 0.9956 62.1%, 0.9969 65.5%, 0.9978 69%, 0.9985 72.4%, 0.9989 75.9%, 0.9992 79.3%, 0.9995 82.8%, 0.9996 86.2%, 0.9997 89.7%, 0.9998 93.1%, 0.9999 96.6%, 1 100%, 1 )",
+      "line": 626,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-interactive-duration",
+      "value": "calc(242ms * var(--tempo))",
+      "line": 659,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-interactive-exit",
+      "value": "linear( 0, 0.1204 4.2%, 0.3191 8.3%, 0.5055 12.5%, 0.654 16.7%, 0.7634 20.8%, 0.8407 25%, 0.8939 29.2%, 0.9298 33.3%, 0.9538 37.5%, 0.9697 41.7%, 0.9802 45.8%, 0.9871 50%, 0.9916 54.2%, 0.9945 58.3%, 0.9964 62.5%, 0.9977 66.7%, 0.9985 70.8%, 0.999 75%, 0.9994 79.2%, 0.9996 83.3%, 0.9997 87.5%, 0.9998 91.7%, 0.9999 95.8%, 1 100%, 1 )",
+      "line": 660,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-interactive-exit-duration",
+      "value": "calc(200ms * var(--tempo))",
+      "line": 688,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-snap",
+      "value": "ease",
+      "line": 692,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-snap-duration",
+      "value": "260ms",
+      "line": 693,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-snap-exit",
+      "value": "ease",
+      "line": 694,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-snap-exit-duration",
+      "value": "260ms",
+      "line": 695,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-pop",
+      "value": "ease",
+      "line": 696,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-pop-duration",
+      "value": "260ms",
+      "line": 697,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-pop-exit",
+      "value": "ease",
+      "line": 698,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-pop-exit-duration",
+      "value": "260ms",
+      "line": 699,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-settle",
+      "value": "ease",
+      "line": 700,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-settle-duration",
+      "value": "260ms",
+      "line": 701,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-settle-exit",
+      "value": "ease",
+      "line": 702,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-settle-exit-duration",
+      "value": "260ms",
+      "line": 703,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-glide",
+      "value": "ease",
+      "line": 704,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-glide-duration",
+      "value": "260ms",
+      "line": 705,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-glide-exit",
+      "value": "ease",
+      "line": 706,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-glide-exit-duration",
+      "value": "260ms",
+      "line": 707,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-press",
+      "value": "ease",
+      "line": 708,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-press-duration",
+      "value": "260ms",
+      "line": 709,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-press-exit",
+      "value": "ease",
+      "line": 710,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-press-exit-duration",
+      "value": "260ms",
+      "line": 711,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-bouncy",
+      "value": "ease",
+      "line": 712,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-bouncy-duration",
+      "value": "260ms",
+      "line": 713,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-bouncy-exit",
+      "value": "ease",
+      "line": 714,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-bouncy-exit-duration",
+      "value": "260ms",
+      "line": 715,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-morph",
+      "value": "ease",
+      "line": 716,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-morph-duration",
+      "value": "260ms",
+      "line": 717,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-morph-exit",
+      "value": "ease",
+      "line": 718,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-morph-exit-duration",
+      "value": "260ms",
+      "line": 719,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-cinematic",
+      "value": "ease",
+      "line": 720,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-cinematic-duration",
+      "value": "260ms",
+      "line": 721,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-cinematic-exit",
+      "value": "ease",
+      "line": 722,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-cinematic-exit-duration",
+      "value": "260ms",
+      "line": 723,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-smooth",
+      "value": "ease",
+      "line": 724,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-smooth-duration",
+      "value": "260ms",
+      "line": 725,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-smooth-exit",
+      "value": "ease",
+      "line": 726,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-smooth-exit-duration",
+      "value": "260ms",
+      "line": 727,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-snappy",
+      "value": "ease",
+      "line": 728,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-snappy-duration",
+      "value": "260ms",
+      "line": 729,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-snappy-exit",
+      "value": "ease",
+      "line": 730,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-snappy-exit-duration",
+      "value": "260ms",
+      "line": 731,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-interactive",
+      "value": "ease",
+      "line": 732,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-interactive-duration",
+      "value": "260ms",
+      "line": 733,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-interactive-exit",
+      "value": "ease",
+      "line": 734,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--spring-interactive-exit-duration",
+      "value": "260ms",
+      "line": 735,
+      "source": "apps/frontend/src/lib/design/springs.css"
+    },
+    {
+      "token": "--neutral-1",
+      "value": "#f2f2f2",
+      "line": 2,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-2",
+      "value": "#ececec",
+      "line": 3,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-3",
+      "value": "#e5e5e5",
+      "line": 4,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-4",
+      "value": "#dedede",
+      "line": 5,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-5",
+      "value": "#d1d1d1",
+      "line": 6,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-6",
+      "value": "#b7b7b7",
+      "line": 7,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-7",
+      "value": "#959595",
+      "line": 8,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-8",
+      "value": "#808080",
+      "line": 9,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-9",
+      "value": "#535253",
+      "line": 10,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-10",
+      "value": "#1f1f1f",
+      "line": 11,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-app",
+      "value": "#f5f5f5",
+      "line": 12,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-surface",
+      "value": "#fefefe",
+      "line": 13,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-raised",
+      "value": "#ffffff",
+      "line": 14,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-border",
+      "value": "#e3e3e3",
+      "line": 15,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-chrome",
+      "value": "#fefefe",
+      "line": 16,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-chrome-mix",
+      "value": "84%",
+      "line": 17,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-1",
+      "value": "#f6f7f9",
+      "line": 18,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-2",
+      "value": "#eef0f5",
+      "line": 19,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-3",
+      "value": "#e4e8f1",
+      "line": 20,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-4",
+      "value": "#d4dbea",
+      "line": 21,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-5",
+      "value": "#bcc7e1",
+      "line": 22,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-6",
+      "value": "#9fb1d8",
+      "line": 23,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-7",
+      "value": "#5173c5",
+      "line": 24,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-8",
+      "value": "#4669c1",
+      "line": 25,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-9",
+      "value": "#395cb8",
+      "line": 26,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-10",
+      "value": "#1a2b56",
+      "line": 27,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-contrast",
+      "value": "#ffffff",
+      "line": 28,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-solid",
+      "value": "#5173c5",
+      "line": 29,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-solid-hover",
+      "value": "#4565b6",
+      "line": 30,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-1",
+      "value": "#faf5f5",
+      "line": 31,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-2",
+      "value": "#f8edec",
+      "line": 32,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-3",
+      "value": "#f7e3e0",
+      "line": 33,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-4",
+      "value": "#f4d1ce",
+      "line": 34,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-5",
+      "value": "#f1b7b1",
+      "line": 35,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-6",
+      "value": "#f1948c",
+      "line": 36,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-7",
+      "value": "#e42933",
+      "line": 37,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-8",
+      "value": "#c8252d",
+      "line": 38,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-9",
+      "value": "#b1282b",
+      "line": 39,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-10",
+      "value": "#4e1b19",
+      "line": 40,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-contrast",
+      "value": "#ffffff",
+      "line": 41,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-solid",
+      "value": "#e42933",
+      "line": 42,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-solid-hover",
+      "value": "#d40a24",
+      "line": 43,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-1",
+      "value": "#faf6f1",
+      "line": 44,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-2",
+      "value": "#f8efe2",
+      "line": 45,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-3",
+      "value": "#f7e5ce",
+      "line": 46,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-4",
+      "value": "#f4d6ad",
+      "line": 47,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-5",
+      "value": "#f0bd76",
+      "line": 48,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-6",
+      "value": "#e0a54a",
+      "line": 49,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-7",
+      "value": "#f6ae36",
+      "line": 50,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-8",
+      "value": "#e29f31",
+      "line": 51,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-9",
+      "value": "#815b1e",
+      "line": 52,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-10",
+      "value": "#3a2b16",
+      "line": 53,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-contrast",
+      "value": "#191510",
+      "line": 54,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-solid",
+      "value": "#a16c00",
+      "line": 55,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-solid-hover",
+      "value": "#906000",
+      "line": 56,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-1",
+      "value": "#effaf2",
+      "line": 57,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-2",
+      "value": "#def8e3",
+      "line": 58,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-3",
+      "value": "#c4f7d0",
+      "line": 59,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-4",
+      "value": "#93f4af",
+      "line": 60,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-5",
+      "value": "#6de493",
+      "line": 61,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-6",
+      "value": "#53cd7d",
+      "line": 62,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-7",
+      "value": "#279753",
+      "line": 63,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-8",
+      "value": "#319054",
+      "line": 64,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-9",
+      "value": "#237542",
+      "line": 65,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-10",
+      "value": "#193521",
+      "line": 66,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-contrast",
+      "value": "#121813",
+      "line": 67,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-solid",
+      "value": "#0c8845",
+      "line": 68,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-solid-hover",
+      "value": "#00793b",
+      "line": 69,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-1",
+      "value": "#f5f7fa",
+      "line": 70,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-2",
+      "value": "#ebf1f8",
+      "line": 71,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-3",
+      "value": "#dfe9f6",
+      "line": 72,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-4",
+      "value": "#cbddf3",
+      "line": 73,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-5",
+      "value": "#adcaf0",
+      "line": 74,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-6",
+      "value": "#86b4ef",
+      "line": 75,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-7",
+      "value": "#227fe7",
+      "line": 76,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-8",
+      "value": "#3180dc",
+      "line": 77,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-9",
+      "value": "#1f63b1",
+      "line": 78,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-10",
+      "value": "#162e4c",
+      "line": 79,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-contrast",
+      "value": "#12161b",
+      "line": 80,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-solid",
+      "value": "#1476dd",
+      "line": 81,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-solid-hover",
+      "value": "#0068cb",
+      "line": 82,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-1",
+      "value": "#212121",
+      "line": 86,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-2",
+      "value": "#272727",
+      "line": 87,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-3",
+      "value": "#2e2e2e",
+      "line": 88,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-4",
+      "value": "#333333",
+      "line": 89,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-5",
+      "value": "#434343",
+      "line": 90,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-6",
+      "value": "#5e5e5e",
+      "line": 91,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-7",
+      "value": "#888888",
+      "line": 92,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-8",
+      "value": "#7c7c7c",
+      "line": 93,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-9",
+      "value": "#9b9a9a",
+      "line": 94,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-10",
+      "value": "#ededed",
+      "line": 95,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-app",
+      "value": "#0a0a0a",
+      "line": 96,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-surface",
+      "value": "#1a1a1a",
+      "line": 97,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-raised",
+      "value": "#222222",
+      "line": 98,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-border",
+      "value": "#242424",
+      "line": 99,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-chrome",
+      "value": "#171717",
+      "line": 100,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--neutral-chrome-mix",
+      "value": "100%",
+      "line": 101,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-1",
+      "value": "#131a2a",
+      "line": 102,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-2",
+      "value": "#172137",
+      "line": 103,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-3",
+      "value": "#1e2a47",
+      "line": 104,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-4",
+      "value": "#25365f",
+      "line": 105,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-5",
+      "value": "#2f4782",
+      "line": 106,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-6",
+      "value": "#405da2",
+      "line": 107,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-7",
+      "value": "#5173c5",
+      "line": 108,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-8",
+      "value": "#6176a6",
+      "line": 109,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-9",
+      "value": "#b1bed9",
+      "line": 110,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-10",
+      "value": "#e9ebef",
+      "line": 111,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-contrast",
+      "value": "#ffffff",
+      "line": 112,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-solid",
+      "value": "#5173c5",
+      "line": 113,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--accent-solid-hover",
+      "value": "#4565b6",
+      "line": 114,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-1",
+      "value": "#281413",
+      "line": 115,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-2",
+      "value": "#331917",
+      "line": 116,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-3",
+      "value": "#42201e",
+      "line": 117,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-4",
+      "value": "#582724",
+      "line": 118,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-5",
+      "value": "#76322e",
+      "line": 119,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-6",
+      "value": "#9c3d39",
+      "line": 120,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-7",
+      "value": "#ee4848",
+      "line": 121,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-8",
+      "value": "#ef736c",
+      "line": 122,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-9",
+      "value": "#eaaca6",
+      "line": 123,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-10",
+      "value": "#f2e9e8",
+      "line": 124,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-contrast",
+      "value": "#1b1413",
+      "line": 125,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-solid",
+      "value": "#dd363a",
+      "line": 126,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--red-solid-hover",
+      "value": "#cd222c",
+      "line": 127,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-1",
+      "value": "#1f1a12",
+      "line": 128,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-2",
+      "value": "#282016",
+      "line": 129,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-3",
+      "value": "#34291c",
+      "line": 130,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-4",
+      "value": "#433522",
+      "line": 131,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-5",
+      "value": "#5b462a",
+      "line": 132,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-6",
+      "value": "#775b33",
+      "line": 133,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-7",
+      "value": "#f2af48",
+      "line": 134,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-8",
+      "value": "#dda145",
+      "line": 135,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-9",
+      "value": "#e7b36a",
+      "line": 136,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-10",
+      "value": "#f2eae0",
+      "line": 137,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-contrast",
+      "value": "#191510",
+      "line": 138,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-solid",
+      "value": "#a16c00",
+      "line": 139,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--amber-solid-hover",
+      "value": "#906000",
+      "line": 140,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-1",
+      "value": "#131d16",
+      "line": 141,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-2",
+      "value": "#18251b",
+      "line": 142,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-3",
+      "value": "#1e3023",
+      "line": 143,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-4",
+      "value": "#253f2c",
+      "line": 144,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-5",
+      "value": "#2e5439",
+      "line": 145,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-6",
+      "value": "#386e48",
+      "line": 146,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-7",
+      "value": "#3aa460",
+      "line": 147,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-8",
+      "value": "#46b86e",
+      "line": 148,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-9",
+      "value": "#74d791",
+      "line": 149,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-10",
+      "value": "#dcf2e1",
+      "line": 150,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-contrast",
+      "value": "#121813",
+      "line": 151,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-solid",
+      "value": "#118846",
+      "line": 152,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--green-solid-hover",
+      "value": "#00793c",
+      "line": 153,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-1",
+      "value": "#121b27",
+      "line": 154,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-2",
+      "value": "#162232",
+      "line": 155,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-3",
+      "value": "#1c2c41",
+      "line": 156,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-4",
+      "value": "#223956",
+      "line": 157,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-5",
+      "value": "#2b4b74",
+      "line": 158,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-6",
+      "value": "#34629a",
+      "line": 159,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-7",
+      "value": "#3e8dec",
+      "line": 160,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-8",
+      "value": "#64a1ed",
+      "line": 161,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-9",
+      "value": "#a1c0e9",
+      "line": 162,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-10",
+      "value": "#e7ecf2",
+      "line": 163,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-contrast",
+      "value": "#12161b",
+      "line": 164,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-solid",
+      "value": "#2576d4",
+      "line": 165,
+      "source": "apps/docs/src/styles/palette.css"
+    },
+    {
+      "token": "--blue-solid-hover",
+      "value": "#1268c5",
+      "line": 166,
+      "source": "apps/docs/src/styles/palette.css"
+    }
+  ]
+}

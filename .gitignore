@@ -4,3 +4,7 @@ dist/
 .cloudflare/
 
 public/library/source.tar.gz
+
+public/orchard/
+public/library/orchard-source.tar.gz
+public/library/orchard-graft-ui.tar.gz

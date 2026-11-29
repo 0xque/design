@@ -1,0 +1,2558 @@
+{
+  "source": {
+    "repo": "https://github.com/hackclub/orchard",
+    "revision": "57787ae019484f48281d6ae844c9608f6782d6bb",
+    "license": "AGPL-3.0-only",
+    "tracked_paths": 3695,
+    "audited_source_files": 891,
+    "counts": {
+      "Documentation components": 13,
+      "Documentation overrides": 10,
+      "Application components": 224,
+      "Patterns": 32,
+      "Primitives": 117,
+      "Landing components": 27
+    },
+    "scope": "Source audit, not computed DOM. App-specific components are inventoried and extracted as reference source; native demos only for isolated fixture-backed components. Fonts are named but not included."
+  },
+  "components": [
+    {
+      "name": "Breadcrumbs",
+      "path": "apps/docs/src/components/Breadcrumbs.astro",
+      "family": "Documentation components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/components/Breadcrumbs.astro"
+    },
+    {
+      "name": "CenteredHeader",
+      "path": "apps/docs/src/components/CenteredHeader.astro",
+      "family": "Documentation components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/components/CenteredHeader.astro"
+    },
+    {
+      "name": "Command",
+      "path": "apps/docs/src/components/Command.astro",
+      "family": "Documentation components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/components/Command.astro"
+    },
+    {
+      "name": "CopyPromptButton",
+      "path": "apps/docs/src/components/CopyPromptButton.astro",
+      "family": "Documentation components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/components/CopyPromptButton.astro"
+    },
+    {
+      "name": "Diagram",
+      "path": "apps/docs/src/components/Diagram.astro",
+      "family": "Documentation components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/components/Diagram.astro"
+    },
+    {
+      "name": "HackClubOrchardLogo",
+      "path": "apps/docs/src/components/HackClubOrchardLogo.astro",
+      "family": "Documentation components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/components/HackClubOrchardLogo.astro"
+    },
+    {
+      "name": "Icon",
+      "path": "apps/docs/src/components/Icon.astro",
+      "family": "Documentation components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/components/Icon.astro"
+    },
+    {
+      "name": "InlineText",
+      "path": "apps/docs/src/components/InlineText.astro",
+      "family": "Documentation components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/components/InlineText.astro"
+    },
+    {
+      "name": "PageActions",
+      "path": "apps/docs/src/components/PageActions.astro",
+      "family": "Documentation components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/components/PageActions.astro"
+    },
+    {
+      "name": "PageLinks",
+      "path": "apps/docs/src/components/PageLinks.astro",
+      "family": "Documentation components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/components/PageLinks.astro"
+    },
+    {
+      "name": "SidebarGroup",
+      "path": "apps/docs/src/components/SidebarGroup.astro",
+      "family": "Documentation components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/components/SidebarGroup.astro"
+    },
+    {
+      "name": "SiteFooter",
+      "path": "apps/docs/src/components/SiteFooter.astro",
+      "family": "Documentation components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/components/SiteFooter.astro"
+    },
+    {
+      "name": "AgentPanel",
+      "path": "apps/docs/src/components/home/AgentPanel.astro",
+      "family": "Documentation components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/components/home/AgentPanel.astro"
+    },
+    {
+      "name": "Footer",
+      "path": "apps/docs/src/overrides/Footer.astro",
+      "family": "Documentation overrides",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/overrides/Footer.astro"
+    },
+    {
+      "name": "Head",
+      "path": "apps/docs/src/overrides/Head.astro",
+      "family": "Documentation overrides",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/overrides/Head.astro"
+    },
+    {
+      "name": "Header",
+      "path": "apps/docs/src/overrides/Header.astro",
+      "family": "Documentation overrides",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/overrides/Header.astro"
+    },
+    {
+      "name": "MobileMenuFooter",
+      "path": "apps/docs/src/overrides/MobileMenuFooter.astro",
+      "family": "Documentation overrides",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/overrides/MobileMenuFooter.astro"
+    },
+    {
+      "name": "PageSidebar",
+      "path": "apps/docs/src/overrides/PageSidebar.astro",
+      "family": "Documentation overrides",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/overrides/PageSidebar.astro"
+    },
+    {
+      "name": "PageTitle",
+      "path": "apps/docs/src/overrides/PageTitle.astro",
+      "family": "Documentation overrides",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/overrides/PageTitle.astro"
+    },
+    {
+      "name": "Sidebar",
+      "path": "apps/docs/src/overrides/Sidebar.astro",
+      "family": "Documentation overrides",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/overrides/Sidebar.astro"
+    },
+    {
+      "name": "SiteTitle",
+      "path": "apps/docs/src/overrides/SiteTitle.astro",
+      "family": "Documentation overrides",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/overrides/SiteTitle.astro"
+    },
+    {
+      "name": "ThemeProvider",
+      "path": "apps/docs/src/overrides/ThemeProvider.astro",
+      "family": "Documentation overrides",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/overrides/ThemeProvider.astro"
+    },
+    {
+      "name": "ThemeSelect",
+      "path": "apps/docs/src/overrides/ThemeSelect.astro",
+      "family": "Documentation overrides",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/docs/src/overrides/ThemeSelect.astro"
+    },
+    {
+      "name": "AnimatedNumber",
+      "path": "apps/frontend/src/lib/components/AnimatedNumber.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/AnimatedNumber.svelte"
+    },
+    {
+      "name": "AppPalette",
+      "path": "apps/frontend/src/lib/components/AppPalette.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/AppPalette.svelte"
+    },
+    {
+      "name": "AuditLogList",
+      "path": "apps/frontend/src/lib/components/AuditLogList.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/AuditLogList.svelte"
+    },
+    {
+      "name": "BuildTimer",
+      "path": "apps/frontend/src/lib/components/BuildTimer.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/BuildTimer.svelte"
+    },
+    {
+      "name": "CliModal",
+      "path": "apps/frontend/src/lib/components/CliModal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/CliModal.svelte"
+    },
+    {
+      "name": "ConfirmModal",
+      "path": "apps/frontend/src/lib/components/ConfirmModal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ConfirmModal.svelte"
+    },
+    {
+      "name": "DatabaseProvisioning",
+      "path": "apps/frontend/src/lib/components/DatabaseProvisioning.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/DatabaseProvisioning.svelte"
+    },
+    {
+      "name": "DeploymentMetrics",
+      "path": "apps/frontend/src/lib/components/DeploymentMetrics.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/DeploymentMetrics.svelte"
+    },
+    {
+      "name": "DeploymentProgress",
+      "path": "apps/frontend/src/lib/components/DeploymentProgress.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/DeploymentProgress.svelte"
+    },
+    {
+      "name": "DonutChart",
+      "path": "apps/frontend/src/lib/components/DonutChart.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/DonutChart.svelte"
+    },
+    {
+      "name": "EngineBanner",
+      "path": "apps/frontend/src/lib/components/EngineBanner.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/EngineBanner.svelte"
+    },
+    {
+      "name": "ErrorPage",
+      "path": "apps/frontend/src/lib/components/ErrorPage.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ErrorPage.svelte"
+    },
+    {
+      "name": "InvitationWelcome",
+      "path": "apps/frontend/src/lib/components/InvitationWelcome.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/InvitationWelcome.svelte"
+    },
+    {
+      "name": "InviteLinkModal",
+      "path": "apps/frontend/src/lib/components/InviteLinkModal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/InviteLinkModal.svelte"
+    },
+    {
+      "name": "LogTimestampTooltip",
+      "path": "apps/frontend/src/lib/components/LogTimestampTooltip.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/LogTimestampTooltip.svelte"
+    },
+    {
+      "name": "MeshGradient",
+      "path": "apps/frontend/src/lib/components/MeshGradient.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/MeshGradient.svelte"
+    },
+    {
+      "name": "MobileTopBar",
+      "path": "apps/frontend/src/lib/components/MobileTopBar.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/MobileTopBar.svelte"
+    },
+    {
+      "name": "NewResourceModal",
+      "path": "apps/frontend/src/lib/components/NewResourceModal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/NewResourceModal.svelte"
+    },
+    {
+      "name": "OnboardingModal",
+      "path": "apps/frontend/src/lib/components/OnboardingModal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/OnboardingModal.svelte"
+    },
+    {
+      "name": "PendingInvitationsModal",
+      "path": "apps/frontend/src/lib/components/PendingInvitationsModal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/PendingInvitationsModal.svelte"
+    },
+    {
+      "name": "PodTerminal",
+      "path": "apps/frontend/src/lib/components/PodTerminal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/PodTerminal.svelte"
+    },
+    {
+      "name": "ProjectSwitcher",
+      "path": "apps/frontend/src/lib/components/ProjectSwitcher.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ProjectSwitcher.svelte"
+    },
+    {
+      "name": "RenameModal",
+      "path": "apps/frontend/src/lib/components/RenameModal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/RenameModal.svelte"
+    },
+    {
+      "name": "ResourceLimits",
+      "path": "apps/frontend/src/lib/components/ResourceLimits.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ResourceLimits.svelte"
+    },
+    {
+      "name": "ResourcePicker",
+      "path": "apps/frontend/src/lib/components/ResourcePicker.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ResourcePicker.svelte"
+    },
+    {
+      "name": "SidebarDeck",
+      "path": "apps/frontend/src/lib/components/SidebarDeck.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/SidebarDeck.svelte"
+    },
+    {
+      "name": "Speedometer",
+      "path": "apps/frontend/src/lib/components/Speedometer.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/Speedometer.svelte"
+    },
+    {
+      "name": "SsoSessionBanner",
+      "path": "apps/frontend/src/lib/components/SsoSessionBanner.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/SsoSessionBanner.svelte"
+    },
+    {
+      "name": "TerminalSettings",
+      "path": "apps/frontend/src/lib/components/TerminalSettings.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/TerminalSettings.svelte"
+    },
+    {
+      "name": "Toast",
+      "path": "apps/frontend/src/lib/components/Toast.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/Toast.svelte"
+    },
+    {
+      "name": "Turnstile",
+      "path": "apps/frontend/src/lib/components/Turnstile.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/Turnstile.svelte"
+    },
+    {
+      "name": "UpdatesModal",
+      "path": "apps/frontend/src/lib/components/UpdatesModal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/UpdatesModal.svelte"
+    },
+    {
+      "name": "AddressesCard",
+      "path": "apps/frontend/src/lib/components/admin/AddressesCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/admin/AddressesCard.svelte"
+    },
+    {
+      "name": "DatabaseSettings",
+      "path": "apps/frontend/src/lib/components/admin/DatabaseSettings.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/admin/DatabaseSettings.svelte"
+    },
+    {
+      "name": "DnsStatusCard",
+      "path": "apps/frontend/src/lib/components/admin/DnsStatusCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/admin/DnsStatusCard.svelte"
+    },
+    {
+      "name": "DomainVerificationToggle",
+      "path": "apps/frontend/src/lib/components/admin/DomainVerificationToggle.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/admin/DomainVerificationToggle.svelte"
+    },
+    {
+      "name": "FastBuilderSetting",
+      "path": "apps/frontend/src/lib/components/admin/FastBuilderSetting.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/admin/FastBuilderSetting.svelte"
+    },
+    {
+      "name": "ImageScanning",
+      "path": "apps/frontend/src/lib/components/admin/ImageScanning.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/admin/ImageScanning.svelte"
+    },
+    {
+      "name": "McpToggle",
+      "path": "apps/frontend/src/lib/components/admin/McpToggle.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/admin/McpToggle.svelte"
+    },
+    {
+      "name": "NewOrgDefaults",
+      "path": "apps/frontend/src/lib/components/admin/NewOrgDefaults.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/admin/NewOrgDefaults.svelte"
+    },
+    {
+      "name": "NodePoolsPanel",
+      "path": "apps/frontend/src/lib/components/admin/NodePoolsPanel.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/admin/NodePoolsPanel.svelte"
+    },
+    {
+      "name": "PublicIpSharingToggle",
+      "path": "apps/frontend/src/lib/components/admin/PublicIpSharingToggle.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/admin/PublicIpSharingToggle.svelte"
+    },
+    {
+      "name": "PublicPortsSettings",
+      "path": "apps/frontend/src/lib/components/admin/PublicPortsSettings.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/admin/PublicPortsSettings.svelte"
+    },
+    {
+      "name": "ResourceLimitsSetting",
+      "path": "apps/frontend/src/lib/components/admin/ResourceLimitsSetting.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/admin/ResourceLimitsSetting.svelte"
+    },
+    {
+      "name": "TelemetryToggle",
+      "path": "apps/frontend/src/lib/components/admin/TelemetryToggle.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/admin/TelemetryToggle.svelte"
+    },
+    {
+      "name": "TunnelCard",
+      "path": "apps/frontend/src/lib/components/admin/TunnelCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/admin/TunnelCard.svelte"
+    },
+    {
+      "name": "UserspaceSchedulingToggle",
+      "path": "apps/frontend/src/lib/components/admin/UserspaceSchedulingToggle.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/admin/UserspaceSchedulingToggle.svelte"
+    },
+    {
+      "name": "Anomalies",
+      "path": "apps/frontend/src/lib/components/anomalies/Anomalies.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/anomalies/Anomalies.svelte"
+    },
+    {
+      "name": "BackupsTab",
+      "path": "apps/frontend/src/lib/components/database/BackupsTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/BackupsTab.svelte"
+    },
+    {
+      "name": "CheckpointModal",
+      "path": "apps/frontend/src/lib/components/database/CheckpointModal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/CheckpointModal.svelte"
+    },
+    {
+      "name": "ConsoleKilled",
+      "path": "apps/frontend/src/lib/components/database/ConsoleKilled.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/ConsoleKilled.svelte"
+    },
+    {
+      "name": "DatabaseActivity",
+      "path": "apps/frontend/src/lib/components/database/DatabaseActivity.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/DatabaseActivity.svelte"
+    },
+    {
+      "name": "DatabaseAlerts",
+      "path": "apps/frontend/src/lib/components/database/DatabaseAlerts.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/DatabaseAlerts.svelte"
+    },
+    {
+      "name": "DatabaseConnect",
+      "path": "apps/frontend/src/lib/components/database/DatabaseConnect.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/DatabaseConnect.svelte"
+    },
+    {
+      "name": "DatabaseHeader",
+      "path": "apps/frontend/src/lib/components/database/DatabaseHeader.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/DatabaseHeader.svelte"
+    },
+    {
+      "name": "DatabaseHealth",
+      "path": "apps/frontend/src/lib/components/database/DatabaseHealth.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/DatabaseHealth.svelte"
+    },
+    {
+      "name": "DatabaseObserve",
+      "path": "apps/frontend/src/lib/components/database/DatabaseObserve.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/DatabaseObserve.svelte"
+    },
+    {
+      "name": "DeleteModal",
+      "path": "apps/frontend/src/lib/components/database/DeleteModal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/DeleteModal.svelte"
+    },
+    {
+      "name": "DeletedDatabases",
+      "path": "apps/frontend/src/lib/components/database/DeletedDatabases.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/DeletedDatabases.svelte"
+    },
+    {
+      "name": "ExtensionsTab",
+      "path": "apps/frontend/src/lib/components/database/ExtensionsTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/ExtensionsTab.svelte"
+    },
+    {
+      "name": "ObserveQueryControls",
+      "path": "apps/frontend/src/lib/components/database/ObserveQueryControls.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/ObserveQueryControls.svelte"
+    },
+    {
+      "name": "ObserveRange",
+      "path": "apps/frontend/src/lib/components/database/ObserveRange.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/ObserveRange.svelte"
+    },
+    {
+      "name": "ParamRow",
+      "path": "apps/frontend/src/lib/components/database/ParamRow.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/ParamRow.svelte"
+    },
+    {
+      "name": "PoolerCard",
+      "path": "apps/frontend/src/lib/components/database/PoolerCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/PoolerCard.svelte"
+    },
+    {
+      "name": "ProtectionCard",
+      "path": "apps/frontend/src/lib/components/database/ProtectionCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/ProtectionCard.svelte"
+    },
+    {
+      "name": "QueriesTab",
+      "path": "apps/frontend/src/lib/components/database/QueriesTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/QueriesTab.svelte"
+    },
+    {
+      "name": "ReplicasCard",
+      "path": "apps/frontend/src/lib/components/database/ReplicasCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/ReplicasCard.svelte"
+    },
+    {
+      "name": "ReplicationCard",
+      "path": "apps/frontend/src/lib/components/database/ReplicationCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/ReplicationCard.svelte"
+    },
+    {
+      "name": "RestoreSheet",
+      "path": "apps/frontend/src/lib/components/database/RestoreSheet.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/RestoreSheet.svelte"
+    },
+    {
+      "name": "SettingsTab",
+      "path": "apps/frontend/src/lib/components/database/SettingsTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/SettingsTab.svelte"
+    },
+    {
+      "name": "StorageCard",
+      "path": "apps/frontend/src/lib/components/database/StorageCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/StorageCard.svelte"
+    },
+    {
+      "name": "TerminalTab",
+      "path": "apps/frontend/src/lib/components/database/TerminalTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/TerminalTab.svelte"
+    },
+    {
+      "name": "UpgradeSheet",
+      "path": "apps/frontend/src/lib/components/database/UpgradeSheet.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/UpgradeSheet.svelte"
+    },
+    {
+      "name": "UsersCard",
+      "path": "apps/frontend/src/lib/components/database/UsersCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/UsersCard.svelte"
+    },
+    {
+      "name": "VersionCard",
+      "path": "apps/frontend/src/lib/components/database/VersionCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/database/VersionCard.svelte"
+    },
+    {
+      "name": "AppSettings",
+      "path": "apps/frontend/src/lib/components/deployment/AppSettings.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/AppSettings.svelte"
+    },
+    {
+      "name": "AutoDeployCard",
+      "path": "apps/frontend/src/lib/components/deployment/AutoDeployCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/AutoDeployCard.svelte"
+    },
+    {
+      "name": "BuildProgressModal",
+      "path": "apps/frontend/src/lib/components/deployment/BuildProgressModal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/BuildProgressModal.svelte"
+    },
+    {
+      "name": "BuildQueue",
+      "path": "apps/frontend/src/lib/components/deployment/BuildQueue.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/BuildQueue.svelte"
+    },
+    {
+      "name": "BuildTab",
+      "path": "apps/frontend/src/lib/components/deployment/BuildTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/BuildTab.svelte"
+    },
+    {
+      "name": "BuilderOptions",
+      "path": "apps/frontend/src/lib/components/deployment/BuilderOptions.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/BuilderOptions.svelte"
+    },
+    {
+      "name": "DeploymentAlerts",
+      "path": "apps/frontend/src/lib/components/deployment/DeploymentAlerts.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/DeploymentAlerts.svelte"
+    },
+    {
+      "name": "DeploymentHeader",
+      "path": "apps/frontend/src/lib/components/deployment/DeploymentHeader.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/DeploymentHeader.svelte"
+    },
+    {
+      "name": "DeploysTab",
+      "path": "apps/frontend/src/lib/components/deployment/DeploysTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/DeploysTab.svelte"
+    },
+    {
+      "name": "DevicesCard",
+      "path": "apps/frontend/src/lib/components/deployment/DevicesCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/DevicesCard.svelte"
+    },
+    {
+      "name": "EnvironmentTab",
+      "path": "apps/frontend/src/lib/components/deployment/EnvironmentTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/EnvironmentTab.svelte"
+    },
+    {
+      "name": "ErrorsCard",
+      "path": "apps/frontend/src/lib/components/deployment/ErrorsCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/ErrorsCard.svelte"
+    },
+    {
+      "name": "FilesTab",
+      "path": "apps/frontend/src/lib/components/deployment/FilesTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/FilesTab.svelte"
+    },
+    {
+      "name": "FrameworkIcon",
+      "path": "apps/frontend/src/lib/components/deployment/FrameworkIcon.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/FrameworkIcon.svelte"
+    },
+    {
+      "name": "GitHubSourceCard",
+      "path": "apps/frontend/src/lib/components/deployment/GitHubSourceCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/GitHubSourceCard.svelte"
+    },
+    {
+      "name": "GitSourcePane",
+      "path": "apps/frontend/src/lib/components/deployment/GitSourcePane.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/GitSourcePane.svelte"
+    },
+    {
+      "name": "HealthChecks",
+      "path": "apps/frontend/src/lib/components/deployment/HealthChecks.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/HealthChecks.svelte"
+    },
+    {
+      "name": "HistoryTab",
+      "path": "apps/frontend/src/lib/components/deployment/HistoryTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/HistoryTab.svelte"
+    },
+    {
+      "name": "ImageSource",
+      "path": "apps/frontend/src/lib/components/deployment/ImageSource.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/ImageSource.svelte"
+    },
+    {
+      "name": "ImageUpdates",
+      "path": "apps/frontend/src/lib/components/deployment/ImageUpdates.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/ImageUpdates.svelte"
+    },
+    {
+      "name": "NetworkTab",
+      "path": "apps/frontend/src/lib/components/deployment/NetworkTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/NetworkTab.svelte"
+    },
+    {
+      "name": "NextSteps",
+      "path": "apps/frontend/src/lib/components/deployment/NextSteps.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/NextSteps.svelte"
+    },
+    {
+      "name": "NodePoolPicker",
+      "path": "apps/frontend/src/lib/components/deployment/NodePoolPicker.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/NodePoolPicker.svelte"
+    },
+    {
+      "name": "ObserveTab",
+      "path": "apps/frontend/src/lib/components/deployment/ObserveTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/ObserveTab.svelte"
+    },
+    {
+      "name": "OverviewTab",
+      "path": "apps/frontend/src/lib/components/deployment/OverviewTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/OverviewTab.svelte"
+    },
+    {
+      "name": "PodSimulator",
+      "path": "apps/frontend/src/lib/components/deployment/PodSimulator.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/PodSimulator.svelte"
+    },
+    {
+      "name": "PodsList",
+      "path": "apps/frontend/src/lib/components/deployment/PodsList.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/PodsList.svelte"
+    },
+    {
+      "name": "RegistryAccess",
+      "path": "apps/frontend/src/lib/components/deployment/RegistryAccess.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/RegistryAccess.svelte"
+    },
+    {
+      "name": "ReleaseCard",
+      "path": "apps/frontend/src/lib/components/deployment/ReleaseCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/ReleaseCard.svelte"
+    },
+    {
+      "name": "RepoAccountPicker",
+      "path": "apps/frontend/src/lib/components/deployment/RepoAccountPicker.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/RepoAccountPicker.svelte"
+    },
+    {
+      "name": "ResourcesTab",
+      "path": "apps/frontend/src/lib/components/deployment/ResourcesTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/ResourcesTab.svelte"
+    },
+    {
+      "name": "SecurityTab",
+      "path": "apps/frontend/src/lib/components/deployment/SecurityTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/SecurityTab.svelte"
+    },
+    {
+      "name": "UpdatesCard",
+      "path": "apps/frontend/src/lib/components/deployment/UpdatesCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/UpdatesCard.svelte"
+    },
+    {
+      "name": "UsageCard",
+      "path": "apps/frontend/src/lib/components/deployment/UsageCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/UsageCard.svelte"
+    },
+    {
+      "name": "VolumesTab",
+      "path": "apps/frontend/src/lib/components/deployment/VolumesTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/VolumesTab.svelte"
+    },
+    {
+      "name": "WebhooksTab",
+      "path": "apps/frontend/src/lib/components/deployment/WebhooksTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/WebhooksTab.svelte"
+    },
+    {
+      "name": "BuildLog",
+      "path": "apps/frontend/src/lib/components/deployment/build/BuildLog.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/build/BuildLog.svelte"
+    },
+    {
+      "name": "BuildTerminal",
+      "path": "apps/frontend/src/lib/components/deployment/build/BuildTerminal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/build/BuildTerminal.svelte"
+    },
+    {
+      "name": "FileListing",
+      "path": "apps/frontend/src/lib/components/deployment/files/FileListing.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/files/FileListing.svelte"
+    },
+    {
+      "name": "FilePreview",
+      "path": "apps/frontend/src/lib/components/deployment/files/FilePreview.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/files/FilePreview.svelte"
+    },
+    {
+      "name": "PathBar",
+      "path": "apps/frontend/src/lib/components/deployment/files/PathBar.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/files/PathBar.svelte"
+    },
+    {
+      "name": "UploadTray",
+      "path": "apps/frontend/src/lib/components/deployment/files/UploadTray.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/files/UploadTray.svelte"
+    },
+    {
+      "name": "DnsModal",
+      "path": "apps/frontend/src/lib/components/deployment/network/DnsModal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/network/DnsModal.svelte"
+    },
+    {
+      "name": "DnsSetup",
+      "path": "apps/frontend/src/lib/components/deployment/network/DnsSetup.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/network/DnsSetup.svelte"
+    },
+    {
+      "name": "DomainModal",
+      "path": "apps/frontend/src/lib/components/deployment/network/DomainModal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/network/DomainModal.svelte"
+    },
+    {
+      "name": "DomainsCard",
+      "path": "apps/frontend/src/lib/components/deployment/network/DomainsCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/network/DomainsCard.svelte"
+    },
+    {
+      "name": "PortModal",
+      "path": "apps/frontend/src/lib/components/deployment/network/PortModal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/network/PortModal.svelte"
+    },
+    {
+      "name": "PortsCard",
+      "path": "apps/frontend/src/lib/components/deployment/network/PortsCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/network/PortsCard.svelte"
+    },
+    {
+      "name": "ProtectionModal",
+      "path": "apps/frontend/src/lib/components/deployment/network/ProtectionModal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/network/ProtectionModal.svelte"
+    },
+    {
+      "name": "PublicAddressLine",
+      "path": "apps/frontend/src/lib/components/deployment/network/PublicAddressLine.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/network/PublicAddressLine.svelte"
+    },
+    {
+      "name": "RedirectModal",
+      "path": "apps/frontend/src/lib/components/deployment/network/RedirectModal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/network/RedirectModal.svelte"
+    },
+    {
+      "name": "ErrorsView",
+      "path": "apps/frontend/src/lib/components/deployment/observe/ErrorsView.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/observe/ErrorsView.svelte"
+    },
+    {
+      "name": "EventsView",
+      "path": "apps/frontend/src/lib/components/deployment/observe/EventsView.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/observe/EventsView.svelte"
+    },
+    {
+      "name": "LogsView",
+      "path": "apps/frontend/src/lib/components/deployment/observe/LogsView.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/observe/LogsView.svelte"
+    },
+    {
+      "name": "MetricsView",
+      "path": "apps/frontend/src/lib/components/deployment/observe/MetricsView.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/observe/MetricsView.svelte"
+    },
+    {
+      "name": "RequestsView",
+      "path": "apps/frontend/src/lib/components/deployment/observe/RequestsView.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/observe/RequestsView.svelte"
+    },
+    {
+      "name": "AttacksCard",
+      "path": "apps/frontend/src/lib/components/deployment/security/AttacksCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/security/AttacksCard.svelte"
+    },
+    {
+      "name": "PostureCard",
+      "path": "apps/frontend/src/lib/components/deployment/security/PostureCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/security/PostureCard.svelte"
+    },
+    {
+      "name": "ScanSummary",
+      "path": "apps/frontend/src/lib/components/deployment/security/ScanSummary.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/security/ScanSummary.svelte"
+    },
+    {
+      "name": "VulnerabilityList",
+      "path": "apps/frontend/src/lib/components/deployment/security/VulnerabilityList.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/deployment/security/VulnerabilityList.svelte"
+    },
+    {
+      "name": "EnvironmentSwitcher",
+      "path": "apps/frontend/src/lib/components/environment/EnvironmentSwitcher.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/environment/EnvironmentSwitcher.svelte"
+    },
+    {
+      "name": "ManageEnvironmentsModal",
+      "path": "apps/frontend/src/lib/components/environment/ManageEnvironmentsModal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/environment/ManageEnvironmentsModal.svelte"
+    },
+    {
+      "name": "SharedVarsEditor",
+      "path": "apps/frontend/src/lib/components/environment/SharedVarsEditor.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/environment/SharedVarsEditor.svelte"
+    },
+    {
+      "name": "CircleAlertIcon",
+      "path": "apps/frontend/src/lib/components/icons/CircleAlertIcon.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/icons/CircleAlertIcon.svelte"
+    },
+    {
+      "name": "TriangleAlertIcon",
+      "path": "apps/frontend/src/lib/components/icons/TriangleAlertIcon.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/icons/TriangleAlertIcon.svelte"
+    },
+    {
+      "name": "CronScheduleField",
+      "path": "apps/frontend/src/lib/components/jobs/CronScheduleField.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/jobs/CronScheduleField.svelte"
+    },
+    {
+      "name": "EnvVarsEditor",
+      "path": "apps/frontend/src/lib/components/jobs/EnvVarsEditor.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/jobs/EnvVarsEditor.svelte"
+    },
+    {
+      "name": "JobCard",
+      "path": "apps/frontend/src/lib/components/jobs/JobCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/jobs/JobCard.svelte"
+    },
+    {
+      "name": "JobForm",
+      "path": "apps/frontend/src/lib/components/jobs/JobForm.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/jobs/JobForm.svelte"
+    },
+    {
+      "name": "JobStatusBadge",
+      "path": "apps/frontend/src/lib/components/jobs/JobStatusBadge.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/jobs/JobStatusBadge.svelte"
+    },
+    {
+      "name": "LiveDuration",
+      "path": "apps/frontend/src/lib/components/jobs/LiveDuration.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/jobs/LiveDuration.svelte"
+    },
+    {
+      "name": "RunHistoryStrip",
+      "path": "apps/frontend/src/lib/components/jobs/RunHistoryStrip.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/jobs/RunHistoryStrip.svelte"
+    },
+    {
+      "name": "RunStepLogs",
+      "path": "apps/frontend/src/lib/components/jobs/RunStepLogs.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/jobs/RunStepLogs.svelte"
+    },
+    {
+      "name": "ScheduleBadge",
+      "path": "apps/frontend/src/lib/components/jobs/ScheduleBadge.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/jobs/ScheduleBadge.svelte"
+    },
+    {
+      "name": "ScriptEditor",
+      "path": "apps/frontend/src/lib/components/jobs/ScriptEditor.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/jobs/ScriptEditor.svelte"
+    },
+    {
+      "name": "StepEditor",
+      "path": "apps/frontend/src/lib/components/jobs/StepEditor.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/jobs/StepEditor.svelte"
+    },
+    {
+      "name": "StepList",
+      "path": "apps/frontend/src/lib/components/jobs/StepList.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/jobs/StepList.svelte"
+    },
+    {
+      "name": "StepPipeline",
+      "path": "apps/frontend/src/lib/components/jobs/StepPipeline.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/jobs/StepPipeline.svelte"
+    },
+    {
+      "name": "StepStatusRing",
+      "path": "apps/frontend/src/lib/components/jobs/StepStatusRing.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/jobs/StepStatusRing.svelte"
+    },
+    {
+      "name": "ConsentSignIn",
+      "path": "apps/frontend/src/lib/components/login/ConsentSignIn.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/login/ConsentSignIn.svelte"
+    },
+    {
+      "name": "ProviderIcon",
+      "path": "apps/frontend/src/lib/components/login/ProviderIcon.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/login/ProviderIcon.svelte"
+    },
+    {
+      "name": "SignInFlow",
+      "path": "apps/frontend/src/lib/components/login/SignInFlow.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/login/SignInFlow.svelte"
+    },
+    {
+      "name": "AlertRules",
+      "path": "apps/frontend/src/lib/components/notifications/AlertRules.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/notifications/AlertRules.svelte"
+    },
+    {
+      "name": "NotificationRules",
+      "path": "apps/frontend/src/lib/components/notifications/NotificationRules.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/notifications/NotificationRules.svelte"
+    },
+    {
+      "name": "PersonalNotifications",
+      "path": "apps/frontend/src/lib/components/notifications/PersonalNotifications.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/notifications/PersonalNotifications.svelte"
+    },
+    {
+      "name": "ResourceNotifications",
+      "path": "apps/frontend/src/lib/components/notifications/ResourceNotifications.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/notifications/ResourceNotifications.svelte"
+    },
+    {
+      "name": "GroupRulesEditor",
+      "path": "apps/frontend/src/lib/components/org-settings/GroupRulesEditor.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/org-settings/GroupRulesEditor.svelte"
+    },
+    {
+      "name": "InstanceIdentityPolicy",
+      "path": "apps/frontend/src/lib/components/org-settings/InstanceIdentityPolicy.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/org-settings/InstanceIdentityPolicy.svelte"
+    },
+    {
+      "name": "LeaveOrganizationButton",
+      "path": "apps/frontend/src/lib/components/org-settings/LeaveOrganizationButton.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/org-settings/LeaveOrganizationButton.svelte"
+    },
+    {
+      "name": "OrgBackupsTab",
+      "path": "apps/frontend/src/lib/components/org-settings/OrgBackupsTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/org-settings/OrgBackupsTab.svelte"
+    },
+    {
+      "name": "OrgDatabaseTab",
+      "path": "apps/frontend/src/lib/components/org-settings/OrgDatabaseTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/org-settings/OrgDatabaseTab.svelte"
+    },
+    {
+      "name": "OrgHero",
+      "path": "apps/frontend/src/lib/components/org-settings/OrgHero.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/org-settings/OrgHero.svelte"
+    },
+    {
+      "name": "OrgMembersTab",
+      "path": "apps/frontend/src/lib/components/org-settings/OrgMembersTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/org-settings/OrgMembersTab.svelte"
+    },
+    {
+      "name": "OrgNotificationsTab",
+      "path": "apps/frontend/src/lib/components/org-settings/OrgNotificationsTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/org-settings/OrgNotificationsTab.svelte"
+    },
+    {
+      "name": "OrgScimTab",
+      "path": "apps/frontend/src/lib/components/org-settings/OrgScimTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/org-settings/OrgScimTab.svelte"
+    },
+    {
+      "name": "OrgSsoRequired",
+      "path": "apps/frontend/src/lib/components/org-settings/OrgSsoRequired.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/org-settings/OrgSsoRequired.svelte"
+    },
+    {
+      "name": "OrgSsoTab",
+      "path": "apps/frontend/src/lib/components/org-settings/OrgSsoTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/org-settings/OrgSsoTab.svelte"
+    },
+    {
+      "name": "OrgStatusTab",
+      "path": "apps/frontend/src/lib/components/org-settings/OrgStatusTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/org-settings/OrgStatusTab.svelte"
+    },
+    {
+      "name": "ProjectRulesEditor",
+      "path": "apps/frontend/src/lib/components/org-settings/ProjectRulesEditor.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/org-settings/ProjectRulesEditor.svelte"
+    },
+    {
+      "name": "SsoProviderModal",
+      "path": "apps/frontend/src/lib/components/org-settings/SsoProviderModal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/org-settings/SsoProviderModal.svelte"
+    },
+    {
+      "name": "AlertStack",
+      "path": "apps/frontend/src/lib/components/patterns/AlertStack.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/AlertStack.svelte"
+    },
+    {
+      "name": "AppFrame",
+      "path": "apps/frontend/src/lib/components/patterns/AppFrame.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/AppFrame.svelte"
+    },
+    {
+      "name": "AuthShell",
+      "path": "apps/frontend/src/lib/components/patterns/AuthShell.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/AuthShell.svelte"
+    },
+    {
+      "name": "CommandPalette",
+      "path": "apps/frontend/src/lib/components/patterns/CommandPalette.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/CommandPalette.svelte"
+    },
+    {
+      "name": "Dock",
+      "path": "apps/frontend/src/lib/components/patterns/Dock.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/Dock.svelte"
+    },
+    {
+      "name": "EntityCard",
+      "path": "apps/frontend/src/lib/components/patterns/EntityCard.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/EntityCard.svelte"
+    },
+    {
+      "name": "EntityLine",
+      "path": "apps/frontend/src/lib/components/patterns/EntityLine.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/EntityLine.svelte"
+    },
+    {
+      "name": "EntityRow",
+      "path": "apps/frontend/src/lib/components/patterns/EntityRow.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/EntityRow.svelte"
+    },
+    {
+      "name": "FeatureHero",
+      "path": "apps/frontend/src/lib/components/patterns/FeatureHero.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/FeatureHero.svelte"
+    },
+    {
+      "name": "IslandPill",
+      "path": "apps/frontend/src/lib/components/patterns/IslandPill.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/IslandPill.svelte"
+    },
+    {
+      "name": "IslandSheet",
+      "path": "apps/frontend/src/lib/components/patterns/IslandSheet.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/IslandSheet.svelte"
+    },
+    {
+      "name": "LiquidNewButton",
+      "path": "apps/frontend/src/lib/components/patterns/LiquidNewButton.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/LiquidNewButton.svelte"
+    },
+    {
+      "name": "LiveIsland",
+      "path": "apps/frontend/src/lib/components/patterns/LiveIsland.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/LiveIsland.svelte"
+    },
+    {
+      "name": "MetricPanel",
+      "path": "apps/frontend/src/lib/components/patterns/MetricPanel.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/MetricPanel.svelte"
+    },
+    {
+      "name": "NeedsAttention",
+      "path": "apps/frontend/src/lib/components/patterns/NeedsAttention.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/NeedsAttention.svelte"
+    },
+    {
+      "name": "Notifier",
+      "path": "apps/frontend/src/lib/components/patterns/Notifier.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/Notifier.svelte"
+    },
+    {
+      "name": "ParamField",
+      "path": "apps/frontend/src/lib/components/patterns/ParamField.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/ParamField.svelte"
+    },
+    {
+      "name": "ProductHeader",
+      "path": "apps/frontend/src/lib/components/patterns/ProductHeader.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/ProductHeader.svelte"
+    },
+    {
+      "name": "ProjectBackdrop",
+      "path": "apps/frontend/src/lib/components/patterns/ProjectBackdrop.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/ProjectBackdrop.svelte"
+    },
+    {
+      "name": "ProjectGroup",
+      "path": "apps/frontend/src/lib/components/patterns/ProjectGroup.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/ProjectGroup.svelte"
+    },
+    {
+      "name": "ProjectHero",
+      "path": "apps/frontend/src/lib/components/patterns/ProjectHero.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/ProjectHero.svelte"
+    },
+    {
+      "name": "ProjectSpotlight",
+      "path": "apps/frontend/src/lib/components/patterns/ProjectSpotlight.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/ProjectSpotlight.svelte"
+    },
+    {
+      "name": "RecentBuilds",
+      "path": "apps/frontend/src/lib/components/patterns/RecentBuilds.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/RecentBuilds.svelte"
+    },
+    {
+      "name": "ResourceHeader",
+      "path": "apps/frontend/src/lib/components/patterns/ResourceHeader.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/ResourceHeader.svelte"
+    },
+    {
+      "name": "ResourceList",
+      "path": "apps/frontend/src/lib/components/patterns/ResourceList.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/ResourceList.svelte"
+    },
+    {
+      "name": "ResourceTile",
+      "path": "apps/frontend/src/lib/components/patterns/ResourceTile.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/ResourceTile.svelte"
+    },
+    {
+      "name": "SettingsShell",
+      "path": "apps/frontend/src/lib/components/patterns/SettingsShell.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/SettingsShell.svelte"
+    },
+    {
+      "name": "Shelf",
+      "path": "apps/frontend/src/lib/components/patterns/Shelf.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/Shelf.svelte"
+    },
+    {
+      "name": "Sidebar",
+      "path": "apps/frontend/src/lib/components/patterns/Sidebar.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/Sidebar.svelte"
+    },
+    {
+      "name": "SourcePath",
+      "path": "apps/frontend/src/lib/components/patterns/SourcePath.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/SourcePath.svelte"
+    },
+    {
+      "name": "SpotlightSearch",
+      "path": "apps/frontend/src/lib/components/patterns/SpotlightSearch.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/SpotlightSearch.svelte"
+    },
+    {
+      "name": "StackRow",
+      "path": "apps/frontend/src/lib/components/patterns/StackRow.svelte",
+      "family": "Patterns",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/patterns/StackRow.svelte"
+    },
+    {
+      "name": "ComposeTab",
+      "path": "apps/frontend/src/lib/components/project/ComposeTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/project/ComposeTab.svelte"
+    },
+    {
+      "name": "CustomizeModal",
+      "path": "apps/frontend/src/lib/components/project/CustomizeModal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/project/CustomizeModal.svelte"
+    },
+    {
+      "name": "MembersTab",
+      "path": "apps/frontend/src/lib/components/project/MembersTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/project/MembersTab.svelte"
+    },
+    {
+      "name": "MoveToOrgModal",
+      "path": "apps/frontend/src/lib/components/project/MoveToOrgModal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/project/MoveToOrgModal.svelte"
+    },
+    {
+      "name": "ProjectSecurityTab",
+      "path": "apps/frontend/src/lib/components/project/ProjectSecurityTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/project/ProjectSecurityTab.svelte"
+    },
+    {
+      "name": "ProjectSettingsTab",
+      "path": "apps/frontend/src/lib/components/project/ProjectSettingsTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/project/ProjectSettingsTab.svelte"
+    },
+    {
+      "name": "RegistryCredentials",
+      "path": "apps/frontend/src/lib/components/project/RegistryCredentials.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/project/RegistryCredentials.svelte"
+    },
+    {
+      "name": "TemplatesTab",
+      "path": "apps/frontend/src/lib/components/project/TemplatesTab.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/project/TemplatesTab.svelte"
+    },
+    {
+      "name": "TransferBanner",
+      "path": "apps/frontend/src/lib/components/project/TransferBanner.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/project/TransferBanner.svelte"
+    },
+    {
+      "name": "TransferOwnershipModal",
+      "path": "apps/frontend/src/lib/components/project/TransferOwnershipModal.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/project/TransferOwnershipModal.svelte"
+    },
+    {
+      "name": "InstanceSetup",
+      "path": "apps/frontend/src/lib/components/setup/InstanceSetup.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/setup/InstanceSetup.svelte"
+    },
+    {
+      "name": "SettingCommand",
+      "path": "apps/frontend/src/lib/components/setup/SettingCommand.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/setup/SettingCommand.svelte"
+    },
+    {
+      "name": "SetupCard",
+      "path": "apps/frontend/src/lib/components/setup/SetupCard.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/setup/SetupCard.svelte"
+    },
+    {
+      "name": "SetupCertificateStep",
+      "path": "apps/frontend/src/lib/components/setup/SetupCertificateStep.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/setup/SetupCertificateStep.svelte"
+    },
+    {
+      "name": "SetupChecklist",
+      "path": "apps/frontend/src/lib/components/setup/SetupChecklist.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/setup/SetupChecklist.svelte"
+    },
+    {
+      "name": "SetupDoneStep",
+      "path": "apps/frontend/src/lib/components/setup/SetupDoneStep.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/setup/SetupDoneStep.svelte"
+    },
+    {
+      "name": "SetupEmailStep",
+      "path": "apps/frontend/src/lib/components/setup/SetupEmailStep.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/setup/SetupEmailStep.svelte"
+    },
+    {
+      "name": "SetupGithubStep",
+      "path": "apps/frontend/src/lib/components/setup/SetupGithubStep.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/setup/SetupGithubStep.svelte"
+    },
+    {
+      "name": "SetupLimitsStep",
+      "path": "apps/frontend/src/lib/components/setup/SetupLimitsStep.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/setup/SetupLimitsStep.svelte"
+    },
+    {
+      "name": "SetupMcpStep",
+      "path": "apps/frontend/src/lib/components/setup/SetupMcpStep.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/setup/SetupMcpStep.svelte"
+    },
+    {
+      "name": "SetupNetworkStep",
+      "path": "apps/frontend/src/lib/components/setup/SetupNetworkStep.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/setup/SetupNetworkStep.svelte"
+    },
+    {
+      "name": "SetupOrgStep",
+      "path": "apps/frontend/src/lib/components/setup/SetupOrgStep.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/setup/SetupOrgStep.svelte"
+    },
+    {
+      "name": "SetupPasskeyStep",
+      "path": "apps/frontend/src/lib/components/setup/SetupPasskeyStep.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/setup/SetupPasskeyStep.svelte"
+    },
+    {
+      "name": "SetupScene",
+      "path": "apps/frontend/src/lib/components/setup/SetupScene.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/setup/SetupScene.svelte"
+    },
+    {
+      "name": "SetupStorageStep",
+      "path": "apps/frontend/src/lib/components/setup/SetupStorageStep.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/setup/SetupStorageStep.svelte"
+    },
+    {
+      "name": "SetupTelemetryStep",
+      "path": "apps/frontend/src/lib/components/setup/SetupTelemetryStep.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/setup/SetupTelemetryStep.svelte"
+    },
+    {
+      "name": "TelemetryPayload",
+      "path": "apps/frontend/src/lib/components/telemetry/TelemetryPayload.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/telemetry/TelemetryPayload.svelte"
+    },
+    {
+      "name": "TelemetryPrompt",
+      "path": "apps/frontend/src/lib/components/telemetry/TelemetryPrompt.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/telemetry/TelemetryPrompt.svelte"
+    },
+    {
+      "name": "ThemeAdvanced",
+      "path": "apps/frontend/src/lib/components/theme/ThemeAdvanced.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/theme/ThemeAdvanced.svelte"
+    },
+    {
+      "name": "ThemeStudio",
+      "path": "apps/frontend/src/lib/components/theme/ThemeStudio.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/theme/ThemeStudio.svelte"
+    },
+    {
+      "name": "ToastItem",
+      "path": "apps/frontend/src/lib/components/toast/ToastItem.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/toast/ToastItem.svelte"
+    },
+    {
+      "name": "ActionRow",
+      "path": "apps/frontend/src/lib/components/ui/ActionRow.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/ActionRow.svelte"
+    },
+    {
+      "name": "ActivityGroup",
+      "path": "apps/frontend/src/lib/components/ui/ActivityGroup.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/ActivityGroup.svelte"
+    },
+    {
+      "name": "ActivityRow",
+      "path": "apps/frontend/src/lib/components/ui/ActivityRow.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/ActivityRow.svelte"
+    },
+    {
+      "name": "Alert",
+      "path": "apps/frontend/src/lib/components/ui/Alert.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Alert.svelte"
+    },
+    {
+      "name": "AmountSlider",
+      "path": "apps/frontend/src/lib/components/ui/AmountSlider.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/AmountSlider.svelte"
+    },
+    {
+      "name": "AppIcon",
+      "path": "apps/frontend/src/lib/components/ui/AppIcon.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/AppIcon.svelte"
+    },
+    {
+      "name": "AsciiVine",
+      "path": "apps/frontend/src/lib/components/ui/AsciiVine.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/AsciiVine.svelte"
+    },
+    {
+      "name": "Aura",
+      "path": "apps/frontend/src/lib/components/ui/Aura.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Aura.svelte"
+    },
+    {
+      "name": "Avatar",
+      "path": "apps/frontend/src/lib/components/ui/Avatar.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Avatar.svelte"
+    },
+    {
+      "name": "AvatarEdit",
+      "path": "apps/frontend/src/lib/components/ui/AvatarEdit.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/AvatarEdit.svelte"
+    },
+    {
+      "name": "AvatarStack",
+      "path": "apps/frontend/src/lib/components/ui/AvatarStack.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/AvatarStack.svelte"
+    },
+    {
+      "name": "Badge",
+      "path": "apps/frontend/src/lib/components/ui/Badge.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Badge.svelte"
+    },
+    {
+      "name": "Breadcrumbs",
+      "path": "apps/frontend/src/lib/components/ui/Breadcrumbs.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Breadcrumbs.svelte"
+    },
+    {
+      "name": "Button",
+      "path": "apps/frontend/src/lib/components/ui/Button.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Button.svelte"
+    },
+    {
+      "name": "CapacityList",
+      "path": "apps/frontend/src/lib/components/ui/CapacityList.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/CapacityList.svelte"
+    },
+    {
+      "name": "Card",
+      "path": "apps/frontend/src/lib/components/ui/Card.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Card.svelte"
+    },
+    {
+      "name": "CheckList",
+      "path": "apps/frontend/src/lib/components/ui/CheckList.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/CheckList.svelte"
+    },
+    {
+      "name": "Checkbox",
+      "path": "apps/frontend/src/lib/components/ui/Checkbox.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Checkbox.svelte"
+    },
+    {
+      "name": "Chip",
+      "path": "apps/frontend/src/lib/components/ui/Chip.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Chip.svelte"
+    },
+    {
+      "name": "CodeBlock",
+      "path": "apps/frontend/src/lib/components/ui/CodeBlock.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/CodeBlock.svelte"
+    },
+    {
+      "name": "CodeEditor",
+      "path": "apps/frontend/src/lib/components/ui/CodeEditor.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/CodeEditor.svelte"
+    },
+    {
+      "name": "CodeInput",
+      "path": "apps/frontend/src/lib/components/ui/CodeInput.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/CodeInput.svelte"
+    },
+    {
+      "name": "ColorField",
+      "path": "apps/frontend/src/lib/components/ui/ColorField.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/ColorField.svelte"
+    },
+    {
+      "name": "Combobox",
+      "path": "apps/frontend/src/lib/components/ui/Combobox.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Combobox.svelte"
+    },
+    {
+      "name": "CommandMenu",
+      "path": "apps/frontend/src/lib/components/ui/CommandMenu.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/CommandMenu.svelte"
+    },
+    {
+      "name": "ControlGroup",
+      "path": "apps/frontend/src/lib/components/ui/ControlGroup.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/ControlGroup.svelte"
+    },
+    {
+      "name": "CopyButton",
+      "path": "apps/frontend/src/lib/components/ui/CopyButton.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/CopyButton.svelte"
+    },
+    {
+      "name": "DataPane",
+      "path": "apps/frontend/src/lib/components/ui/DataPane.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/DataPane.svelte"
+    },
+    {
+      "name": "Disclosure",
+      "path": "apps/frontend/src/lib/components/ui/Disclosure.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Disclosure.svelte"
+    },
+    {
+      "name": "DisclosureGroup",
+      "path": "apps/frontend/src/lib/components/ui/DisclosureGroup.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/DisclosureGroup.svelte"
+    },
+    {
+      "name": "Divider",
+      "path": "apps/frontend/src/lib/components/ui/Divider.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Divider.svelte"
+    },
+    {
+      "name": "DnsRecord",
+      "path": "apps/frontend/src/lib/components/ui/DnsRecord.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/DnsRecord.svelte"
+    },
+    {
+      "name": "Dropdown",
+      "path": "apps/frontend/src/lib/components/ui/Dropdown.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Dropdown.svelte"
+    },
+    {
+      "name": "EmptyState",
+      "path": "apps/frontend/src/lib/components/ui/EmptyState.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/EmptyState.svelte"
+    },
+    {
+      "name": "EnvVarEditor",
+      "path": "apps/frontend/src/lib/components/ui/EnvVarEditor.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/EnvVarEditor.svelte"
+    },
+    {
+      "name": "EnvVarRow",
+      "path": "apps/frontend/src/lib/components/ui/EnvVarRow.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/EnvVarRow.svelte"
+    },
+    {
+      "name": "Eyebrow",
+      "path": "apps/frontend/src/lib/components/ui/Eyebrow.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Eyebrow.svelte"
+    },
+    {
+      "name": "Field",
+      "path": "apps/frontend/src/lib/components/ui/Field.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Field.svelte"
+    },
+    {
+      "name": "FieldGrid",
+      "path": "apps/frontend/src/lib/components/ui/FieldGrid.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/FieldGrid.svelte"
+    },
+    {
+      "name": "FormActions",
+      "path": "apps/frontend/src/lib/components/ui/FormActions.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/FormActions.svelte"
+    },
+    {
+      "name": "GitHostMark",
+      "path": "apps/frontend/src/lib/components/ui/GitHostMark.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/GitHostMark.svelte"
+    },
+    {
+      "name": "GoldenReticle",
+      "path": "apps/frontend/src/lib/components/ui/GoldenReticle.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/GoldenReticle.svelte"
+    },
+    {
+      "name": "IconTile",
+      "path": "apps/frontend/src/lib/components/ui/IconTile.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/IconTile.svelte"
+    },
+    {
+      "name": "ImageField",
+      "path": "apps/frontend/src/lib/components/ui/ImageField.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/ImageField.svelte"
+    },
+    {
+      "name": "Input",
+      "path": "apps/frontend/src/lib/components/ui/Input.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Input.svelte"
+    },
+    {
+      "name": "ItemLabel",
+      "path": "apps/frontend/src/lib/components/ui/ItemLabel.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/ItemLabel.svelte"
+    },
+    {
+      "name": "Kbd",
+      "path": "apps/frontend/src/lib/components/ui/Kbd.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Kbd.svelte"
+    },
+    {
+      "name": "List",
+      "path": "apps/frontend/src/lib/components/ui/List.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/List.svelte"
+    },
+    {
+      "name": "ListRow",
+      "path": "apps/frontend/src/lib/components/ui/ListRow.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/ListRow.svelte"
+    },
+    {
+      "name": "LoadingBar",
+      "path": "apps/frontend/src/lib/components/ui/LoadingBar.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/LoadingBar.svelte"
+    },
+    {
+      "name": "LogViewer",
+      "path": "apps/frontend/src/lib/components/ui/LogViewer.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/LogViewer.svelte"
+    },
+    {
+      "name": "Menu",
+      "path": "apps/frontend/src/lib/components/ui/Menu.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Menu.svelte"
+    },
+    {
+      "name": "MenuHeader",
+      "path": "apps/frontend/src/lib/components/ui/MenuHeader.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/MenuHeader.svelte"
+    },
+    {
+      "name": "MenuItem",
+      "path": "apps/frontend/src/lib/components/ui/MenuItem.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/MenuItem.svelte"
+    },
+    {
+      "name": "MenuLabel",
+      "path": "apps/frontend/src/lib/components/ui/MenuLabel.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/MenuLabel.svelte"
+    },
+    {
+      "name": "MenuSeparator",
+      "path": "apps/frontend/src/lib/components/ui/MenuSeparator.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/MenuSeparator.svelte"
+    },
+    {
+      "name": "MetaList",
+      "path": "apps/frontend/src/lib/components/ui/MetaList.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/MetaList.svelte"
+    },
+    {
+      "name": "Metric",
+      "path": "apps/frontend/src/lib/components/ui/Metric.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Metric.svelte"
+    },
+    {
+      "name": "MiddleTruncate",
+      "path": "apps/frontend/src/lib/components/ui/MiddleTruncate.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/MiddleTruncate.svelte"
+    },
+    {
+      "name": "Modal",
+      "path": "apps/frontend/src/lib/components/ui/Modal.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Modal.svelte"
+    },
+    {
+      "name": "ModalIntro",
+      "path": "apps/frontend/src/lib/components/ui/ModalIntro.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/ModalIntro.svelte"
+    },
+    {
+      "name": "Monogram",
+      "path": "apps/frontend/src/lib/components/ui/Monogram.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Monogram.svelte"
+    },
+    {
+      "name": "NavItem",
+      "path": "apps/frontend/src/lib/components/ui/NavItem.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/NavItem.svelte"
+    },
+    {
+      "name": "NumberRoll",
+      "path": "apps/frontend/src/lib/components/ui/NumberRoll.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/NumberRoll.svelte"
+    },
+    {
+      "name": "Page",
+      "path": "apps/frontend/src/lib/components/ui/Page.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Page.svelte"
+    },
+    {
+      "name": "PageHeader",
+      "path": "apps/frontend/src/lib/components/ui/PageHeader.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/PageHeader.svelte"
+    },
+    {
+      "name": "PageTabs",
+      "path": "apps/frontend/src/lib/components/ui/PageTabs.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/PageTabs.svelte"
+    },
+    {
+      "name": "PopoverPanel",
+      "path": "apps/frontend/src/lib/components/ui/PopoverPanel.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/PopoverPanel.svelte"
+    },
+    {
+      "name": "Progress",
+      "path": "apps/frontend/src/lib/components/ui/Progress.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Progress.svelte"
+    },
+    {
+      "name": "RadioGroup",
+      "path": "apps/frontend/src/lib/components/ui/RadioGroup.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/RadioGroup.svelte"
+    },
+    {
+      "name": "RelativeTime",
+      "path": "apps/frontend/src/lib/components/ui/RelativeTime.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/RelativeTime.svelte"
+    },
+    {
+      "name": "RemoteImg",
+      "path": "apps/frontend/src/lib/components/ui/RemoteImg.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/RemoteImg.svelte"
+    },
+    {
+      "name": "Ring",
+      "path": "apps/frontend/src/lib/components/ui/Ring.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Ring.svelte"
+    },
+    {
+      "name": "RowList",
+      "path": "apps/frontend/src/lib/components/ui/RowList.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/RowList.svelte"
+    },
+    {
+      "name": "SearchField",
+      "path": "apps/frontend/src/lib/components/ui/SearchField.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/SearchField.svelte"
+    },
+    {
+      "name": "SearchPicker",
+      "path": "apps/frontend/src/lib/components/ui/SearchPicker.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/SearchPicker.svelte"
+    },
+    {
+      "name": "SecretInput",
+      "path": "apps/frontend/src/lib/components/ui/SecretInput.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/SecretInput.svelte"
+    },
+    {
+      "name": "SecretString",
+      "path": "apps/frontend/src/lib/components/ui/SecretString.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/SecretString.svelte"
+    },
+    {
+      "name": "SectionCard",
+      "path": "apps/frontend/src/lib/components/ui/SectionCard.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/SectionCard.svelte"
+    },
+    {
+      "name": "SectionHeader",
+      "path": "apps/frontend/src/lib/components/ui/SectionHeader.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/SectionHeader.svelte"
+    },
+    {
+      "name": "SectionTitle",
+      "path": "apps/frontend/src/lib/components/ui/SectionTitle.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/SectionTitle.svelte"
+    },
+    {
+      "name": "SegmentedControl",
+      "path": "apps/frontend/src/lib/components/ui/SegmentedControl.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/SegmentedControl.svelte"
+    },
+    {
+      "name": "Select",
+      "path": "apps/frontend/src/lib/components/ui/Select.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Select.svelte"
+    },
+    {
+      "name": "SelectTrigger",
+      "path": "apps/frontend/src/lib/components/ui/SelectTrigger.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/SelectTrigger.svelte"
+    },
+    {
+      "name": "SeriesTable",
+      "path": "apps/frontend/src/lib/components/ui/SeriesTable.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/SeriesTable.svelte"
+    },
+    {
+      "name": "SessionTabs",
+      "path": "apps/frontend/src/lib/components/ui/SessionTabs.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/SessionTabs.svelte"
+    },
+    {
+      "name": "SettingRow",
+      "path": "apps/frontend/src/lib/components/ui/SettingRow.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/SettingRow.svelte"
+    },
+    {
+      "name": "SettingsList",
+      "path": "apps/frontend/src/lib/components/ui/SettingsList.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/SettingsList.svelte"
+    },
+    {
+      "name": "SettingsRail",
+      "path": "apps/frontend/src/lib/components/ui/SettingsRail.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/SettingsRail.svelte"
+    },
+    {
+      "name": "SeverityBar",
+      "path": "apps/frontend/src/lib/components/ui/SeverityBar.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/SeverityBar.svelte"
+    },
+    {
+      "name": "SeverityMeter",
+      "path": "apps/frontend/src/lib/components/ui/SeverityMeter.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/SeverityMeter.svelte"
+    },
+    {
+      "name": "Sheet",
+      "path": "apps/frontend/src/lib/components/ui/Sheet.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Sheet.svelte"
+    },
+    {
+      "name": "Skeleton",
+      "path": "apps/frontend/src/lib/components/ui/Skeleton.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Skeleton.svelte"
+    },
+    {
+      "name": "Slider",
+      "path": "apps/frontend/src/lib/components/ui/Slider.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Slider.svelte"
+    },
+    {
+      "name": "Snippet",
+      "path": "apps/frontend/src/lib/components/ui/Snippet.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Snippet.svelte"
+    },
+    {
+      "name": "Sparkline",
+      "path": "apps/frontend/src/lib/components/ui/Sparkline.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Sparkline.svelte"
+    },
+    {
+      "name": "Spinner",
+      "path": "apps/frontend/src/lib/components/ui/Spinner.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Spinner.svelte"
+    },
+    {
+      "name": "Stack",
+      "path": "apps/frontend/src/lib/components/ui/Stack.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Stack.svelte"
+    },
+    {
+      "name": "StatusBadge",
+      "path": "apps/frontend/src/lib/components/ui/StatusBadge.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/StatusBadge.svelte"
+    },
+    {
+      "name": "StatusDot",
+      "path": "apps/frontend/src/lib/components/ui/StatusDot.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/StatusDot.svelte"
+    },
+    {
+      "name": "StepRail",
+      "path": "apps/frontend/src/lib/components/ui/StepRail.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/StepRail.svelte"
+    },
+    {
+      "name": "Stepper",
+      "path": "apps/frontend/src/lib/components/ui/Stepper.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Stepper.svelte"
+    },
+    {
+      "name": "Swap",
+      "path": "apps/frontend/src/lib/components/ui/Swap.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Swap.svelte"
+    },
+    {
+      "name": "SwatchPicker",
+      "path": "apps/frontend/src/lib/components/ui/SwatchPicker.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/SwatchPicker.svelte"
+    },
+    {
+      "name": "Switch",
+      "path": "apps/frontend/src/lib/components/ui/Switch.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Switch.svelte"
+    },
+    {
+      "name": "TabBar",
+      "path": "apps/frontend/src/lib/components/ui/TabBar.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/TabBar.svelte"
+    },
+    {
+      "name": "Table",
+      "path": "apps/frontend/src/lib/components/ui/Table.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Table.svelte"
+    },
+    {
+      "name": "Tabs",
+      "path": "apps/frontend/src/lib/components/ui/Tabs.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Tabs.svelte"
+    },
+    {
+      "name": "Textarea",
+      "path": "apps/frontend/src/lib/components/ui/Textarea.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Textarea.svelte"
+    },
+    {
+      "name": "TimeChart",
+      "path": "apps/frontend/src/lib/components/ui/TimeChart.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/TimeChart.svelte"
+    },
+    {
+      "name": "ToggleRow",
+      "path": "apps/frontend/src/lib/components/ui/ToggleRow.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/ToggleRow.svelte"
+    },
+    {
+      "name": "ToneTile",
+      "path": "apps/frontend/src/lib/components/ui/ToneTile.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/ToneTile.svelte"
+    },
+    {
+      "name": "Tooltip",
+      "path": "apps/frontend/src/lib/components/ui/Tooltip.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Tooltip.svelte"
+    },
+    {
+      "name": "TopList",
+      "path": "apps/frontend/src/lib/components/ui/TopList.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/TopList.svelte"
+    },
+    {
+      "name": "UnderlineTabs",
+      "path": "apps/frontend/src/lib/components/ui/UnderlineTabs.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/UnderlineTabs.svelte"
+    },
+    {
+      "name": "WaveText",
+      "path": "apps/frontend/src/lib/components/ui/WaveText.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/WaveText.svelte"
+    },
+    {
+      "name": "Widget",
+      "path": "apps/frontend/src/lib/components/ui/Widget.svelte",
+      "family": "Primitives",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/ui/Widget.svelte"
+    },
+    {
+      "name": "SsoFirstPrompt",
+      "path": "apps/frontend/src/lib/components/user-settings/SsoFirstPrompt.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/user-settings/SsoFirstPrompt.svelte"
+    },
+    {
+      "name": "TokenOrgScope",
+      "path": "apps/frontend/src/lib/components/user-settings/TokenOrgScope.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/user-settings/TokenOrgScope.svelte"
+    },
+    {
+      "name": "UserAccessibility",
+      "path": "apps/frontend/src/lib/components/user-settings/UserAccessibility.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/user-settings/UserAccessibility.svelte"
+    },
+    {
+      "name": "UserApiTokens",
+      "path": "apps/frontend/src/lib/components/user-settings/UserApiTokens.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/user-settings/UserApiTokens.svelte"
+    },
+    {
+      "name": "UserAppearance",
+      "path": "apps/frontend/src/lib/components/user-settings/UserAppearance.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/user-settings/UserAppearance.svelte"
+    },
+    {
+      "name": "UserEarlyAccess",
+      "path": "apps/frontend/src/lib/components/user-settings/UserEarlyAccess.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/user-settings/UserEarlyAccess.svelte"
+    },
+    {
+      "name": "UserGitHub",
+      "path": "apps/frontend/src/lib/components/user-settings/UserGitHub.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/user-settings/UserGitHub.svelte"
+    },
+    {
+      "name": "UserGitProviders",
+      "path": "apps/frontend/src/lib/components/user-settings/UserGitProviders.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/user-settings/UserGitProviders.svelte"
+    },
+    {
+      "name": "UserIdentityHero",
+      "path": "apps/frontend/src/lib/components/user-settings/UserIdentityHero.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/user-settings/UserIdentityHero.svelte"
+    },
+    {
+      "name": "UserInvitations",
+      "path": "apps/frontend/src/lib/components/user-settings/UserInvitations.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/user-settings/UserInvitations.svelte"
+    },
+    {
+      "name": "UserLinkedOrganizations",
+      "path": "apps/frontend/src/lib/components/user-settings/UserLinkedOrganizations.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/user-settings/UserLinkedOrganizations.svelte"
+    },
+    {
+      "name": "UserLogs",
+      "path": "apps/frontend/src/lib/components/user-settings/UserLogs.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/user-settings/UserLogs.svelte"
+    },
+    {
+      "name": "UserMcp",
+      "path": "apps/frontend/src/lib/components/user-settings/UserMcp.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/user-settings/UserMcp.svelte"
+    },
+    {
+      "name": "UserNotifications",
+      "path": "apps/frontend/src/lib/components/user-settings/UserNotifications.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/user-settings/UserNotifications.svelte"
+    },
+    {
+      "name": "UserPasskeys",
+      "path": "apps/frontend/src/lib/components/user-settings/UserPasskeys.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/user-settings/UserPasskeys.svelte"
+    },
+    {
+      "name": "UserSessions",
+      "path": "apps/frontend/src/lib/components/user-settings/UserSessions.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/user-settings/UserSessions.svelte"
+    },
+    {
+      "name": "UserSignInSafety",
+      "path": "apps/frontend/src/lib/components/user-settings/UserSignInSafety.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/user-settings/UserSignInSafety.svelte"
+    },
+    {
+      "name": "UserTailscale",
+      "path": "apps/frontend/src/lib/components/user-settings/UserTailscale.svelte",
+      "family": "Application components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/frontend/src/lib/components/user-settings/UserTailscale.svelte"
+    },
+    {
+      "name": "Agents",
+      "path": "apps/landing/src/lib/components/Agents.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/Agents.svelte"
+    },
+    {
+      "name": "AsciiVine",
+      "path": "apps/landing/src/lib/components/AsciiVine.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/AsciiVine.svelte"
+    },
+    {
+      "name": "Cli",
+      "path": "apps/landing/src/lib/components/Cli.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/Cli.svelte"
+    },
+    {
+      "name": "Closing",
+      "path": "apps/landing/src/lib/components/Closing.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/Closing.svelte"
+    },
+    {
+      "name": "CompareTable",
+      "path": "apps/landing/src/lib/components/CompareTable.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/CompareTable.svelte"
+    },
+    {
+      "name": "CopyChip",
+      "path": "apps/landing/src/lib/components/CopyChip.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/CopyChip.svelte"
+    },
+    {
+      "name": "CreditPill",
+      "path": "apps/landing/src/lib/components/CreditPill.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/CreditPill.svelte"
+    },
+    {
+      "name": "FloatingNav",
+      "path": "apps/landing/src/lib/components/FloatingNav.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/FloatingNav.svelte"
+    },
+    {
+      "name": "Footer",
+      "path": "apps/landing/src/lib/components/Footer.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/Footer.svelte"
+    },
+    {
+      "name": "HackClub",
+      "path": "apps/landing/src/lib/components/HackClub.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/HackClub.svelte"
+    },
+    {
+      "name": "HackClubFlag",
+      "path": "apps/landing/src/lib/components/HackClubFlag.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/HackClubFlag.svelte"
+    },
+    {
+      "name": "Hero",
+      "path": "apps/landing/src/lib/components/Hero.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/Hero.svelte"
+    },
+    {
+      "name": "HeroMark",
+      "path": "apps/landing/src/lib/components/HeroMark.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/HeroMark.svelte"
+    },
+    {
+      "name": "HowItWorks",
+      "path": "apps/landing/src/lib/components/HowItWorks.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/HowItWorks.svelte"
+    },
+    {
+      "name": "Kubernetes",
+      "path": "apps/landing/src/lib/components/Kubernetes.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/Kubernetes.svelte"
+    },
+    {
+      "name": "Logo",
+      "path": "apps/landing/src/lib/components/Logo.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/Logo.svelte"
+    },
+    {
+      "name": "Platform",
+      "path": "apps/landing/src/lib/components/Platform.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/Platform.svelte"
+    },
+    {
+      "name": "PromptCopy",
+      "path": "apps/landing/src/lib/components/PromptCopy.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/PromptCopy.svelte"
+    },
+    {
+      "name": "RoundWave",
+      "path": "apps/landing/src/lib/components/RoundWave.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/RoundWave.svelte"
+    },
+    {
+      "name": "ScrollChip",
+      "path": "apps/landing/src/lib/components/ScrollChip.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/ScrollChip.svelte"
+    },
+    {
+      "name": "SelfHost",
+      "path": "apps/landing/src/lib/components/SelfHost.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/SelfHost.svelte"
+    },
+    {
+      "name": "Seo",
+      "path": "apps/landing/src/lib/components/Seo.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/Seo.svelte"
+    },
+    {
+      "name": "SpinMark",
+      "path": "apps/landing/src/lib/components/SpinMark.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/SpinMark.svelte"
+    },
+    {
+      "name": "TemplateForm",
+      "path": "apps/landing/src/lib/components/TemplateForm.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/TemplateForm.svelte"
+    },
+    {
+      "name": "TemplatePreview",
+      "path": "apps/landing/src/lib/components/TemplatePreview.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/TemplatePreview.svelte"
+    },
+    {
+      "name": "Terminal",
+      "path": "apps/landing/src/lib/components/Terminal.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/Terminal.svelte"
+    },
+    {
+      "name": "WaveEdge",
+      "path": "apps/landing/src/lib/components/WaveEdge.svelte",
+      "family": "Landing components",
+      "url": "https://github.com/hackclub/orchard/blob/57787ae019484f48281d6ae844c9608f6782d6bb/apps/landing/src/lib/components/WaveEdge.svelte"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+ "name":"querencia-orchard-specimens",
+ "private":true,
+ "type":"module",
+ "scripts":{"build":"vite build","dev":"vite"},
+ "dependencies":{"svelte":"^5.57.0","lucide-svelte":"^0.510.0","melt":"^0.42.0","motion":"^12.38.0","@blobatar/svelte":"^2.7.0","blobatar":"^2.7.0","ansi_up":"^6.0.6","skullet":"^0.0.3","@jis3r/icons":"^2.7.0","@number-flow/svelte":"^0.3.9","chart.js":"^4.5.1","svelte5-chartjs":"^1.0.0","marked":"^18.0.4","pixi.js":"^8.19.0","pixi-filters":"^6.1.5","cuelume":"0.2.2","@tanstack/svelte-query":"^6.1.28"},
+ "devDependencies":{"vite":"^8.3.4","@sveltejs/vite-plugin-svelte":"^7.3.1","@tailwindcss/vite":"^4.3.3","tailwindcss":"^4.3.3","typescript":"^5.9.3"}
+}

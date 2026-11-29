@@ -4,8 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "build": "npm run build:orchard && astro build",
+    "preview": "astro preview",
+    "build:orchard": "npm --prefix orchard-preview run build"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
