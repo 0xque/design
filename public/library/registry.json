@@ -1,6 +1,6 @@
 {
   "name": "querencia-design",
-  "version": "0.10.2",
+  "version": "0.11.0",
   "distribution": "source modules",
   "license": "AGPL-3.0",
   "dependencies": {
@@ -829,5 +829,13 @@
       ],
       "groupedSpecimens": []
     }
+  ],
+  "featuredSpecimens": [
+    "morph",
+    "dynamic-relief-lighting",
+    "particle-typography",
+    "fluid-reorder-grid",
+    "workspace-docking",
+    "temporal-comparison"
   ]
 }
