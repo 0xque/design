@@ -113,6 +113,10 @@ try{
  assert.equal(await rulerStage.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(18, 19, 22)");
  const idleTick=rulerStage.locator(".q-ruler-ticks i:not([data-passed]):not([data-active]):not([data-major])").first();
  assert.equal(await idleTick.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(150, 152, 158)");
+ const themeToggle=page.getByRole("button",{name:"Light mode",exact:true});
+ await themeToggle.click();
+ assert.equal(await ruler.locator(".q-reading-ruler").getAttribute("data-theme"),"dark");
+ assert.ok(Number(await rail.inputValue())>650&&Number(await rail.inputValue())<750);
  assert.equal(await page.locator("#foil-wordmark,.q-foil").count(),0);
  const detail=page.locator("#file-disclosure details.q-file-disclosure");await detail.locator("summary").click();assert.equal(await detail.evaluate(e=>e.open),true);await detail.getByText("2 orders",{exact:false}).waitFor();await detail.locator("summary").click();await detail.evaluate(el=>new Promise((resolve,reject)=>{const start=performance.now();function tick(){if(!el.open)resolve(true);else if(performance.now()-start>2000)reject(new Error("Disclosure did not close"));else requestAnimationFrame(tick)}tick()}));assert.equal(await detail.evaluate(e=>e.open),false);
  const marker=page.locator("#spring-marker"), shape=marker.locator(".q-spring-marker path").first();
@@ -123,7 +127,6 @@ try{
  await marker.getByRole("button",{name:"Flag",exact:true}).click();
  await page.waitForFunction(()=>document.querySelector('#spring-marker input[type="range"]').value==='100');
  assert.notEqual(await shape.getAttribute("d"),diamond);
- await marker.getByRole("button",{name:"Light",exact:true}).click();
  assert.equal(await marker.locator(".q-spring-marker").getAttribute("data-theme"),"light");
  const scrub=marker.getByRole("slider",{name:"Marker animation progress"});
  await scrub.focus();await scrub.press("Home");assert.equal(await scrub.inputValue(),"0");

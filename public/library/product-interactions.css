@@ -11,3 +11,25 @@
 @media(prefers-reduced-motion:reduce){.pi-root *,.pi-undo-slot *{transition:none!important;animation:none!important}}
 
 .pi-root .pi-split-handle:focus-visible{outline:none;background:#ffffff09}.pi-root .pi-split-handle:focus-visible>span{background:#e4e4e7;box-shadow:0 0 0 2px #ffffff15}
+
+/* Follow the consumer's color scheme without changing the dark baseline. */
+.pi-root{--pi-surface:light-dark(#fff,#202023);--pi-raised:light-dark(#eff0f3,#2a2a2e);--pi-line:light-dark(#24243620,#ffffff15);--pi-text:light-dark(#25252d,#e5e5e8);--pi-muted:light-dark(#555562,#a2a2a9);--pi-accent:light-dark(#206a51,#a3d6be)}
+.pi-root :is(button,input,select,[tabindex]):focus-visible{outline-color:light-dark(#3a405d,#d8d8df)}
+.pi-query-rule :is(select,input){color-scheme:inherit}
+.pi-logic,.pi-tree-glyph{color:var(--pi-muted)}
+.pi-query-nested{border-color:var(--pi-line)}
+.pi-root :is(.pi-icon,.pi-query-actions button,.pi-tree-row,.pi-quiet-button):hover{background:light-dark(#25253c0d,#ffffff0c)}
+.pi-tree-ghost,.pi-column-ghost{background:light-dark(#fff,#36363a)}
+.pi-split-body{background:light-dark(#f5f5f8,#1b1b1d)}
+.pi-split-side{background:light-dark(#eceef2,#28282b)}
+.pi-split-main{background-image:radial-gradient(light-dark(#25253c19,#ffffff0c) .7px,transparent .8px)}
+.pi-split-handle:hover,.pi-split-body[data-held=true] .pi-split-handle{background:light-dark(#25253c12,#ffffff11)}
+.pi-split-body[data-held=true] .pi-split-handle>span,.pi-split-handle:focus-visible>span{background:light-dark(#3a405d,#dedee2)}
+.pi-data-table th{background:light-dark(#eceef2,#29292c)}
+.pi-data-table [data-pinned=true]{background:light-dark(#f4f4f7,#2a2a2d);border-right-color:light-dark(#24243640,#ffffff33)}
+.pi-data-table th[data-pinned=true]{background:light-dark(#e3e5ec,#343438)}
+.pi-undo-slot{--pi-line:light-dark(#24243620,#ffffff15);--pi-text:light-dark(#25252d,#e5e5e8);--pi-muted:light-dark(#555562,#a2a2a9);background:light-dark(#f3f4f7,#242426)}
+.pi-undo-message{color:light-dark(#393943,#bfc0c5)}
+.pi-undo-action{color:light-dark(#25252d,#e9e9eb)!important}
+.pi-undo-action:hover{background:light-dark(#25253c12,#ffffff0c)!important}
+.pi-undo-slot button:focus-visible{outline-color:light-dark(#3a405d,#eee)}

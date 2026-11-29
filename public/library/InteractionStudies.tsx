@@ -112,7 +112,7 @@ export function SpatialMinimap({world,viewport,onViewportChange,children,overvie
   <div className="is-map-top"><span className="is-window-dots" aria-hidden="true"><i/><i/><i/></span><span>{label}</span><span>{Math.round(v.zoom*100)}%</span></div>
   <div className="is-map-body"><div className="is-map-tools" aria-label="Canvas zoom"><button type="button" aria-label="Zoom in" disabled={v.zoom>=hi-.001} onClick={()=>zoomBy(1.2)}><Icon kind="plus"/></button><button type="button" aria-label="Zoom out" disabled={v.zoom<=lo+.001} onClick={()=>zoomBy(1/1.2)}><Icon kind="minus"/></button><button type="button" aria-label="Reset viewport" onClick={()=>change({x:0,y:0,zoom:1})}><svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button></div>
    <div ref={main} className="is-map-main"><svg viewBox={[v.x,v.y,v.w,v.h].join(" ")} role="img" aria-label={label+" canvas. Drag or use arrow keys to pan."} tabIndex={0} onPointerDown={e=>down(e,"main")} {...handlers}>{children}</svg></div>
-   <div className="is-map-overview"><svg ref={map} viewBox={"0 0 "+ww+" "+wh} role="img" aria-label="Minimap. Drag or use arrow keys to navigate." tabIndex={0} onPointerDown={e=>down(e,"map")} {...handlers}><g opacity=".6" pointerEvents="none">{overview??children}</g><rect className="is-map-viewport" x={v.x} y={v.y} width={v.w} height={v.h} fill="#fff" fillOpacity=".075" stroke="#e8e8e8" strokeWidth="1.25" vectorEffect="non-scaling-stroke" rx="5"/></svg></div>
+   <div className="is-map-overview"><svg ref={map} viewBox={"0 0 "+ww+" "+wh} role="img" aria-label="Minimap. Drag or use arrow keys to navigate." tabIndex={0} onPointerDown={e=>down(e,"map")} {...handlers}><g opacity=".6" pointerEvents="none">{overview??children}</g><rect className="is-map-viewport" x={v.x} y={v.y} width={v.w} height={v.h} fill="var(--color-text-primary,#fff)" fillOpacity=".075" stroke="var(--color-text-primary,#e8e8e8)" strokeWidth="1.25" vectorEffect="non-scaling-stroke" rx="5"/></svg></div>
   </div>
  </div>
 }
@@ -144,7 +144,7 @@ export function AdaptiveCursor({children,enabled=true,onModeChange,className="",
   {children}
   {show&&<motion.div aria-hidden="true" className="is-cursor-overlay" initial={false} animate={{x:pose.x-pose.w/2,y:pose.y-pose.h/2,width:pose.w,height:pose.h,borderRadius:pose.r}} transition={transition}>
    <motion.span className="is-cursor-outline" initial={false} animate={{opacity:ring?1:0,borderRadius:pose.r}} transition={{duration:.13}}/>
-   <motion.svg viewBox="0 0 24 24" width="24" height="24" className="is-cursor-glyph" initial={false} animate={{opacity:ring?0:1}} transition={{duration:.11}}><motion.path initial={false} animate={{d:pathFor(shape)}} transition={{duration:.15}} fill="currentColor" stroke="#101011" strokeWidth=".65" strokeLinejoin="round"/></motion.svg>
+   <motion.svg viewBox="0 0 24 24" width="24" height="24" className="is-cursor-glyph" initial={false} animate={{opacity:ring?0:1}} transition={{duration:.11}}><motion.path initial={false} animate={{d:pathFor(shape)}} transition={{duration:.15}} fill="currentColor" stroke="var(--color-action-on-primary,#101011)" strokeWidth=".65" strokeLinejoin="round"/></motion.svg>
   </motion.div>}
  </div>
 }
@@ -152,7 +152,7 @@ export function AdaptiveCursor({children,enabled=true,onModeChange,className="",
 export type MorphDatum={id:string;label:string;value:number};
 export type ChartMorphProps=Styled&{data:readonly MorphDatum[];mode:"bar"|"line";title?:string;caption?:string;color?:string;spring?:SpringConfig;format?:(value:number)=>string;label?:string};
 /** A stable datum maps to one rect throughout the morph: bar top -> point. */
-export function ChartMorph({data,mode,title="Activity",caption,color="#d3d3d8",spring=fastSpring,format=String,label="Chart",className="",style}:ChartMorphProps){
+export function ChartMorph({data,mode,title="Activity",caption,color="var(--color-text-primary,#d3d3d8)",spring=fastSpring,format=String,label="Chart",className="",style}:ChartMorphProps){
  const entries=data.filter(d=>Number.isFinite(d.value)),[p]=useSpringVector([mode==="line"?1:0],spring),t=clamp(p),[active,setActive]=useState<string|null>(null),uid=useId();
  const values=entries.map(d=>d.value),min=Math.min(0,...values),max=Math.max(1,...values),span=max-min||1,w=320,h=180,left=35,right=12,top=12,bottom=24,plotW=w-left-right,plotH=h-top-bottom;
  const y=(n:number)=>top+(max-n)/span*plotH,baseline=y(0),unit=plotW/Math.max(1,entries.length),barW=Math.min(27,unit*.55),pts=entries.map((d,i)=>({d,x:left+unit*(i+.5),y:y(d.value)}));

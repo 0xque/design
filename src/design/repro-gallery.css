@@ -1,16 +1,12 @@
-.repro-file-stage{width:100%;min-height:378px;padding:12px 18px 0;display:flex;flex-direction:column;background:#141416;color:#ededee;box-sizing:border-box;border-radius:inherit}
+.repro-file-stage{width:100%;min-height:378px;padding:12px 18px 0;display:flex;flex-direction:column;background:var(--gallery-stage);color:var(--color-text-primary);box-sizing:border-box;border-radius:inherit}
 .repro-file-display{flex:1;min-height:0;min-width:0;display:grid;place-items:center;padding:8px 10px 6px}.repro-file-display>.q-file-disclosure{width:min(100%,420px)}
-.repro-file-footer{min-height:51px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #ffffff0d;font-size:10px;color:#a3a3a7;white-space:nowrap}.repro-file-controls{display:flex;align-items:center;gap:4px}.repro-file-controls button{min-width:76px;height:28px;padding:0 10px;background:#232325;border:1px solid #ffffff12;border-radius:6px;font-size:11px;color:#bdbdc2;cursor:pointer}.repro-file-controls button[aria-pressed=true]{background:#e9e9eb;color:#17171a}.repro-file-controls button:hover:not([aria-pressed=true]){background:#303033}.repro-file-controls button:focus-visible{outline:2px solid #eee;outline-offset:3px}
+.repro-file-footer{min-height:51px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--color-border-default);font-size:10px;color:var(--color-text-tertiary);white-space:nowrap}.repro-file-controls{display:flex;align-items:center;gap:4px}.repro-file-controls button{min-width:76px;height:28px;padding:0 10px;background:var(--color-control-fill);border:1px solid var(--color-border-default);border-radius:6px;font-size:11px;color:var(--color-text-secondary);cursor:pointer}.repro-file-controls button[aria-pressed=true]{background:var(--color-action-primary);color:var(--color-action-on-primary)}.repro-file-controls button:hover:not([aria-pressed=true]){background:var(--color-control-hover)}.repro-file-controls button:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
 .q-file-body .repro-fixture-note{font:10px/1.4 system-ui,sans-serif;color:var(--file-quiet);text-align:left}
 @media(max-width:740px){.repro-file-stage{padding:9px 10px 0;min-height:338px}.repro-file-display{padding:5px 2px}.repro-file-footer{min-height:45px;gap:5px;font-size:9px}.repro-file-controls button{min-width:58px;font-size:10px;padding-inline:7px}.repro-file-footer>span:first-child{display:none}}
 .repro-study{
- --study-ink:#ebecf0;--study-muted:#a7a7b1;--study-edge:#2e3039;--study-paper:#121316;--study-card:#191b20;
- --study-active:#e5e6ec;--study-active-ink:#191a1f;--study-accent:#bfd2ff;
+ --study-ink:var(--color-text-primary);--study-muted:var(--color-text-secondary);--study-edge:var(--color-border-strong);--study-paper:var(--gallery-stage);--study-card:var(--color-surface-card);
+ --study-active:var(--color-action-primary);--study-active-ink:var(--color-action-on-primary);--study-accent:var(--color-focus);
  display:grid;width:100%;min-width:0;overflow:hidden;border-radius:inherit;background:var(--study-paper);color:var(--study-ink)
-}
-.repro-study[data-theme=light]{
- --study-ink:#23232b;--study-muted:#5d606b;--study-edge:#cfd1d8;--study-paper:#f0f0f3;--study-card:#e8e9ef;
- --study-active:#23242d;--study-active-ink:#fff;--study-accent:#344e87
 }
 .repro-ruler-stage{display:grid;place-items:center;padding:38px;min-height:146px;box-sizing:border-box;width:100%;min-width:0;border-radius:inherit;background:#121316}
 .repro-ruler-stage>.q-reading-ruler{width:min(100%,530px);min-width:0;border-color:transparent;background:transparent;box-shadow:none}
@@ -21,11 +17,29 @@
 .repro-marker-dock{position:absolute;display:block;width:56px;height:56px;border:1px solid var(--study-edge);border-radius:50%;translate:-50% -50%}
 .repro-marker-scrub{display:flex;align-items:center;gap:11px;width:min(100%,425px)}
 .repro-marker-scrub input{width:100%;min-width:0;accent-color:var(--study-accent);cursor:pointer;margin:0}
-.repro-study-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:9px 12px;border-top:1px solid var(--study-edge)}
-.repro-shape-switch,.repro-theme-switch{display:flex;align-items:center;max-width:100%;gap:3px;flex-wrap:wrap}
+.repro-study-footer{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:8px;padding:9px 12px;border-top:1px solid var(--study-edge)}
+
+.repro-shape-switch{display:flex;align-items:center;max-width:100%;gap:3px;flex-wrap:wrap}
 .repro-study-footer button,.repro-marker-scrub .repro-replay{min-height:29px;padding:0 8px;border:1px solid transparent;border-radius:5px;color:var(--study-muted);background:transparent;font:500 11px/1 system-ui,sans-serif;white-space:nowrap;cursor:pointer}
 .repro-study-footer button:hover,.repro-marker-scrub .repro-replay:hover{background:var(--study-card);color:var(--study-ink)}
 .repro-study-footer button[aria-pressed=true]{background:var(--study-active);color:var(--study-active-ink)}
 .repro-marker-scrub .repro-replay{display:grid;place-items:center;flex:none;width:29px;padding:0;border-color:var(--study-edge);color:var(--study-ink)}
 .repro-study :is(button,input):focus-visible{outline:2px solid var(--study-accent);outline-offset:2px}
 @media(max-width:650px){.repro-ruler-stage{min-height:115px;padding:22px 18px}.repro-marker-stage{min-height:185px;padding:17px}.repro-study-footer{padding:7px 8px}.repro-study-footer button{padding:0 7px}}
+
+.repro-file-stage {
+  --q-file-surface: var(--color-surface-card);
+  --q-file-edge: var(--color-border-default);
+  --q-file-ink: var(--color-text-primary);
+  --q-file-quiet: var(--color-text-secondary);
+  --q-file-link: var(--color-text-primary);
+  --q-file-inset: var(--color-surface-section);
+  --q-file-raised: var(--color-surface-popover);
+  --q-file-before: var(--color-status-error);
+  --q-file-after: var(--color-status-success);
+  --q-file-before-bg: color-mix(in srgb,var(--q-file-before) 12%,var(--q-file-surface));
+  --q-file-after-bg: color-mix(in srgb,var(--q-file-after) 12%,var(--q-file-surface));
+  --q-file-copied-bg: var(--q-file-after-bg);
+  --q-file-copied-ink: var(--q-file-after);
+}
+.repro-marker-stage .q-spring-marker {--marker-color:var(--color-data-tertiary)}

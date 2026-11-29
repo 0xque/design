@@ -17,11 +17,11 @@ try{
  await page.waitForFunction(()=>!document.querySelector("#file-disclosure astro-island[ssr]"));
  assert.equal(await detail.getAttribute("data-theme"),"dark");
  assert.equal(await detail.evaluate(e=>e.open),false);
- assert.equal(await tile.locator(".repro-file-stage").evaluate(e=>getComputedStyle(e).backgroundColor),"rgb(20, 20, 22)");
+ assert.equal(await tile.locator(".repro-file-stage").evaluate(e=>getComputedStyle(e).backgroundColor),"rgb(17, 17, 20)");
  await tile.screenshot({path:"/tmp/dark-file-closed.png"});
  await summary.press("Enter");await settled(1);
  assert.equal(await summary.getAttribute("aria-expanded"),"true");
- assert.equal(await summary.evaluate(e=>getComputedStyle(e).outlineColor),"rgb(228, 228, 232)");
+ assert.equal(await summary.evaluate(e=>getComputedStyle(e).outlineColor),"rgb(244, 244, 245)");
  assert.equal(await tile.getByRole("button",{name:"Expanded",exact:true}).getAttribute("aria-pressed"),"true");
  assert.equal(await detail.locator(".q-file-entry").count(),3);
  assert.equal(await detail.locator(".q-file-diff>div").count(),2);

@@ -7,24 +7,23 @@
 
 
 :root {
-  color-scheme: dark;
   /* two grounds that alternate down the landing page */
-  --black: #09090b;
-  --coal: #18181e;
+  --black: var(--color-surface-canvas, #09090b);
+  --coal: var(--color-surface-section, #18181e);
   /* surfaces */
-  --card: #212129;
-  --card-2: #2a2a34;
-  --line: rgba(255, 255, 255, .09);
-  --line-2: rgba(255, 255, 255, .18);
+  --card: var(--color-surface-card, #212129);
+  --card-2: var(--color-surface-popover, #2a2a34);
+  --line: var(--color-border-default, rgba(255, 255, 255, .09));
+  --line-2: var(--color-border-strong, rgba(255, 255, 255, .18));
   /* text */
-  --ink: #f4f4f5;
-  --dim: #b0b0ba;
-  --subtle: #96969f;
+  --ink: var(--color-text-primary, #f4f4f5);
+  --dim: var(--color-text-secondary, #b0b0ba);
+  --subtle: var(--color-text-tertiary, #96969f);
   /* the logo's two colours */
-  --cyan: #3ecbf5;
-  --magenta: #ff4f9f;
+  --cyan: var(--color-brand-primary, #3ecbf5);
+  --magenta: var(--color-brand-secondary, #ff4f9f);
   /* the signed-in pages: time the rule counted */
-  --counted: #ffc857;
+  --counted: var(--color-data-tertiary, #ffc857);
 
   --sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, Consolas, monospace;

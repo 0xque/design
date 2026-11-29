@@ -17,9 +17,9 @@ export const defaultRelief:HeightField=(x,y)=>{
  const symbol=[-15,0,15].reduce((s,dy)=>s+smooth(-roundedBox(px,py,220,111+dy,41-Math.abs(dy)*.52,3.8,1.8)/1.9),0);
  return plate*7-groove*(1-raised)+raised*12-inset*1.7-symbol*1.8*inset
 };
-export type DynamicReliefLightingProps=Styled&{light:StudyPoint;onLightChange:(p:StudyPoint)=>void;heightField?:HeightField;tint?:readonly [number,number,number];intensity?:number;lightHeight?:number;label?:string};
+export type DynamicReliefLightingProps=Styled&{light:StudyPoint;onLightChange:(p:StudyPoint)=>void;heightField?:HeightField;tint?:readonly [number,number,number];intensity?:number;ambient?:number;lightHeight?:number;label?:string};
 /** Rasterized height field, central-difference normals, Blinn-Phong specular and occlusion rays. */
-export function DynamicReliefLighting({light,onLightChange,heightField=defaultRelief,tint=[76,76,79],intensity=1.1,lightHeight=100,label="Relief study",className="",style}:DynamicReliefLightingProps){
+export function DynamicReliefLighting({light,onLightChange,heightField=defaultRelief,tint=[76,76,79],intensity=1.1,ambient=0,lightHeight=100,label="Relief study",className="",style}:DynamicReliefLightingProps){
  const canvas=useRef<HTMLCanvasElement>(null),[lx,ly]=useSpringVector([clamp(light.x),clamp(light.y)],{stiffness:310,damping:30,mass:.8}),W=440,H=222;
  const field=useMemo(()=>{const z=new Float32Array(W*H),nx=new Float32Array(W*H),ny=new Float32Array(W*H),nz=new Float32Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const v=heightField(x/(W-1),y/(H-1));z[y*W+x]=Number.isFinite(v)?clamp(v,-50,50):0}
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,dx=(z[y*W+Math.min(W-1,x+1)]-z[y*W+Math.max(0,x-1)])*.5,dy=(z[Math.min(H-1,y+1)*W+x]-z[Math.max(0,y-1)*W+x])*.5,n=Math.hypot(dx,dy,1);nx[i]=-dx/n;ny[i]=-dy/n;nz[i]=1/n}return {z,nx,ny,nz}
@@ -27,9 +27,9 @@ export function DynamicReliefLighting({light,onLightChange,heightField=defaultRe
  useEffect(()=>{const el=canvas.current,ctx=el?.getContext("2d");if(!el||!ctx)return;const im=ctx.createImageData(W,H),{z,nx,ny,nz}=field,px=lx*W,py=ly*H,pz=clamp(lightHeight,35,350),power=clamp(intensity,0,3),rgb=tint,shadowSteps=[3,7,12,20,32];
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,dx=px-x,dy=py-y,dz=pz-z[i],dist=Math.hypot(dx,dy,dz),ux=dx/dist,uy=dy/dist,uz=dz/dist,diff=Math.max(0,nx[i]*ux+ny[i]*uy+nz[i]*uz),half=Math.hypot(ux,uy,uz+1),spec=Math.max(0,(nx[i]*ux+ny[i]*uy+nz[i]*(uz+1))/half)**23;
    let shadow=1;for(const k of shadowSteps){const a=k/Math.max(1,dist),sx=Math.round(x+dx*a),sy=Math.round(y+dy*a);if(sx<0||sx>=W||sy<0||sy>=H)continue;if(z[sy*W+sx]>z[i]+dz*a+.75){shadow=.38;break}}
-   const attenuation=1/(1+((dx*dx+dy*dy)/(135*135))),lit=.31+power*diff*attenuation*shadow*1.25,glint=power*spec*attenuation*shadow*100,base=z[i]<.05?.48:1;for(let j=0;j<3;j++)im.data[i*4+j]=clamp(rgb[j]*base*lit+glint,0,255);im.data[i*4+3]=255
+   const attenuation=1/(1+((dx*dx+dy*dy)/(135*135))),lit=.31+power*diff*attenuation*shadow*1.25,glint=power*spec*attenuation*shadow*100,base=z[i]<.05?.48:1;for(let j=0;j<3;j++)im.data[i*4+j]=clamp(ambient+rgb[j]*base*lit+glint,0,255);im.data[i*4+3]=255
   }ctx.putImageData(im,0,0);el.dataset.lightX=lx.toFixed(3);el.dataset.lightY=ly.toFixed(3)
- },[field,lx,ly,intensity,lightHeight,tint[0],tint[1],tint[2]]);
+ },[field,lx,ly,intensity,ambient,lightHeight,tint[0],tint[1],tint[2]]);
  function point(e:PE<HTMLCanvasElement>){const b=e.currentTarget.getBoundingClientRect();onLightChange({x:clamp((e.clientX-b.left)/Math.max(1,b.width)),y:clamp((e.clientY-b.top)/Math.max(1,b.height))})}
  return <section className={"sig-root sig-relief "+className} style={style}><header className="sig-header"><b>{label}</b><span>Height field</span></header><div className="sig-material-surface"><canvas ref={canvas} width={W} height={H} aria-label="Light position. Move pointer or use arrow keys." tabIndex={0} onPointerMove={e=>{if(e.pointerType!=="touch"||e.buttons)point(e)}} onPointerDown={e=>{if(e.pointerType==="touch")e.currentTarget.setPointerCapture(e.pointerId);point(e)}} onKeyDown={e=>{const dx=e.key==="ArrowLeft"?-.05:e.key==="ArrowRight"?.05:0,dy=e.key==="ArrowUp"?-.05:e.key==="ArrowDown"?.05:0;if(dx||dy){e.preventDefault();onLightChange({x:clamp(light.x+dx),y:clamp(light.y+dy)})}}}/><span className="sig-light-marker" style={{left:lx*100+"%",top:ly*100+"%"}} aria-hidden="true"/></div></section>
 }
