@@ -5,6 +5,7 @@ import {motion} from "motion/react";
 import {useSpringVector} from "./PhysicsMotion";
 import {springStep,springSettled,DEFAULT_SPRING,type SpringConfig,type SpringState} from "./spring-physics";
 import "./interaction-studies.css";
+import {DataReadout} from "./DataReadout";
 type Styled={className?:string;style?:CSSProperties};
 const clamp=(v:number,lo=0,hi=1)=>Math.max(lo,Math.min(hi,v));
 const mix=(a:number,b:number,t:number)=>a+(b-a)*t;
@@ -159,7 +160,7 @@ export function ChartMorph({data,mode,title="Activity",caption,color="#d3d3d8",s
  const selected=pts.find(pt=>pt.d.id===active);
  return <div className={"is-root is-chart "+className} style={{...style,"--is-chart-color":color} as CSSProperties} data-progress={p.toFixed(5)} data-mode={mode}>
   <div className="is-chart-head"><b>{title}</b><span>{caption}</span></div>
-  <svg viewBox={"0 0 "+w+" "+h} role="img" aria-labelledby={uid+"-title"} aria-describedby={uid+"-desc"}>
+  <div className="q-data-readout-host is-chart-plot"><svg viewBox={"0 0 "+w+" "+h} role="img" aria-labelledby={uid+"-title"} aria-describedby={uid+"-desc"}>
    <title id={uid+"-title"}>{label+" — "+(mode==="bar"?"bar":"line")+" chart"}</title><desc id={uid+"-desc"}>{entries.map(d=>d.label+": "+format(d.value)).join(", ")}</desc>
    {Array.from({length:4},(_,i)=>min+span*i/3).map((n,i)=><g key={i}><line x1={left} x2={w-right} y1={y(n)} y2={y(n)} stroke="currentColor" opacity=".09"/><text x={left-8} y={y(n)+3} textAnchor="end" fill="currentColor" opacity=".45" fontSize="8">{format(Math.round(n*10)/10)}</text></g>)}
    <path d={line} fill="none" stroke={color} strokeWidth="1.5" opacity={clamp((t-.18)/.82)} strokeLinejoin="round" strokeLinecap="round" pointerEvents="none"/>
@@ -168,7 +169,7 @@ export function ChartMorph({data,mode,title="Activity",caption,color="#d3d3d8",s
     <rect x={x-unit/2} y={top} width={unit} height={plotH} fill="transparent" tabIndex={0} role="img" aria-label={d.label+": "+format(d.value)} onFocus={()=>setActive(d.id)} onBlur={()=>setActive(null)}/>
     <text x={x} y={h-7} fontSize="9" fill="currentColor" textAnchor="middle" opacity=".5">{d.label}</text>
    </g>})}
-   {selected&&<g pointerEvents="none"><line x1={selected.x} x2={selected.x} y1={top} y2={baseline} stroke={color} opacity=".28" strokeDasharray="3 4"/><rect x={clamp(selected.x-26,left,w-64)} y={clamp(selected.y-24,0,h-23)} width="52" height="17" rx="4" fill="#454549"/><text x={clamp(selected.x-26,left,w-64)+26} y={clamp(selected.y-24,0,h-23)+11.5} textAnchor="middle" fontSize="9" fill="#fff">{format(selected.d.value)}</text></g>}
-  </svg>
+   {selected&&<g pointerEvents="none"><line x1={selected.x} x2={selected.x} y1={top} y2={baseline} stroke={color} opacity=".35" strokeDasharray="3 4"/></g>}
+  </svg>{selected&&<DataReadout title={selected.d.label} anchor={{x:selected.x/w,y:selected.y/h}} rows={[{id:selected.d.id,label:title,value:format(selected.d.value),color}]}/>}</div>
  </div>
 }
