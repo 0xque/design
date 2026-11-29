@@ -17,6 +17,7 @@ import {ContextualToolbarDemo,ElasticRangeDemo,VariableTypographyDemo,ZoomableTi
 import {CollectiveDragDemo,CrossSurfaceDemo,SemanticZoomDemo,LinkedBrushingDemo,ContourSurfaceDemo,DitherDissolveDemo,KineticReflowDemo,IntelligentSnappingDemo} from "../design/PhysicalGallery";
 import {WorkspaceDockingDemo,FocusLensDemo,ConnectorsDemo,MomentumDemo,InkGeometryDemo,ReliefLightingDemo,ParticleTypographyDemo,TemporalComparisonDemo} from "../design/SignatureGallery";
 import {QueryComposerDemo,DragTreeDemo,SplitPanesDemo,TimelineEditorDemo,AdvancedTableDemo,TransactionalUndoDemo} from "../design/ProductGallery";
+import {SectionNavigatorDemo,IntelligentInputDemo,InlineEditDemo} from "../design/WebsiteInputGallery";
 const disciplines=[["selected","Selected"],["motion","Motion"],["input","Input"],["spatial-ui","Spatial UI"],["typography","Typography"],["data","Data"],["materials","Materials"]];
 const selectedStudies=[{"id":"fluid-reorder-grid","name":"Fluid reorder grid","discipline":"input"},{"id":"linked-data-brushing","name":"Linked data brushing","discipline":"data"},{"id":"workspace-docking","name":"Fluid workspace docking","discipline":"spatial-ui"},{"id":"elastic-drawer","name":"Elastic drawer","discipline":"spatial-ui"},{"id":"spotlight-search","name":"Spotlight search","discipline":"input"},{"id":"proximity-dock","name":"Proximity dock","discipline":"input"},{"id":"focus-lens","name":"Focus lens","discipline":"spatial-ui"},{"id":"contextual-toolbar","name":"Contextual toolbar","discipline":"spatial-ui"}];
 ---
@@ -79,6 +80,8 @@ const selectedStudies=[{"id":"fluid-reorder-grid","name":"Fluid reorder grid","d
     <div class="gallery-group"><CollectionGallery group="motion" client:load/></div>
   </Discipline>
   <Discipline featured={selectedStudies.filter(study=>study.discipline==="input")} id="input" name="Input">
+    <Specimen name="Intelligent input field" id="intelligent-input-field" source="/library/WebsiteInputs.tsx"><IntelligentInputDemo client:visible/></Specimen>
+    <Specimen name="Inline editing" id="inline-editing" source="/library/WebsiteInputs.tsx"><InlineEditDemo client:visible/></Specimen>
     <Specimen name="Smart query composer" id="smart-query-composer" source="/library/ProductInteractions.tsx"><QueryComposerDemo client:visible/></Specimen>
     <Specimen name="Hierarchical drag tree" id="hierarchical-drag-tree" source="/library/ProductInteractions.tsx"><DragTreeDemo client:visible/></Specimen>
     <Specimen name="Intelligent connectors" id="intelligent-connectors" source="/library/SignatureStudies.tsx"><ConnectorsDemo client:visible/></Specimen>
@@ -92,6 +95,7 @@ const selectedStudies=[{"id":"fluid-reorder-grid","name":"Fluid reorder grid","d
     <div class="gallery-group" id="primitives"><PrimitiveGallery group="input" client:load/></div>
   </Discipline>
   <Discipline featured={selectedStudies.filter(study=>study.discipline==="spatial-ui")} id="spatial-ui" name="Spatial UI">
+    <Specimen name="Scroll-linked section navigator" id="scroll-linked-section-navigator" source="/library/WebsiteInputs.tsx"><SectionNavigatorDemo client:visible/></Specimen>
     <Specimen name="Constraint-aware split panes" id="constraint-aware-split-panes" source="/library/ProductInteractions.tsx"><SplitPanesDemo client:visible/></Specimen>
     <Specimen name="Spatial minimap" id="spatial-minimap" source="/library/InteractionStudies.tsx"><SpatialMinimapDemo client:visible/></Specimen>
     <Specimen name="Liquid menu" id="liquid-menu" source="/library/MotionPatterns.tsx"><LiquidMenuDemo client:load/></Specimen>

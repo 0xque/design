@@ -1,0 +1,44 @@
+import assert from "node:assert/strict";
+import {chromium} from "playwright";
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]});
+try{
+ const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"reduce"}),errors=[];
+ page.on("pageerror",e=>errors.push(e.message));
+ const base=process.env.TEST_URL||"http://127.0.0.1:18770/";
+ const ready=async id=>{const el=page.locator("#"+id);await el.scrollIntoViewIfNeeded();await page.waitForFunction(id=>!document.querySelector("#"+id+" astro-island[ssr]"),id);return el};
+ await page.goto(base,{waitUntil:"networkidle"});
+ const rail=await ready("scroll-linked-section-navigator"),nav=rail.getByRole("navigation",{name:"Jump to gallery section"});
+ assert.equal(await nav.getByRole("link").count(),7);
+ assert.equal(await rail.locator(".wi-nav-marker").count(),1);
+ assert.equal(await rail.locator(".wi-gallery-stage").evaluate(e=>e.children.length),1);
+ await nav.getByRole("link",{name:"Typography",exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector(".wi-section-nav")?.dataset.active==="typography");
+ assert.equal(await nav.getByRole("link",{name:"Typography",exact:true}).getAttribute("aria-current"),"location");
+ await page.evaluate(()=>window.scrollTo(0,document.getElementById("data").getBoundingClientRect().top+scrollY-60));
+ await page.waitForFunction(()=>document.querySelector(".wi-section-nav")?.dataset.active==="data");
+ await rail.scrollIntoViewIfNeeded();
+ await rail.screenshot({path:"/tmp/website-section-rail.png"});
+ console.log("PASS standalone side rail, native anchors and real scroll-linked active state");
+ const field=await ready("intelligent-input-field"),input=field.getByRole("combobox",{name:"Workspace slug"}),list=field.getByRole("listbox");
+ await input.click();assert.equal(await list.getByRole("option").count(),3);
+ await input.press("ArrowDown");await input.press("ArrowDown");await input.press("Enter");
+ assert.equal(await input.inputValue(),"design-studio");assert.equal(await input.getAttribute("aria-expanded"),"false");assert.equal(await field.locator(".wi-status").innerText(),"Valid workspace name");
+ await input.fill("BAD name");await input.press("Enter");assert.equal(await input.getAttribute("aria-invalid"),"true");
+ await input.fill("motion");assert.equal(await list.getByRole("option").count(),1);await list.getByRole("option",{name:"motion-library"}).click();
+ assert.equal(await input.inputValue(),"motion-library");assert.equal(await input.getAttribute("aria-expanded"),"false");
+ await input.fill("design");await field.screenshot({path:"/tmp/website-intelligent-field.png"});await input.press("Escape");assert.equal(await input.getAttribute("aria-expanded"),"false");
+ console.log("PASS autocomplete, keyboard and pointer selection, validation and Escape");
+ const inline=await ready("inline-editing"),trigger=inline.getByRole("button",{name:"Edit Project name"}),shell=inline.locator(".wi-edit-shell"),geometry=await shell.boundingBox();
+ await trigger.click();const edit=inline.getByRole("textbox",{name:"Project name"});assert.ok(await edit.evaluate(e=>e===document.activeElement));await edit.fill("");await edit.press("Enter");assert.equal(await edit.getAttribute("aria-invalid"),"true");
+ await edit.fill("Documentation");await edit.press("Enter");assert.equal(await trigger.innerText(),"Documentation");assert.ok(await trigger.evaluate(e=>e===document.activeElement));
+ await trigger.click();await edit.fill("Discard");await edit.press("Escape");assert.equal(await trigger.innerText(),"Documentation");
+ await trigger.click();await edit.fill("Website study");await inline.screenshot({path:"/tmp/website-inline-edit.png"});await inline.getByRole("button",{name:"Save changes"}).click();assert.equal(await trigger.innerText(),"Website study");
+ const after=await shell.boundingBox();assert.ok(Math.abs(geometry.height-after.height)<1&&Math.abs(geometry.width-after.width)<1);
+ console.log("PASS inline editing, no layout shift, validation, save/cancel and focus restoration");
+ await page.getByRole("button",{name:"Light mode",exact:true}).press("Enter");assert.equal(await page.locator("html").getAttribute("data-gallery-theme"),"light");
+ assert.equal(await shell.evaluate(e=>getComputedStyle(e).backgroundColor),"rgb(255, 255, 255)");
+ for(const width of [390,320]){await page.setViewportSize({width,height:844});for(const id of ["scroll-linked-section-navigator","intelligent-input-field","inline-editing"]){const tile=await ready(id);assert.ok(await tile.evaluate(e=>e.scrollWidth<=e.clientWidth+2),id+" overflow");assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)}await input.fill("design");await input.focus();await input.press("ArrowDown");const popup=await list.boundingBox(),stage=await field.locator(".gallery-stage").boundingBox();assert.ok(popup.x>=stage.x&&popup.y>=stage.y&&popup.x+popup.width<=stage.x+stage.width+1&&popup.y+popup.height<=stage.y+stage.height+1,JSON.stringify({popup,stage}));await input.press("Escape")}
+ assert.deepEqual(errors,[]);console.log("PASS both themes, mobile sizing, reduced motion and no page errors");
+ const touch=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:"reduce"});await touch.goto(base,{waitUntil:"networkidle"});
+ const ti=touch.locator("#intelligent-input-field").getByRole("combobox");await ti.tap();await touch.locator("#intelligent-input-field").getByRole("option",{name:"design-notes",exact:true}).tap();assert.equal(await ti.inputValue(),"design-notes");assert.equal(await ti.getAttribute("aria-expanded"),"false");await touch.close();console.log("PASS touch selection");
+}finally{await browser.close()}

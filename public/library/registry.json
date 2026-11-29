@@ -1,6 +1,6 @@
 {
   "name": "querencia-design",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "distribution": "source modules",
   "license": "AGPL-3.0",
   "dependencies": {
@@ -758,6 +758,30 @@
         "product-interactions.css"
       ],
       "description": "Compact in-flow notification and generic inverse-operation state hook."
+    },
+    {
+      "name": "SectionNavigator",
+      "files": [
+        "WebsiteInputs.tsx",
+        "website-inputs.css"
+      ],
+      "description": "Standalone scroll-aware section links and a shared active marker, with optional scroll container."
+    },
+    {
+      "name": "IntelligentInputField",
+      "files": [
+        "WebsiteInputs.tsx",
+        "website-inputs.css"
+      ],
+      "description": "Controlled combobox with suggestions, keyboard selection and local validation."
+    },
+    {
+      "name": "InlineEdit",
+      "files": [
+        "WebsiteInputs.tsx",
+        "website-inputs.css"
+      ],
+      "description": "Fixed-height edit-in-place control, explicit save/cancel, validation and focus restoration."
     }
   ],
   "sourceArchive": "source.tar.gz",
@@ -795,6 +819,8 @@
       "id": "input",
       "label": "Input",
       "specimens": [
+        "inline-editing",
+        "intelligent-input-field",
         "hierarchical-drag-tree",
         "smart-query-composer",
         "ink-to-geometry",
@@ -819,6 +845,7 @@
       "id": "spatial-ui",
       "label": "Spatial UI",
       "specimens": [
+        "scroll-linked-section-navigator",
         "constraint-aware-split-panes",
         "focus-lens",
         "workspace-docking",
