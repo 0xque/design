@@ -1,0 +1,1748 @@
+{
+  "source": {
+    "repo": "https://github.com/jeremy341/Parallax",
+    "main": "1443d9bcce81b03a711cac7e285be2743956c2eb",
+    "pr9": "c45a02d67af616a5a142509ca89994dd43317bfe",
+    "tracked_files": 639,
+    "scanned_ui_files": 304,
+    "scope": "Tracked UI/source asset files from main, plus changed UI files from PR #9. Lexical declarations and utility candidates; not a computed-style crawl. Historical prototypes and alternate themes retain provenance."
+  },
+  "families": {
+    "Brand assets": 9,
+    "Archived prototypes": 2,
+    "Supporting source": 10,
+    "Dashboard, settings, analytics": 47,
+    "Atoms and molecules": 10,
+    "Marketing and app pages": 45,
+    "Chart library": 129,
+    "Documentation": 9,
+    "Server-rendered UI": 32,
+    "Browser extension": 11
+  },
+  "ui_candidates": [
+    {
+      "source": "main:brand/logo-sheet.html",
+      "family": "Brand assets",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:brand/parallax-favicon.svg",
+      "family": "Brand assets",
+      "exports": [],
+      "kind": "svg",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:brand/parallax-lockup-dark.svg",
+      "family": "Brand assets",
+      "exports": [],
+      "kind": "svg",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:brand/parallax-lockup.svg",
+      "family": "Brand assets",
+      "exports": [],
+      "kind": "svg",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:brand/parallax-mark-dark.svg",
+      "family": "Brand assets",
+      "exports": [],
+      "kind": "svg",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:brand/parallax-mark-mono.svg",
+      "family": "Brand assets",
+      "exports": [],
+      "kind": "svg",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:brand/parallax-mark.svg",
+      "family": "Brand assets",
+      "exports": [],
+      "kind": "svg",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:brand/parallax-share-card.svg",
+      "family": "Brand assets",
+      "exports": [],
+      "kind": "svg",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site-mockup/site-v3.html",
+      "family": "Archived prototypes",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site-mockup/site-v3.template.html",
+      "family": "Archived prototypes",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/public/parallax-icon.svg",
+      "family": "Brand assets",
+      "exports": [],
+      "kind": "svg",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/ActivityCalendar.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "ActivityCalendar"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/ActivityTimeline.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "ActivityTimeline"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/AnalyticsFrame.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "AnalyticsFrame"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/AppPage.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "AppPage"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/ComputersPage.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "ComputersPage"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/CountedToday.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "AgentToday",
+        "CountedToday"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/DashboardPage.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "DashboardPage"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/DayGraph.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "DayGraph"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/DayView.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "DayView"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/HabitsView.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "HabitsView"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/InsightsNavigation.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "InsightsNavigation"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/ProfilePage.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "ProfilePage"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/ProjectPage.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "ProjectPage"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/ProjectsView.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "ProjectsView"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/PromptsView.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "PromptsView"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/ReviewPage.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "ReviewPage"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/SettingsPage.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "SettingsPage"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/Shell.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "Gate",
+        "Shell"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/SourcesComparison.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "SourcesComparison"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/StackedDays.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "TimeByDay"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/StaffPage.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "StaffPage"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/ToolsView.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "ToolsView"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/TrendsView.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "TrendsView"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/WeekHourGrid.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "WeekHourGrid"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/WeeksByProject.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "WeeksByProject"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/WorkspaceFrame.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "WorkspaceFrame"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/parts.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "BarList",
+        "DaysChart",
+        "Figure",
+        "Panel"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/pieces.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "DeviceList"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/project-management.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "ArchiveAction",
+        "RepositoryEditor",
+        "RepositoryLink"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/settings-api.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "SettingsForm"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/stack.tsx",
+      "family": "Dashboard, settings, analytics",
+      "exports": [
+        "OVERLAP",
+        "STACK",
+        "StackLegend",
+        "ValueTicks"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/ui/Button.tsx",
+      "family": "Atoms and molecules",
+      "exports": [
+        "Button"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/ui/DataTable.tsx",
+      "family": "Atoms and molecules",
+      "exports": [
+        "DataTable",
+        "SortHeader"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/ui/DateRange.tsx",
+      "family": "Atoms and molecules",
+      "exports": [
+        "DateRange"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/ui/EmptyState.tsx",
+      "family": "Atoms and molecules",
+      "exports": [
+        "EmptyState"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/ui/MultiSelect.tsx",
+      "family": "Atoms and molecules",
+      "exports": [
+        "MultiSelect"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/ui/SegmentedControl.tsx",
+      "family": "Atoms and molecules",
+      "exports": [
+        "SegmentedControl"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/ui/Skeleton.tsx",
+      "family": "Atoms and molecules",
+      "exports": [
+        "PageSkeleton",
+        "Skeleton"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/ui/StatTile.tsx",
+      "family": "Atoms and molecules",
+      "exports": [
+        "StatTile"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/ui/Widget.tsx",
+      "family": "Atoms and molecules",
+      "exports": [
+        "Widget"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/app/ui/icons.tsx",
+      "family": "Atoms and molecules",
+      "exports": [
+        "Icon"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/Closing.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "Closing"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/DashboardStartup.astro",
+      "family": "Marketing and app pages",
+      "exports": [],
+      "kind": "astro",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/Faq.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "Faq"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/Features.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "Features"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/GiantName.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "GiantName"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/Hero.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "Hero"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/HeroArtwork.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "HeroSideReadings",
+        "HeroWordmark"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/HeroDisplayWordmark.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "HeroDisplayWordmark"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/HeroMark.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "HeroMark"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/Homepage.astro",
+      "family": "Marketing and app pages",
+      "exports": [],
+      "kind": "astro",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/Limits.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "Limits"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/Logo.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "Logo"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/Nav.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "Nav"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/Overview.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "Overview"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/Privacy.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "Privacy"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/SplitWordmark.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "SplitWordmark"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/Tools.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "Tools"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/Views.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "Views"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/Wave.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "Wave"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/area-chart-loading.tsx",
+      "family": "Chart library",
+      "exports": [
+        "AreaChartLoading"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/area-chart.tsx",
+      "family": "Chart library",
+      "exports": [
+        "AreaChart"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/area-gradient-defs.tsx",
+      "family": "Chart library",
+      "exports": [
+        "AreaGradientDefs"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/area-value-labels.tsx",
+      "family": "Chart library",
+      "exports": [
+        "AreaValueLabels"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/area.tsx",
+      "family": "Chart library",
+      "exports": [
+        "Area"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/background.tsx",
+      "family": "Chart library",
+      "exports": [
+        "Background",
+        "BackgroundPatternLayer"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/bar-chart-loading.tsx",
+      "family": "Chart library",
+      "exports": [
+        "BarChartLoading"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/bar-chart.tsx",
+      "family": "Chart library",
+      "exports": [
+        "BarChart"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/bar-lollipop.tsx",
+      "family": "Chart library",
+      "exports": [
+        "BarLollipop"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/bar-squares.tsx",
+      "family": "Chart library",
+      "exports": [
+        "BarColumnTrack",
+        "BarSquares"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/bar-x-axis.tsx",
+      "family": "Chart library",
+      "exports": [
+        "BarXAxis"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/bar-y-axis.tsx",
+      "family": "Chart library",
+      "exports": [
+        "BarYAxis"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/bar.tsx",
+      "family": "Chart library",
+      "exports": [
+        "Bar"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/chart-config-context.tsx",
+      "family": "Chart library",
+      "exports": [
+        "ChartConfigProvider",
+        "DEFAULT"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/chart-context.tsx",
+      "family": "Chart library",
+      "exports": [
+        "ChartHoverStoreProvider",
+        "ChartProvider",
+        "ChartStableContextProvider",
+        "DISCRETE"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/chart-legend-hover.tsx",
+      "family": "Chart library",
+      "exports": [
+        "ChartLegendHoverProvider"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/chart-loading-label.tsx",
+      "family": "Chart library",
+      "exports": [
+        "ChartLoadingLabel"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/chart-parent-size.tsx",
+      "family": "Chart library",
+      "exports": [
+        "ParentSize"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/chart-reveal-clip.tsx",
+      "family": "Chart library",
+      "exports": [
+        "ChartRevealClip"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/chart-stat-flow.tsx",
+      "family": "Chart library",
+      "exports": [
+        "ChartStatFlow"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/dash-tail-stroke.tsx",
+      "family": "Chart library",
+      "exports": [
+        "DashTailStroke"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/gradients.tsx",
+      "family": "Chart library",
+      "exports": [
+        "GradientDarkgreenGreen",
+        "GradientLightgreenGreen",
+        "GradientOrangeRed",
+        "GradientPinkBlue",
+        "GradientPinkRed",
+        "GradientPurpleOrange",
+        "GradientPurpleTeal",
+        "GradientSteelPurple",
+        "GradientTealBlue",
+        "LinearGradient",
+        "RadialGradient"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/grid-lines.tsx",
+      "family": "Chart library",
+      "exports": [
+        "GridColumns",
+        "GridRows"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/grid.tsx",
+      "family": "Chart library",
+      "exports": [
+        "Grid"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/heatmap/heatmap-cells.tsx",
+      "family": "Chart library",
+      "exports": [
+        "HeatmapCells"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/heatmap/heatmap-chart-loading.tsx",
+      "family": "Chart library",
+      "exports": [
+        "HeatmapChartLoading"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/heatmap/heatmap-chart.tsx",
+      "family": "Chart library",
+      "exports": [
+        "HeatmapChart"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/heatmap/heatmap-context.tsx",
+      "family": "Chart library",
+      "exports": [
+        "HeatmapInteractionBoundary",
+        "HeatmapInteractionProvider",
+        "HeatmapInteractionRoot",
+        "HeatmapProvider"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/heatmap/heatmap-legend-gradient.tsx",
+      "family": "Chart library",
+      "exports": [
+        "HeatmapLegendGradient"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/heatmap/heatmap-legend-swatch.tsx",
+      "family": "Chart library",
+      "exports": [
+        "HeatmapLegendSwatch"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/heatmap/heatmap-legend.tsx",
+      "family": "Chart library",
+      "exports": [
+        "HEATMAP",
+        "HeatmapLegend"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/heatmap/heatmap-pattern-defs.tsx",
+      "family": "Chart library",
+      "exports": [
+        "HeatmapPatternDefs"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/heatmap/heatmap-separator.tsx",
+      "family": "Chart library",
+      "exports": [
+        "HEATMAP",
+        "HeatmapSeparator"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/heatmap/heatmap-tooltip.tsx",
+      "family": "Chart library",
+      "exports": [
+        "HeatmapTooltip"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/heatmap/heatmap-x-axis.tsx",
+      "family": "Chart library",
+      "exports": [
+        "HeatmapXAxis"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/heatmap/heatmap-y-axis.tsx",
+      "family": "Chart library",
+      "exports": [
+        "HeatmapYAxis"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/highlight-segment.tsx",
+      "family": "Chart library",
+      "exports": [
+        "HighlightSegment"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/line-loading-pulse.tsx",
+      "family": "Chart library",
+      "exports": [
+        "LineLoadingPulseStroke"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/line-path.tsx",
+      "family": "Chart library",
+      "exports": [
+        "LinePath"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/loading-sweep.tsx",
+      "family": "Chart library",
+      "exports": [
+        "BarLoadingSkeleton",
+        "LineLoadingSweep"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/pattern-area.tsx",
+      "family": "Chart library",
+      "exports": [
+        "PatternArea"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/pattern-preset.tsx",
+      "family": "Chart library",
+      "exports": [
+        "PATTERN",
+        "PatternPreset"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/pattern-tile.tsx",
+      "family": "Chart library",
+      "exports": [
+        "PatternTile"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/patterns/circles.tsx",
+      "family": "Chart library",
+      "exports": [
+        "Circles"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/patterns/hexagons.tsx",
+      "family": "Chart library",
+      "exports": [
+        "Hexagons"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/patterns/lines.tsx",
+      "family": "Chart library",
+      "exports": [
+        "Lines"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/patterns/path.tsx",
+      "family": "Chart library",
+      "exports": [
+        "Path"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/patterns/pattern.tsx",
+      "family": "Chart library",
+      "exports": [
+        "Pattern"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/patterns/waves.tsx",
+      "family": "Chart library",
+      "exports": [
+        "Waves"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/pie-center-shell.tsx",
+      "family": "Chart library",
+      "exports": [
+        "PieCenterShell"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/pie-center.tsx",
+      "family": "Chart library",
+      "exports": [
+        "PieCenter"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/pie-chart.tsx",
+      "family": "Chart library",
+      "exports": [
+        "DEFAULT",
+        "PieChart"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/pie-context.tsx",
+      "family": "Chart library",
+      "exports": [
+        "PieProvider"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/pie-slice.tsx",
+      "family": "Chart library",
+      "exports": [
+        "PieSlice"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/pie-ticks.tsx",
+      "family": "Chart library",
+      "exports": [
+        "DEFAULT",
+        "PieTicks"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/reference-area-registration-context.tsx",
+      "family": "Chart library",
+      "exports": [
+        "ReferenceAreaRegistrationContext"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/series-dash-tail-overlay.tsx",
+      "family": "Chart library",
+      "exports": [
+        "SeriesDashTailOverlay"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/series-highlight-layer.tsx",
+      "family": "Chart library",
+      "exports": [
+        "SeriesHighlightLayer"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/series-hover-dim.tsx",
+      "family": "Chart library",
+      "exports": [
+        "SeriesHoverDim"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/series-markers.tsx",
+      "family": "Chart library",
+      "exports": [
+        "SeriesMarkers"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/series-point-marker.tsx",
+      "family": "Chart library",
+      "exports": [
+        "SeriesPointMarker",
+        "StaticSeriesPointMarker"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/static-chart-preview-context.tsx",
+      "family": "Chart library",
+      "exports": [
+        "StaticChartPreviewProvider"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/time-series-chart-shell.tsx",
+      "family": "Chart library",
+      "exports": [
+        "TimeSeriesChartInner"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/tooltip/chart-tooltip.tsx",
+      "family": "Chart library",
+      "exports": [
+        "ChartTooltip"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/tooltip/cursor-tooltip-box.tsx",
+      "family": "Chart library",
+      "exports": [
+        "CursorTooltipBox"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/tooltip/date-ticker.tsx",
+      "family": "Chart library",
+      "exports": [
+        "DATE",
+        "DateTicker"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/tooltip/liquid-glass.tsx",
+      "family": "Chart library",
+      "exports": [
+        "DATE",
+        "LiquidGlassFilter"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/tooltip/tooltip-box.tsx",
+      "family": "Chart library",
+      "exports": [
+        "TOOLTIP",
+        "TooltipBox",
+        "TooltipPanel"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/tooltip/tooltip-content.tsx",
+      "family": "Chart library",
+      "exports": [
+        "TooltipContent",
+        "TooltipHeader"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/tooltip/tooltip-dot.tsx",
+      "family": "Chart library",
+      "exports": [
+        "TooltipDot"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/tooltip/tooltip-indicator.tsx",
+      "family": "Chart library",
+      "exports": [
+        "TooltipIndicator"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/visx-pattern.tsx",
+      "family": "Chart library",
+      "exports": [
+        "PatternCircles",
+        "PatternHexagons",
+        "PatternLines",
+        "PatternWaves"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/charts/x-axis.tsx",
+      "family": "Chart library",
+      "exports": [
+        "XAxis"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/docs/Header.astro",
+      "family": "Documentation",
+      "exports": [],
+      "kind": "astro",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/docs/PageTitle.astro",
+      "family": "Documentation",
+      "exports": [],
+      "kind": "astro",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/docs/Sidebar.astro",
+      "family": "Documentation",
+      "exports": [],
+      "kind": "astro",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/docs/SiteTitle.astro",
+      "family": "Documentation",
+      "exports": [],
+      "kind": "astro",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/docs/ThemeProvider.astro",
+      "family": "Documentation",
+      "exports": [],
+      "kind": "astro",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/docs/ThemeSelect.astro",
+      "family": "Documentation",
+      "exports": [],
+      "kind": "astro",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/graphs/Tip.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "Tip"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/graphs/ViewsChart.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "ViewsChart"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/hero-preview/HeroWordmarkGallery.astro",
+      "family": "Marketing and app pages",
+      "exports": [],
+      "kind": "astro",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/shimmering-text.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "ShimmeringText"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/components/ui.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "REPO"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/layouts/Base.astro",
+      "family": "Marketing and app pages",
+      "exports": [],
+      "kind": "astro",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/pages/app/admin.astro",
+      "family": "Marketing and app pages",
+      "exports": [],
+      "kind": "astro",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/pages/app/computers.astro",
+      "family": "Marketing and app pages",
+      "exports": [],
+      "kind": "astro",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/pages/app/index.astro",
+      "family": "Marketing and app pages",
+      "exports": [],
+      "kind": "astro",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/pages/app/profile.astro",
+      "family": "Marketing and app pages",
+      "exports": [],
+      "kind": "astro",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/pages/app/project.astro",
+      "family": "Marketing and app pages",
+      "exports": [],
+      "kind": "astro",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/pages/app/review.astro",
+      "family": "Marketing and app pages",
+      "exports": [],
+      "kind": "astro",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/pages/app/settings.astro",
+      "family": "Marketing and app pages",
+      "exports": [],
+      "kind": "astro",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/pages/docs/index.astro",
+      "family": "Documentation",
+      "exports": [],
+      "kind": "astro",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/pages/hero-preview/[variant].astro",
+      "family": "Marketing and app pages",
+      "exports": [],
+      "kind": "astro",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:site/src/pages/index.astro",
+      "family": "Marketing and app pages",
+      "exports": [],
+      "kind": "astro",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/static/parallax-icon.svg",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "svg",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/admin.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/admin_key.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/banner.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/base.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/device.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/device_handoff.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/extension.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/install.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/landing.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/leaderboards.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/macros.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/me.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/message.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/mock_authorize.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/profile.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/project.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/public_base.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/review.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/review_github.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/review_home.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/settings.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/staff_base.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/summary.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/crates/server/templates/tokens.html",
+      "family": "Server-rendered UI",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "main:tracker/extension/src/popup.html",
+      "family": "Browser extension",
+      "exports": [],
+      "kind": "html",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "pr9:site/src/components/Closing.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "Closing"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "pr9:site/src/components/GiantName.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "GiantName"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "pr9:site/src/components/Overview.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "Overview"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "pr9:site/src/components/OverviewTimeline.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "OverviewTimeline"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    },
+    {
+      "source": "pr9:site/src/components/Tools.tsx",
+      "family": "Marketing and app pages",
+      "exports": [
+        "Tools"
+      ],
+      "kind": "tsx",
+      "role": "component or UI asset candidate"
+    }
+  ],
+  "design_docs": [
+    "site/DESIGN.md",
+    "site/src/content/docs/docs/credits.md",
+    "tracker/CHANGES.md",
+    "tracker/NOTICE.md",
+    "tracker/README.md",
+    "tracker/deploy/nest/README.md"
+  ],
+  "pr9_changed": [
+    "site/src/components/Closing.tsx",
+    "site/src/components/GiantName.tsx",
+    "site/src/components/Overview.tsx",
+    "site/src/components/OverviewTimeline.tsx",
+    "site/src/components/Tools.tsx",
+    "site/src/components/overview-timeline.css",
+    "site/src/styles/app.css"
+  ]
+}

@@ -1,0 +1,100 @@
+[
+  {
+    "pair": "Main text on canvas",
+    "foreground": "#f4f4f5",
+    "background": "#09090b",
+    "ratio": 18.1,
+    "threshold": 4.5
+  },
+  {
+    "pair": "Muted text on card",
+    "foreground": "#b0b0ba",
+    "background": "#212129",
+    "ratio": 7.43,
+    "threshold": 4.5
+  },
+  {
+    "pair": "Subtle text on elevated card",
+    "foreground": "#96969f",
+    "background": "#2a2a34",
+    "ratio": 4.84,
+    "threshold": 4.5
+  },
+  {
+    "pair": "Docs muted text on docs card",
+    "foreground": "#8d8d97",
+    "background": "#1b1b21",
+    "ratio": 5.21,
+    "threshold": 4.5
+  },
+  {
+    "pair": "Primary action text",
+    "foreground": "#09090b",
+    "background": "#f4f4f5",
+    "ratio": 18.1,
+    "threshold": 4.5
+  },
+  {
+    "pair": "Public online text on canvas",
+    "foreground": "#6ee7c8",
+    "background": "#09090b",
+    "ratio": 13.19,
+    "threshold": 4.5
+  },
+  {
+    "pair": "Public error text on canvas",
+    "foreground": "#ffadbd",
+    "background": "#09090b",
+    "ratio": 11.33,
+    "threshold": 4.5
+  },
+  {
+    "pair": "Legacy online text on white",
+    "foreground": "#16a37f",
+    "background": "#ffffff",
+    "ratio": 3.19,
+    "threshold": 4.5
+  },
+  {
+    "pair": "Legacy muted text on light paper",
+    "foreground": "#57536b",
+    "background": "#f5f5f8",
+    "ratio": 6.76,
+    "threshold": 4.5
+  },
+  {
+    "pair": "Cyan on canvas",
+    "foreground": "#3ecbf5",
+    "background": "#09090b",
+    "ratio": 10.48,
+    "threshold": 4.5
+  },
+  {
+    "pair": "Magenta on canvas",
+    "foreground": "#ff4f9f",
+    "background": "#09090b",
+    "ratio": 6.51,
+    "threshold": 4.5
+  },
+  {
+    "pair": "White border at 9% on card",
+    "foreground": "white / 0.09",
+    "background": "#212129",
+    "ratio": 1.31,
+    "threshold": 3.0
+  },
+  {
+    "pair": "White border at 18% on card",
+    "foreground": "white / 0.18",
+    "background": "#212129",
+    "ratio": 1.79,
+    "threshold": 3.0
+  },
+  {
+    "pair": "Proposed accessible control border on canvas",
+    "foreground": "#96969f",
+    "background": "#09090b",
+    "ratio": 6.78,
+    "threshold": 3.0
+  }
+]

@@ -1,0 +1,56 @@
+---
+import "../../../styles/app.css";
+import "../../../app/app-ui.css";
+import "../../../design/system.css";
+import Logo from "../../../components/Logo";
+import OverviewTimeline from "../../../components/OverviewTimeline";
+import GiantName from "../../../components/GiantName";
+import Tools from "../../../components/Tools";
+import Controls from "../../../design/Controls";
+const repo="https://github.com/jeremy341/Parallax";
+const ref="c45a02d67af616a5a142509ca89994dd43317bfe";
+const colors=[["Black","#09090b","Ground"],["Coal","#18181e","Alternate ground"],["Card","#212129","Surface"],["Card 2","#2a2a34","Elevated"],["Ink","#f4f4f5","Text"],["Dim","#b0b0ba","Secondary text"],["Cyan","#3ecbf5","Agent"],["Magenta","#ff4f9f","Human"],["Counted","#ffc857","Counted time"]];
+const nav=[["overview","Overview"],["morph","Logo → timeline"],["wordmark","Wordmark reveal"],["carousel","Tools carousel"],["foundations","Foundations"],["components","Components"],["motion","Motion tokens"],["accessibility","Accessibility"]];
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#09090b"/><meta name="description" content="The living Parallax design system: native components, interaction specimens and motion."/><link rel="icon" href="/parallax-icon.svg"/><title>Parallax — Design system</title></head>
+<body>
+<a class="ds-skip" href="#overview">Skip to content</a>
+<aside class="ds-sidebar"><a class="ds-brand" href="#overview"><Logo className="w-8"/><span>Parallax<small>Design system</small></span></a>
+<nav aria-label="Specimen navigation"><span class="ds-kicker">Library / 01</span>{nav.map(([id,name])=><a href={`#${id}`}>{name}</a>)}</nav>
+<div class="ds-sidebar-bottom"><span class="ds-dot"></span> Source / PR #9<br/><a href={`${repo}/pull/9`}>View original ↗</a></div></aside>
+<main class="ds-main">
+<header class="ds-top"><a href="/">← Reusable library</a><a href={repo}>Repository ↗</a></header>
+<section id="overview" class="ds-intro">
+<div class="ds-kicker">Parallax / Design system</div>
+<h1>Two views.<br/><strong>One language.</strong></h1>
+<p>Native components, recorded interactions and the motion that connects them. A living reference for Parallax, not a reskin.</p>
+<div class="ds-intro-foot"><a href="#morph">Explore the signature morph ↓</a><span>Source snapshot / <code>c45a02d</code></span></div>
+</section>
+<section id="morph" class="ds-section">
+<div class="ds-section-heading"><span class="ds-index">01 / Signature</span><h2>Logo to timeline.</h2><p>The original four blocks become a working chart. Scroll into the specimen, or use its Explore control. Once open, drag the time guide.</p></div>
+<div class="ds-specimen"><div class="ds-specimen-top"><span>OverviewTimeline</span><span class="ds-live"><i></i> Live · PR #9</span></div><div class="ds-morph-stage"><OverviewTimeline client:load/></div><div class="ds-specimen-foot"><span>Original geometry and scroll behavior · Synthetic activity</span><a href="/source/OverviewTimeline.tsx" download>TSX ↓</a><a href="/source/overview-timeline.css" download>CSS ↓</a></div></div>
+<div class="ds-notes"><div><b>Cyan / agent</b><p>Resizes into the rounded runtime segment.</p></div><div><b>Magenta / human</b><p>Moves into the human work lane.</p></div><div><b>White / grey</b><p>Become the time guide and baseline.</p></div></div>
+</section>
+<section id="wordmark" class="ds-section"><div class="ds-section-heading"><span class="ds-index">02 / Pointer</span><h2>Wordmark reveal.</h2><p>Move a fine pointer over the lettering. The underlying synthetic timeline follows a softened six-point trail, then fades on leave. The logo remains unchanged.</p></div>
+<div class="ds-specimen"><div class="ds-specimen-top"><span>GiantName</span><span class="ds-live"><i></i> Live · PR #9</span></div><div class="ds-wordmark-stage"><GiantName client:load/></div><div class="ds-specimen-foot"><span>SVG clip path + pointer mask</span><a href="/source/GiantName.tsx" download>TSX ↓</a></div></div></section>
+<section id="carousel" class="ds-section"><div class="ds-section-heading"><span class="ds-index">03 / Continuous</span><h2>Opposing tracks.</h2><p>The exact two-row tools carousel. Hover or check Pause carousel to stop; reduced motion wraps one copy of each row.</p></div><div class="ds-specimen"><div class="ds-specimen-top"><span>Tools</span><span class="ds-live"><i></i> Live · PR #9</span></div><div class="ds-tools-stage"><Tools/></div><div class="ds-specimen-foot"><span>Seamless repeated tracks · Directional motion</span><a href="/source/Tools.tsx" download>TSX ↓</a></div></div></section>
+<section id="foundations" class="ds-section"><div class="ds-section-heading"><span class="ds-index">04 / Foundations</span><h2>Colour & type.</h2><p>Tokens are sourced from Parallax's stylesheet. Accent colours describe activity, not moral judgement.</p></div><div class="ds-colors">{colors.map(([name,hex,use])=><button class="ds-color" type="button" data-copy={hex} aria-label={`Copy ${name} ${hex}`}><span style={`background:${hex}`}></span><b>{name}</b><code>{hex}</code><small>{use}</small></button>)}</div><p class="ds-meta" id="copy-status" role="status">Click a swatch to copy its value.</p>
+<div class="ds-type"><div><span class="ds-kicker">Plus Jakarta Sans / Display & UI</span><div class="ds-type-display">Two views.</div><p>One honest hour. Readings, not scores.</p></div><div><span class="ds-kicker">Geist Mono / Readouts</span><div class="ds-type-mono">10:24:00</div><p class="font-mono">0123456789 · 48m / 25m</p></div></div>
+<div class="ds-notes"><div><b>Spacing</b><p>4 / 8 / 12 / 16 / 24 / 32 px</p></div><div><b>Radius</b><p>9 / 10 / 12 / 14 / 22 px</p></div><div><b>Surfaces</b><p>Quiet hairlines, restrained elevation.</p></div></div></section>
+<section id="components" class="ds-section"><div class="ds-section-heading"><span class="ds-index">05 / Product</span><h2>Native components.</h2><p>These are the original dashboard primitives with interactive example states. No backend or account data.</p></div><Controls client:load/></section>
+<section id="motion" class="ds-section"><div class="ds-section-heading"><span class="ds-index">06 / Timing</span><h2>Motion vocabulary.</h2><p>Motion makes a change understandable. Scrubbing and opening the timeline are intentionally separate.</p></div>
+<div class="ds-specimen"><div class="ds-specimen-top"><span>Timing reference</span><span class="ds-meta">From source</span></div><table class="ds-table"><thead><tr><th>Motion</th><th>Timing</th><th>Curve</th></tr></thead><tbody><tr><td>Button response</td><td>120ms</td><td>ease</td></tr><tr><td>Popover enter</td><td>250ms</td><td>cubic-bezier(.22, 1, .36, 1)</td></tr><tr><td>Logo → timeline click</td><td>420ms</td><td>smoothstep</td></tr><tr><td>Hero mark settle</td><td>520ms</td><td>cubic-bezier(.23, 1, .32, 1)</td></tr><tr><td>Scroll morph</td><td>up to 220px travel</td><td>staggered smoothstep</td></tr></tbody></table></div></section>
+<section id="accessibility" class="ds-section"><div class="ds-section-heading"><span class="ds-index">07 / Behavior</span><h2>Motion is optional.</h2><p>Use the operating system's reduced-motion preference. The morph switches discretely, the wordmark stays static and the carousel wraps. The timeline supports arrow keys, Home, End and Escape; controls retain focus across state changes.</p></div><div class="ds-notes"><div><b>Keyboard first</b><p>Tab to controls. Use the arrow keys to inspect time.</p></div><div><b>Data semantics</b><p>Agent runtime is not added to counted time.</p></div><div><b>Source of truth</b><p>Examples contain synthetic data only.</p></div></div></section>
+<footer class="ds-footer"><Logo className="w-8"/><span>Parallax / Design reference</span><a href={`${repo}/tree/${ref}/site`}>Source snapshot ↗</a></footer>
+</main>
+<script>
+const status=document.querySelector("#copy-status");
+document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{const hex=button.dataset.copy||"";try{await navigator.clipboard.writeText(hex);if(status)status.textContent="Copied "+hex;}catch{if(status)status.textContent=hex+" — select and copy manually."}}));
+const links=[...document.querySelectorAll<HTMLAnchorElement>(".ds-sidebar nav a")];
+const sections=links.map(a=>document.querySelector(a.hash)).filter(Boolean) as HTMLElement[];
+let scheduled=false;
+function mark(){scheduled=false;let active=sections[0];for(const section of sections){if(section.getBoundingClientRect().top<=140)active=section;}for(const link of links){if(link.hash==="#"+active.id)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");}}
+addEventListener("scroll",()=>{if(!scheduled){scheduled=true;requestAnimationFrame(mark);}}, {passive:true});mark();
+</script>
+</body></html>

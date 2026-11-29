@@ -1,0 +1,122 @@
+{
+  "name": "querencia-design",
+  "version": "0.2.0",
+  "distribution": "source modules",
+  "license": "AGPL-3.0",
+  "dependencies": {
+    "react": "19",
+    "react-dom": "19"
+  },
+  "tokens": [
+    "tokens.css",
+    "tokens.json"
+  ],
+  "components": [
+    {
+      "name": "MorphTimeline",
+      "files": [
+        "MorphTimeline.tsx",
+        "morph-timeline.css"
+      ],
+      "description": "Configurable shared-element mark-to-timeline with arbitrary intervals, lane labels, block coordinates, click or scroll, and optional duration."
+    },
+    {
+      "name": "WordmarkReveal",
+      "files": [
+        "WordmarkReveal.tsx",
+        "wordmark-reveal.css"
+      ],
+      "description": "Configurable SVG text, arbitrary overlay, trail and pointer mask."
+    },
+    {
+      "name": "Marquee",
+      "files": [
+        "Marquee.tsx",
+        "marquee.css"
+      ],
+      "description": "Measured, repeating rows with alternating directions, duration, gap, pause and reduced motion."
+    },
+    {
+      "name": "SplitLayers",
+      "files": [
+        "SplitLayers.tsx",
+        "split-layers.css"
+      ],
+      "description": "Pointer-driven movement of two caller-supplied SVG layers."
+    },
+    {
+      "name": "Primitives",
+      "files": [
+        "Primitives.tsx",
+        "primitives.css"
+      ],
+      "exports": [
+        "Button",
+        "TextField",
+        "Select",
+        "Checkbox",
+        "Segmented",
+        "Status",
+        "Surface",
+        "Stat",
+        "Empty",
+        "Skeleton",
+        "Modal"
+      ]
+    },
+    {
+      "name": "Charts",
+      "files": [
+        "charts.ts",
+        "chart-theme.css"
+      ],
+      "dependencies": [
+        "motion",
+        "d3-array",
+        "d3-scale",
+        "d3-shape",
+        "clsx",
+        "tailwind-merge",
+        "@number-flow/react",
+        "tailwindcss"
+      ],
+      "source": "Complete source archive includes upstream chart module tree, styles, and attribution."
+    },
+    {
+      "name": "Collections",
+      "files": [
+        "Collections.tsx",
+        "collections.css",
+        "Primitives.tsx",
+        "primitives.css"
+      ],
+      "exports": [
+        "Popover",
+        "MultiSelect",
+        "DateRange",
+        "DataTable",
+        "Breakdown",
+        "Navigation"
+      ],
+      "dependencies": [
+        "@radix-ui/react-popover"
+      ]
+    },
+    {
+      "name": "WaveDivider",
+      "files": [
+        "WaveDivider.tsx",
+        "wave-divider.css"
+      ]
+    },
+    {
+      "name": "Icon",
+      "files": [
+        "Icon.tsx"
+      ]
+    }
+  ],
+  "caseStudy": "/examples/parallax/",
+  "sourceArchive": "source.tar.gz",
+  "audit": "/audit/report.md"
+}

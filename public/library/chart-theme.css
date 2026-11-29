@@ -1,0 +1,43 @@
+/* Semantic aliases for the Bklit primitives; import after the token defaults. */
+:root,.q-theme {
+ --background: var(--color-surface-card);
+ --foreground: var(--color-text-primary);
+ --muted: var(--color-surface-popover);
+ --muted-foreground: var(--color-text-secondary);
+ --border: var(--color-border-default);
+ --popover: var(--color-surface-popover);
+ --popover-foreground: var(--color-text-primary);
+ --chart-1: var(--color-brand-primary);
+ --chart-2: var(--color-brand-secondary);
+ --chart-3: var(--color-data-tertiary);
+ --chart-4: var(--color-text-tertiary);
+ --chart-5: var(--color-text-primary);
+ --chart-background: var(--color-surface-card);
+ --chart-foreground: var(--color-text-primary);
+ --chart-foreground-muted: var(--color-text-tertiary);
+ --chart-line-primary: var(--color-brand-primary);
+ --chart-line-secondary: var(--color-brand-secondary);
+ --chart-crosshair: var(--color-text-tertiary);
+ --chart-grid: var(--color-border-default);
+ --chart-brush-border: var(--color-border-default);
+ --chart-tooltip-background: var(--color-surface-popover);
+ --chart-tooltip-foreground: var(--color-text-primary);
+ --chart-tooltip-muted: var(--color-text-secondary);
+ --chart-marker-background: var(--color-surface-popover);
+ --chart-marker-border: var(--color-border-strong);
+ --chart-marker-foreground: var(--color-text-primary);
+ --chart-label: var(--color-text-tertiary);
+ --chart-scale-mix: var(--color-surface-card);
+ --chart-scale-01: var(--color-border-default);
+ --chart-scale-02: color-mix(in oklab,var(--color-data-tertiary) 35%,var(--color-surface-card));
+ --chart-scale-03: color-mix(in oklab,var(--color-data-tertiary) 55%,var(--color-surface-card));
+ --chart-scale-04: color-mix(in oklab,var(--color-data-tertiary) 78%,var(--color-surface-card));
+ --chart-scale-05: var(--color-data-tertiary);
+ --chart-scale-pattern-color: var(--color-surface-canvas);
+ --chart-indicator-color: var(--color-text-primary);
+ --chart-indicator-secondary-color: var(--color-surface-canvas);
+ --chart-marker-badge-background: var(--color-text-primary);
+ --chart-marker-badge-foreground: var(--color-surface-canvas);
+ --chart-segment-background: var(--color-control-fill);
+ --chart-segment-line: var(--color-border-strong);
+}

@@ -1,0 +1,5 @@
+.q-wordmark{display:block;width:100%;height:auto;overflow:visible;isolation:isolate;user-select:none}
+.q-wordmark-text{fill:var(--color-text-primary,#f4f4f5);font-family:var(--font-family-sans,system-ui);font-weight:800;letter-spacing:-.045em}
+.q-wordmark-reveal{opacity:0;transition:opacity 220ms ease;pointer-events:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.q-wordmark[data-revealing] .q-wordmark-reveal{opacity:1}}
+@media(prefers-reduced-motion:reduce){.q-wordmark-reveal{display:none;transition:none}}
