@@ -40,6 +40,10 @@ export interface TooltipBoxProps {
   offset?: number;
   /** Custom class name */
   className?: string;
+  /** Optional accessible role on the portal wrapper. */
+  role?: "tooltip";
+  /** Keep the measured panel inside small standalone chart hosts. */
+  clampToContainer?: boolean;
   /** Tooltip content */
   children: React.ReactNode;
   /** Override left position (bypasses internal calculation) */
@@ -458,6 +462,7 @@ export function TooltipPanel({
       <m.div
         animate={{ opacity: 1 }}
         className={className}
+        data-bklit-tooltip-panel=""
         initial={{ opacity: 0 }}
         ref={panelRef}
         style={{ ...style, ...ORIGIN_TOP_LEFT }}
@@ -527,6 +532,7 @@ function resolveTooltipTarget({
   offset,
   containerWidth,
   containerHeight,
+  clampToContainer = false,
 }: {
   x: number;
   flipX?: number;
@@ -536,15 +542,22 @@ function resolveTooltipTarget({
   offset: number;
   containerWidth: number;
   containerHeight: number;
+  clampToContainer?: boolean;
 }) {
   const flipped = flipX + width + offset > containerWidth;
+  const left = flipped ? x - offset - width : x + offset;
+  if (clampToContainer) {
+    const edge = 5;
+    return {
+      flipped,
+      left: Math.max(edge, Math.min(left, containerWidth - width - edge)),
+      top: Math.max(edge, Math.min(y - height / 2, containerHeight - height - edge)),
+    };
+  }
   return {
     flipped,
-    left: flipped ? x - offset - width : x + offset,
-    top: Math.max(
-      offset,
-      Math.min(y - height / 2, containerHeight - height - offset)
-    ),
+    left,
+    top: Math.max(offset, Math.min(y - height / 2, containerHeight - height - offset)),
   };
 }
 
@@ -577,6 +590,8 @@ function TooltipBoxInner({
   containerHeight,
   offset = 16,
   className = "",
+  role,
+  clampToContainer = false,
   children,
   left: leftOverride,
   top: topOverride,
@@ -630,6 +645,7 @@ function TooltipBoxInner({
       offset,
       containerWidth,
       containerHeight,
+      clampToContainer,
     })
   );
   const animatedLeft = useSpring(initialTarget.left, effectiveSpring);
@@ -662,6 +678,7 @@ function TooltipBoxInner({
         offset,
         containerWidth,
         containerHeight,
+        clampToContainer,
       });
       const updateFlip = () =>
         setFlip((prev) =>
@@ -706,6 +723,7 @@ function TooltipBoxInner({
     y,
     containerWidth,
     containerHeight,
+    clampToContainer,
     offset,
     leftOverride,
     topOverride,
@@ -758,11 +776,13 @@ function TooltipBoxInner({
     return createPortal(
       <div
         className={cn("pointer-events-none absolute z-50", className)}
+        role={role}
         ref={tooltipRef}
         style={{ left: staticPosition.left, top: staticPosition.top }}
       >
         <div
           className={panelClassName}
+          data-bklit-tooltip-panel=""
           style={{ transformOrigin, ...panelStyleResolved }}
         >
           <div className={TOOLTIP_PANEL_INNER_CLASS_NAME}>{children}</div>
@@ -776,6 +796,7 @@ function TooltipBoxInner({
     <m.div
       animate={{ opacity: 1 }}
       className={cn("pointer-events-none absolute z-50", className)}
+      role={role}
       exit={{ opacity: 0 }}
       initial={{ opacity: 0 }}
       ref={tooltipRef}

@@ -170,6 +170,6 @@ export function ChartMorph({data,mode,title="Activity",caption,color="#d3d3d8",s
     <text x={x} y={h-7} fontSize="9" fill="currentColor" textAnchor="middle" opacity=".5">{d.label}</text>
    </g>})}
    {selected&&<g pointerEvents="none"><line x1={selected.x} x2={selected.x} y1={top} y2={baseline} stroke={color} opacity=".35" strokeDasharray="3 4"/></g>}
-  </svg>{selected&&<DataReadout title={selected.d.label} anchor={{x:selected.x/w,y:selected.y/h}} rows={[{id:selected.d.id,label:title,value:format(selected.d.value),color}]}/>}</div>
+  </svg>{selected&&<DataReadout anchorViewBox title={selected.d.label} anchor={{x:selected.x/w,y:selected.y/h}} rows={[{id:selected.d.id,label:title,value:format(selected.d.value),color}]}/>}</div>
  </div>
 }

@@ -1,6 +1,6 @@
 {
   "name": "querencia-design",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "distribution": "source modules",
   "license": "AGPL-3.0",
   "dependencies": {
@@ -252,9 +252,19 @@
         "physics-motion.css",
         "spring-physics.ts",
         "DataReadout.tsx",
-        "data-readout.css"
+        "data-readout.css",
+        "chart-theme.css"
       ],
-      "description": "Velocity-based elastic sheet with configurable snap points, keyboard controls and arbitrary content."
+      "description": "Velocity-based elastic sheet with configurable snap points, keyboard controls and arbitrary content.",
+      "dependencies": [
+        "motion",
+        "react-dom",
+        "d3-scale",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "source": "Use the complete source archive for the shared Bklit TooltipBox/TooltipContent modules, utility imports, and Tailwind theme."
     },
     {
       "name": "FluidReorderGrid",
@@ -265,9 +275,19 @@
         "physics-motion.css",
         "spring-physics.ts",
         "DataReadout.tsx",
-        "data-readout.css"
+        "data-readout.css",
+        "chart-theme.css"
       ],
-      "description": "Stable item identity, pointer and keyboard reordering, spring neighbor movement."
+      "description": "Stable item identity, pointer and keyboard reordering, spring neighbor movement.",
+      "dependencies": [
+        "motion",
+        "react-dom",
+        "d3-scale",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "source": "Use the complete source archive for the shared Bklit TooltipBox/TooltipContent modules, utility imports, and Tailwind theme."
     },
     {
       "name": "SpatialMinimap",
@@ -278,9 +298,19 @@
         "physics-motion.css",
         "spring-physics.ts",
         "DataReadout.tsx",
-        "data-readout.css"
+        "data-readout.css",
+        "chart-theme.css"
       ],
-      "description": "Controlled viewport, caller SVG scene, synchronized overview, panning and zoom."
+      "description": "Controlled viewport, caller SVG scene, synchronized overview, panning and zoom.",
+      "dependencies": [
+        "motion",
+        "react-dom",
+        "d3-scale",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "source": "Use the complete source archive for the shared Bklit TooltipBox/TooltipContent modules, utility imports, and Tailwind theme."
     },
     {
       "name": "AdaptiveCursor",
@@ -291,9 +321,19 @@
         "physics-motion.css",
         "spring-physics.ts",
         "DataReadout.tsx",
-        "data-readout.css"
+        "data-readout.css",
+        "chart-theme.css"
       ],
-      "description": "Scoped morphing cursor with magnetic, text, grab and resize targets, with native fallback."
+      "description": "Scoped morphing cursor with magnetic, text, grab and resize targets, with native fallback.",
+      "dependencies": [
+        "motion",
+        "react-dom",
+        "d3-scale",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "source": "Use the complete source archive for the shared Bklit TooltipBox/TooltipContent modules, utility imports, and Tailwind theme."
     },
     {
       "name": "ChartMorph",
@@ -304,9 +344,19 @@
         "physics-motion.css",
         "spring-physics.ts",
         "DataReadout.tsx",
-        "data-readout.css"
+        "data-readout.css",
+        "chart-theme.css"
       ],
-      "description": "Spring-based bar-to-line geometry with stable data identifiers and accessible values."
+      "description": "Spring-based bar-to-line geometry with stable data identifiers and accessible values.",
+      "dependencies": [
+        "motion",
+        "react-dom",
+        "d3-scale",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "source": "Use the complete source archive for the shared Bklit TooltipBox/TooltipContent modules, utility imports, and Tailwind theme."
     },
     {
       "name": "ElasticRangeSlider",
@@ -461,9 +511,19 @@
         "data-readout.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "chart-theme.css"
       ],
-      "description": "Controlled floating/docked workspace with live layout preview."
+      "description": "Controlled floating/docked workspace with live layout preview.",
+      "dependencies": [
+        "motion",
+        "react-dom",
+        "d3-scale",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "source": "Use the complete source archive for the shared Bklit TooltipBox/TooltipContent modules, utility imports, and Tailwind theme."
     },
     {
       "name": "FocusLens",
@@ -475,9 +535,19 @@
         "data-readout.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "chart-theme.css"
       ],
-      "description": "Spring-resized rows preserve a fixed viewport and surrounding context."
+      "description": "Spring-resized rows preserve a fixed viewport and surrounding context.",
+      "dependencies": [
+        "motion",
+        "react-dom",
+        "d3-scale",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "source": "Use the complete source archive for the shared Bklit TooltipBox/TooltipContent modules, utility imports, and Tailwind theme."
     },
     {
       "name": "IntelligentConnectors",
@@ -489,9 +559,19 @@
         "data-readout.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "chart-theme.css"
       ],
-      "description": "Obstacle-aware orthogonal routes, compatible ports, movable nodes and keyboard connection."
+      "description": "Obstacle-aware orthogonal routes, compatible ports, movable nodes and keyboard connection.",
+      "dependencies": [
+        "motion",
+        "react-dom",
+        "d3-scale",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "source": "Use the complete source archive for the shared Bklit TooltipBox/TooltipContent modules, utility imports, and Tailwind theme."
     },
     {
       "name": "MomentumHandoff",
@@ -503,9 +583,19 @@
         "data-readout.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "chart-theme.css"
       ],
-      "description": "Measured release velocity is passed to the continuous expansion spring."
+      "description": "Measured release velocity is passed to the continuous expansion spring.",
+      "dependencies": [
+        "motion",
+        "react-dom",
+        "d3-scale",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "source": "Use the complete source archive for the shared Bklit TooltipBox/TooltipContent modules, utility imports, and Tailwind theme."
     },
     {
       "name": "InkToGeometry",
@@ -517,9 +607,19 @@
         "data-readout.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "chart-theme.css"
       ],
-      "description": "Arc-length resampling and least-squares geometric stroke fitting."
+      "description": "Arc-length resampling and least-squares geometric stroke fitting.",
+      "dependencies": [
+        "motion",
+        "react-dom",
+        "d3-scale",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "source": "Use the complete source archive for the shared Bklit TooltipBox/TooltipContent modules, utility imports, and Tailwind theme."
     },
     {
       "name": "DynamicReliefLighting",
@@ -531,9 +631,19 @@
         "data-readout.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "chart-theme.css"
       ],
-      "description": "Real height-field normals, moving light and sampled occlusion shadows."
+      "description": "Real height-field normals, moving light and sampled occlusion shadows.",
+      "dependencies": [
+        "motion",
+        "react-dom",
+        "d3-scale",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "source": "Use the complete source archive for the shared Bklit TooltipBox/TooltipContent modules, utility imports, and Tailwind theme."
     },
     {
       "name": "ParticleTypography",
@@ -545,9 +655,19 @@
         "data-readout.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "chart-theme.css"
       ],
-      "description": "Rasterized glyph particles with fixed rest positions and damped spring recovery."
+      "description": "Rasterized glyph particles with fixed rest positions and damped spring recovery.",
+      "dependencies": [
+        "motion",
+        "react-dom",
+        "d3-scale",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "source": "Use the complete source archive for the shared Bklit TooltipBox/TooltipContent modules, utility imports, and Tailwind theme."
     },
     {
       "name": "TemporalComparison",
@@ -559,17 +679,37 @@
         "data-readout.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "chart-theme.css"
       ],
-      "description": "Synchronized two-series chart, shared cursor and anchored data readout."
+      "description": "Synchronized two-series chart, shared cursor and anchored data readout.",
+      "dependencies": [
+        "motion",
+        "react-dom",
+        "d3-scale",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "source": "Use the complete source archive for the shared Bklit TooltipBox/TooltipContent modules, utility imports, and Tailwind theme."
     },
     {
       "name": "DataReadout",
       "files": [
         "DataReadout.tsx",
-        "data-readout.css"
+        "data-readout.css",
+        "chart-theme.css"
       ],
-      "description": "Standalone chart-local tooltip with header, colored value rows and edge-clamped placement."
+      "description": "Adapter using the original Bklit chart TooltipBox and TooltipContent, with normalized anchors and bounds clamping.",
+      "dependencies": [
+        "motion",
+        "react-dom",
+        "d3-scale",
+        "clsx",
+        "tailwind-merge",
+        "tailwindcss"
+      ],
+      "source": "Use the complete source archive for the shared Bklit TooltipBox/TooltipContent modules, utility imports, and Tailwind theme."
     }
   ],
   "sourceArchive": "source.tar.gz",

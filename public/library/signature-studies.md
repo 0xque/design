@@ -36,10 +36,12 @@ spring-physics.ts. Requires React and Motion. No new runtime package.
   differences. Pointer, touch and keyboard inspection. No sample data is
   part of the reusable component.
 
-DataReadout is a standalone reusable popover for chart-local inspection.
-Place it inside a relative-positioned .q-data-readout-host. Pass a normalized
-anchor, title and arbitrary rows with optional colored markers. It measures
-its host and flips/clamps at edges without scaling its content. ChartMorph
-also uses this readout. The reference style is the existing area-chart
-tooltip, not a replacement animation framework. Signature gallery parameters
-open from the bottom control strip rather than a side panel.
+DataReadout uses the same vendored Bklit TooltipBox and TooltipContent as the
+area chart. Place it in a relative .q-data-readout-host with a normalized
+anchor, title, rows and optional extra content. Set anchorViewBox when the
+anchor is in the direct SVG child's viewBox; measured letterboxing is included.
+The native Bklit panel, typography, spring motion and theme tokens are shared.
+ChartMorph uses the same adapter. Use the complete source archive for the
+vendored chart modules, utility imports and Tailwind setup (rather than only
+copying the two adapter files). No new npm packages are required in this repo.
+Signature gallery parameters open from the bottom control strip.
