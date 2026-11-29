@@ -1,6 +1,6 @@
 {
   "name": "querencia-design",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "distribution": "source modules",
   "license": "AGPL-3.0",
   "dependencies": {
@@ -250,7 +250,9 @@
         "interaction-studies.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "DataReadout.tsx",
+        "data-readout.css"
       ],
       "description": "Velocity-based elastic sheet with configurable snap points, keyboard controls and arbitrary content."
     },
@@ -261,7 +263,9 @@
         "interaction-studies.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "DataReadout.tsx",
+        "data-readout.css"
       ],
       "description": "Stable item identity, pointer and keyboard reordering, spring neighbor movement."
     },
@@ -272,7 +276,9 @@
         "interaction-studies.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "DataReadout.tsx",
+        "data-readout.css"
       ],
       "description": "Controlled viewport, caller SVG scene, synchronized overview, panning and zoom."
     },
@@ -283,7 +289,9 @@
         "interaction-studies.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "DataReadout.tsx",
+        "data-readout.css"
       ],
       "description": "Scoped morphing cursor with magnetic, text, grab and resize targets, with native fallback."
     },
@@ -294,7 +302,9 @@
         "interaction-studies.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "DataReadout.tsx",
+        "data-readout.css"
       ],
       "description": "Spring-based bar-to-line geometry with stable data identifiers and accessible values."
     },
@@ -440,6 +450,126 @@
         "spring-physics.ts"
       ],
       "description": "Real edge/center alignment and equal spacing with hysteresis."
+    },
+    {
+      "name": "FluidWorkspaceDocking",
+      "files": [
+        "SignatureStudies.tsx",
+        "SignatureMaterials.tsx",
+        "signature-studies.css",
+        "DataReadout.tsx",
+        "data-readout.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Controlled floating/docked workspace with live layout preview."
+    },
+    {
+      "name": "FocusLens",
+      "files": [
+        "SignatureStudies.tsx",
+        "SignatureMaterials.tsx",
+        "signature-studies.css",
+        "DataReadout.tsx",
+        "data-readout.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Spring-resized rows preserve a fixed viewport and surrounding context."
+    },
+    {
+      "name": "IntelligentConnectors",
+      "files": [
+        "SignatureStudies.tsx",
+        "SignatureMaterials.tsx",
+        "signature-studies.css",
+        "DataReadout.tsx",
+        "data-readout.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Obstacle-aware orthogonal routes, compatible ports, movable nodes and keyboard connection."
+    },
+    {
+      "name": "MomentumHandoff",
+      "files": [
+        "SignatureStudies.tsx",
+        "SignatureMaterials.tsx",
+        "signature-studies.css",
+        "DataReadout.tsx",
+        "data-readout.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Measured release velocity is passed to the continuous expansion spring."
+    },
+    {
+      "name": "InkToGeometry",
+      "files": [
+        "SignatureStudies.tsx",
+        "SignatureMaterials.tsx",
+        "signature-studies.css",
+        "DataReadout.tsx",
+        "data-readout.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Arc-length resampling and least-squares geometric stroke fitting."
+    },
+    {
+      "name": "DynamicReliefLighting",
+      "files": [
+        "SignatureStudies.tsx",
+        "SignatureMaterials.tsx",
+        "signature-studies.css",
+        "DataReadout.tsx",
+        "data-readout.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Real height-field normals, moving light and sampled occlusion shadows."
+    },
+    {
+      "name": "ParticleTypography",
+      "files": [
+        "SignatureStudies.tsx",
+        "SignatureMaterials.tsx",
+        "signature-studies.css",
+        "DataReadout.tsx",
+        "data-readout.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Rasterized glyph particles with fixed rest positions and damped spring recovery."
+    },
+    {
+      "name": "TemporalComparison",
+      "files": [
+        "SignatureStudies.tsx",
+        "SignatureMaterials.tsx",
+        "signature-studies.css",
+        "DataReadout.tsx",
+        "data-readout.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Synchronized two-series chart, shared cursor and anchored data readout."
+    },
+    {
+      "name": "DataReadout",
+      "files": [
+        "DataReadout.tsx",
+        "data-readout.css"
+      ],
+      "description": "Standalone chart-local tooltip with header, colored value rows and edge-clamped placement."
     }
   ],
   "sourceArchive": "source.tar.gz",
@@ -458,6 +588,7 @@
       "id": "motion",
       "label": "Motion",
       "specimens": [
+        "momentum-handoff",
         "cross-surface-handoff",
         "directional-navigation",
         "morph",
@@ -475,6 +606,8 @@
       "id": "input",
       "label": "Input",
       "specimens": [
+        "ink-to-geometry",
+        "intelligent-connectors",
         "intelligent-snapping",
         "collective-drag",
         "elastic-range-slider",
@@ -495,6 +628,8 @@
       "id": "spatial-ui",
       "label": "Spatial UI",
       "specimens": [
+        "focus-lens",
+        "workspace-docking",
         "contextual-toolbar",
         "spatial-minimap",
         "elastic-drawer",
@@ -513,6 +648,7 @@
       "id": "typography",
       "label": "Typography",
       "specimens": [
+        "particle-typography",
         "kinetic-text-reflow",
         "variable-typography",
         "wordmark",
@@ -526,6 +662,7 @@
       "id": "data",
       "label": "Data",
       "specimens": [
+        "temporal-comparison",
         "linked-data-brushing",
         "semantic-zoom",
         "zoomable-timeline",
@@ -545,6 +682,7 @@
       "id": "materials",
       "label": "Materials",
       "specimens": [
+        "dynamic-relief-lighting",
         "dither-dissolve",
         "elastic-contour-surface",
         "reactive-field"

@@ -66,3 +66,11 @@ Eight additional interactive React components are exported from PhysicalStudies.
 They use controlled data, pointer capture, stable identities, shared-layout motion,
 a damped wave simulation and a deterministic pixel mask. See
 public/library/physical-studies.md and scripts/physical-studies-test.mjs.
+
+## Signature interactions
+
+Eight additional studies demonstrate workspace docking, focus lens,
+obstacle-aware connectors, velocity handoff, ink fitting, relief lighting,
+particle typography and temporal comparison. The shared DataReadout popover
+keeps chart inspection compact and attached to the data. See
+public/library/signature-studies.md and scripts/signature-studies-test.mjs.

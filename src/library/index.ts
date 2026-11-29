@@ -21,3 +21,6 @@ export * from "./PhysicsMotion";
 export * from "./InteractionStudies";
 export * from "./AdvancedInteractions";
 export * from "./PhysicalStudies";
+export * from "./DataReadout";
+export * from "./SignatureStudies";
+export * from "./SignatureMaterials";
