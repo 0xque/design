@@ -8,7 +8,7 @@ try{
  page.on("pageerror",e=>errors.push(e.message));
  const base=process.env.TEST_URL||"http://127.0.0.1:18736/";
  await page.goto(base,{waitUntil:"networkidle"});
- assert.equal(await page.title(),"Design — Querencia");
+ assert.equal(await page.title(),"querencia");
  const stage=page.locator(".q-morph");
  const explore=stage.getByRole("button",{name:"Explore timeline"});
  await explore.click();await page.waitForTimeout(600);

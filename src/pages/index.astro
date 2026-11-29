@@ -23,7 +23,7 @@ import {ThemeMorphIcon} from "../library/ThemeMorphIcon";
 import {SpatialTooltipDemo,VanishInputDemo} from "../design/ReferenceGallery";
 const canonical = new URL("/", Astro.site);
 const shareImage = new URL("/share/querencia-design-v1.png", canonical);
-const shareTitle = "Querencia Design";
+const shareTitle = "querencia";
 const shareDescription = "A component library for interfaces you can play with. Explore motion, interaction, typography, and data studies with source code.";
 const shareImageAlt = "Design. Interfaces you can play with. The Querencia Offset mark shown in three positions on a drafting grid.";
 const disciplines=[["selected","Selected"],["motion","Motion"],["input","Input"],["spatial-ui","Spatial UI"],["typography","Typography"],["data","Data"],["materials","Materials"]];
@@ -44,7 +44,7 @@ const selectedStudies=[{"id":"fluid-reorder-grid","name":"Fluid reorder grid","d
   } catch {}
 </script>
 <link rel="icon" href="/library-icon.svg"/>
-<title>Design — Querencia</title>
+<title>{shareTitle}</title>
 <meta name="description" content={shareDescription}/>
 <link rel="canonical" href={canonical}/>
 <meta property="og:type" content="website"/>
