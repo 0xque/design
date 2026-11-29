@@ -1,6 +1,6 @@
 {
   "name": "querencia-design",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "distribution": "source modules",
   "license": "AGPL-3.0",
   "dependencies": {
@@ -700,7 +700,7 @@
         "data-readout.css",
         "chart-theme.css"
       ],
-      "description": "Adapter using the original Bklit chart TooltipBox and TooltipContent, with normalized anchors and bounds clamping.",
+      "description": "Adapter using native Bklit TooltipBox and TooltipContent, normalized anchors, edge clamping and optional compact density.",
       "dependencies": [
         "motion",
         "react-dom",

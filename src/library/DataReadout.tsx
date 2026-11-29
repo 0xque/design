@@ -14,6 +14,8 @@ export type DataReadoutProps = {
   anchor: { x: number; y: number };
   /** Anchor refers to the direct SVG child's viewBox, including letterboxing. */
   anchorViewBox?: boolean;
+  /** Compact density keeps a small plot readable without scaling text. */
+  size?: "default" | "compact";
   children?: ReactNode;
   className?: string;
   style?: CSSProperties;
@@ -25,7 +27,7 @@ const empty: Geometry = { width: 0, height: 0, x: 0, y: 0, plotWidth: 0, plotHei
 /** Standalone adapter for the same Bklit TooltipBox and TooltipContent used by AreaChart.
  * The relative host owns the portal; coordinates are measured in its CSS pixels.
  */
-export function DataReadout({ title, rows, anchor, anchorViewBox = false, children, className = "", style }: DataReadoutProps) {
+export function DataReadout({ title, rows, anchor, anchorViewBox = false, size = "default", children, className = "", style }: DataReadoutProps) {
   const marker = useRef<HTMLSpanElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const [geometry, setGeometry] = useState<Geometry>(empty);
@@ -60,7 +62,8 @@ export function DataReadout({ title, rows, anchor, anchorViewBox = false, childr
     <span ref={marker} hidden aria-hidden="true"/>
     <TooltipBox
       role="tooltip"
-      className={"q-data-readout " + className}
+      className={"q-data-readout" + (size === "compact" ? " q-data-readout--compact " : " ") + className}
+      offset={size === "compact" ? 9 : 16}
       visible={geometry.width > 0 && geometry.height > 0}
       containerRef={host}
       containerWidth={geometry.width}
