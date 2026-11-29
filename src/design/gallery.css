@@ -5,10 +5,6 @@ body.gallery-page{background:var(--color-surface-canvas);color:var(--color-text-
 .gallery-header-actions{display:flex;gap:6px;align-items:center}.gallery-header-actions a,.gallery-caption a,.gallery-icon-button,.gallery-settings summary{display:grid;place-items:center;width:30px;height:30px;color:var(--color-text-tertiary);background:none;border:0;border-radius:6px;cursor:pointer;text-decoration:none;transition:background 150ms,color 150ms}
 .gallery-header-actions a:hover,.gallery-caption a:hover,.gallery-icon-button:hover,.gallery-settings summary:hover{background:var(--color-control-hover);color:var(--color-text-primary)}
 .gallery-page :is(a,button,summary,input):focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
-.gallery-header-actions .gallery-github{display:flex;gap:6px;align-items:center;justify-content:center;width:auto;padding:0 8px;font-size:12px;font-weight:550;white-space:nowrap;border:1px solid #66666d;background:#242427;color:#e4e4e7}
-.gallery-header-actions .gallery-github:hover{background:#343438;color:#fff}
-[data-gallery-theme=light] .gallery-header-actions .gallery-github{border-color:#767681;background:#e4e5e9;color:#19191d}
-[data-gallery-theme=light] .gallery-header-actions .gallery-github:hover{background:#d4d6dd;color:#111114}
 .gallery{max-width:1200px;margin:auto;padding:0 24px 64px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:30px 18px}
 .gallery-tile{min-width:0;margin:0}.gallery-wide{grid-column:1/-1}.gallery-group,.gallery-chart-grid,.gallery-group>astro-island{display:contents}
 .gallery-stage{position:relative;min-height:272px;background:var(--gallery-stage);border:1px solid var(--gallery-border);border-radius:10px;display:grid;align-items:center;min-width:0;overflow:clip}
@@ -82,8 +78,9 @@ html:has(body.gallery-page){scroll-padding-top:0;scroll-behavior:auto}
 .gallery-header-actions .gallery-theme-toggle{position:relative;width:36px;height:30px}
 .gallery-theme-toggle::before{content:"";position:absolute;inset:-7px -4px}
 @media(max-width:740px){.gallery-header-actions .gallery-theme-toggle{width:44px}}
-.gallery-theme-toggle[hidden],.gallery-theme-moon,[data-gallery-theme=light] .gallery-theme-sun{display:none}
-[data-gallery-theme=light] .gallery-theme-moon{display:block}
+.gallery-theme-toggle[hidden]{display:none}
+.gallery-header-actions .gallery-github{color:var(--color-text-secondary)}
+.gallery-header-actions .gallery-github:hover{color:var(--color-text-primary)}
 @media(prefers-reduced-motion:reduce){.gallery-theme-toggle{transition:none}}
 
 html.gallery-theme-reveal::view-transition-old(root),
@@ -100,3 +97,11 @@ html.gallery-theme-reveal::view-transition-new(root) {
   from { clip-path: circle(0 at var(--gallery-reveal-origin)); }
   to { clip-path: circle(var(--gallery-reveal-radius) at var(--gallery-reveal-origin)); }
 }
+
+/* Keep the activated glyph above the circular page reveal, without a
+   crossfade or duplicate icon. The new transition image is live. */
+html.gallery-theme-reveal .gallery-theme-origin{view-transition-name:gallery-theme-glyph}
+html.gallery-theme-reveal::view-transition-group(gallery-theme-glyph){animation:none;z-index:2}
+html.gallery-theme-reveal::view-transition-image-pair(gallery-theme-glyph){isolation:auto}
+html.gallery-theme-reveal::view-transition-old(gallery-theme-glyph){display:none;animation:none}
+html.gallery-theme-reveal::view-transition-new(gallery-theme-glyph){animation:none;mix-blend-mode:normal}

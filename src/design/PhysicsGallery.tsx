@@ -1,5 +1,6 @@
 "use client";
-import {useGalleryColor,useGalleryTheme} from "./useGalleryTheme";
+import {ThemeMorphIcon} from "../library/ThemeMorphIcon";
+import {useGalleryColor} from "./useGalleryTheme";
 import {useState} from "react";
 import type {ReactNode} from "react";
 import {InterruptibleCard,MorphToolbar,ProximityDock,ReactiveField,SpringPlayground,DEFAULT_SPRING,SPRING_PRESETS,type SpringConfig,type ToolbarMode} from "../library/PhysicsMotion";
@@ -49,8 +50,8 @@ const dockGlyphs={
 const dockItems:[keyof typeof dockGlyphs,string][]=[["home","Home"],["craft","Craft"],["writing","Writing"],["photo","Photography"],["bird","Social"],["repo","GitHub"],["mail","Email"],["sun","Toggle theme"],["speaker","Toggle sound"]];
 
 export function ProximityDockDemo(){
- const [radius,setRadius]=useState(106),[magnification,setMagnification]=useState(1.8),[selected,setSelected]=useState<string>(),[sound,setSound]=useState(false),theme=useGalleryTheme();
- const dock=dockItems.map(([id,label])=>({id,label,separatorBefore:id==="bird"||id==="sun",icon:<svg viewBox="0 0 24 24" aria-hidden="true">{dockGlyphs[id==="sun"&&theme==="dark"?"moon":id==="speaker"&&!sound?"mute":id]}</svg> }));
+ const [radius,setRadius]=useState(106),[magnification,setMagnification]=useState(1.8),[selected,setSelected]=useState<string>(),[sound,setSound]=useState(false);
+ const dock=dockItems.map(([id,label])=>({id,label,separatorBefore:id==="bird"||id==="sun",icon:id==="sun"?<ThemeMorphIcon/>:<svg viewBox="0 0 24 24" aria-hidden="true">{dockGlyphs[id==="speaker"&&!sound?"mute":id]}</svg> }));
  const select=(id:string)=>{setSelected(id);if(id==="sun")document.querySelector<HTMLButtonElement>(".gallery-theme-toggle")?.click();if(id==="speaker")setSound(v=>!v);if(sound&&id!=="speaker"){try{const ctx=new AudioContext(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=650;gain.gain.setValueAtTime(.025,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.07);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.075);osc.onended=()=>{void ctx.close()}}catch{}}};
  return <><GallerySettings><div className="physics-options"><Knob label="Radius" min={40} max={180} value={radius} suffix=" px" onChange={setRadius}/><Knob label="Magnification" min={1} max={2.2} step={.1} value={magnification} suffix="×" onChange={setMagnification}/><button className="physics-small-button" type="button" onClick={()=>{setRadius(106);setMagnification(1.8);setSelected(undefined)}}>Reset</button></div></GallerySettings><Stage className="physics-dock-specimen" footer={<><span>Proximity</span><span className="physics-footer-spacer"/><span>{radius} px radius</span></>}><ProximityDock items={dock} selected={selected} onSelect={select} radius={radius} magnification={magnification}/></Stage></>
 }

@@ -1,0 +1,11 @@
+/* A single interpolated progress channel; reversing the theme retargets
+   from the current value. The mild overshoot is sampled into an easing curve. */
+@property --q-theme-phase{syntax:"<number>";inherits:true;initial-value:0}
+.q-theme-morph{--q-theme-phase:0;display:block;flex:none;overflow:visible;transition:--q-theme-phase 540ms linear(0,.035 5%,.16 12%,.41 21%,.7 32%,.92 44%,1.045 57%,1.065 66%,1.033 77%,1.006 91%,1);--q-phase:clamp(-.08,var(--q-theme-phase),1.08)}
+.q-theme-morph[data-theme-morph=dark],:is([data-gallery-theme=dark],[data-theme=dark]) .q-theme-morph[data-theme-morph=auto]{--q-theme-phase:1}
+.q-theme-morph[data-theme-morph=light],:is([data-gallery-theme=light],[data-theme=light]) .q-theme-morph[data-theme-morph=auto]{--q-theme-phase:0}
+.q-theme-body{transform-box:view-box;transform-origin:12px 12px;transform:rotate(calc(-12deg * var(--q-phase))) scale(calc(1 + 1.05 * max(0, -1 * var(--q-phase), var(--q-phase) - 1)))}
+.q-theme-disc{r:calc(5.3px + 3.25px * var(--q-phase))}
+.q-theme-cut{cx:calc(25px - 7.7px * var(--q-phase));cy:calc(-1px + 7.3px * var(--q-phase))}
+.q-theme-rays{transform-box:view-box;transform-origin:12px 12px;transform:rotate(calc(25deg * var(--q-phase))) scale(calc(1 - .64 * clamp(0,var(--q-phase),1)));opacity:clamp(0,calc(1 - 1.8 * var(--q-phase)),1)}
+@media(prefers-reduced-motion:reduce){.q-theme-morph{transition:none}}
