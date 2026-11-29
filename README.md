@@ -30,3 +30,12 @@ The gallery includes six featured Orchard specimens and a full native Svelte cat
 ## Brand-neutral motion components
 
 The main gallery uses seven native React specimens rather than the upstream Orchard iframe demos. LiquidMenu, ActivityIsland, RollingNumber, SpotlightSearch, NotificationStack, SpringTabs and StaggeredText are independent implementations of interaction patterns, not copies of Orchard's application screens. They use caller-supplied content, callbacks and local CSS variables. Source and copyable styles are in src/library/MotionPatterns.tsx and motion-patterns.css; the gallery-only fixtures are in src/design/NeutralMotionGallery.tsx. The original Orchard catalogue remains separately available for provenance. See public/library/motion-patterns.md for usage.
+
+## Physics motion studies and disciplines
+
+The gallery is grouped into Motion, Input, Spatial UI, Typography, Data and Materials.
+Five additional brand-neutral components are exported from src/library/PhysicsMotion.tsx,
+with shared CSS and an analytical spring solver. See public/library/physics-motion.md.
+The numerical tests cover the damping regimes, time-step composition and retargeting.
+Run node --experimental-strip-types scripts/physics-test.mjs and serve the built site
+before running scripts/physics-gallery-test.cjs (BASE_URL, PLAYWRIGHT_MODULE, CHROMIUM_PATH).

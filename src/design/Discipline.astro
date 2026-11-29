@@ -1,0 +1,7 @@
+---
+const {id,name}=Astro.props as {id:string;name:string};
+---
+<section id={id} class="gallery-discipline" aria-labelledby={id+"-label"}>
+ <header class="discipline-heading"><h2 id={id+"-label"}>{name}</h2><span aria-hidden="true" class="discipline-count"></span></header>
+ <div class="discipline-grid"><slot/></div>
+</section>

@@ -1,6 +1,6 @@
 {
   "name": "querencia-design",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "distribution": "source modules",
   "license": "AGPL-3.0",
   "dependencies": {
@@ -203,6 +203,51 @@
         "motion-patterns.css"
       ],
       "description": "Replayable per-letter wave with caller text, travel and stagger."
+    },
+    {
+      "name": "InterruptibleCard",
+      "files": [
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "A single shared surface with spring-driven thumbnail, title and geometry; retarget without losing velocity."
+    },
+    {
+      "name": "MorphToolbar",
+      "files": [
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Compact, toolbar and panel layouts with continuous spring geometry and caller-owned tool icons."
+    },
+    {
+      "name": "ProximityDock",
+      "files": [
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Distance-based magnification, spring sizes, custom items, keyboard navigation and selection."
+    },
+    {
+      "name": "ReactiveField",
+      "files": [
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Responsive Canvas particle field with attraction/repulsion, configurable spacing and on-demand spring simulation."
+    },
+    {
+      "name": "SpringPlayground",
+      "files": [
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Analytical spring curve, synchronized moving object, replay and time scrub; arbitrary spring configuration."
     }
   ],
   "caseStudy": "/examples/parallax/",
@@ -217,5 +262,86 @@
     "revision": "57787ae019484f48281d6ae844c9608f6782d6bb",
     "url": "/orchard/",
     "notes": "Native source reference is separate from the independently implemented brand-neutral React patterns."
-  }
+  },
+  "disciplines": [
+    {
+      "id": "motion",
+      "label": "Motion",
+      "specimens": [
+        "morph",
+        "interruptible-card",
+        "morph-toolbar",
+        "spring-playground",
+        "spring-marker",
+        "layers"
+      ],
+      "groupedSpecimens": [
+        "Wave divider"
+      ]
+    },
+    {
+      "id": "input",
+      "label": "Input",
+      "specimens": [
+        "proximity-dock",
+        "spotlight-search",
+        "reading-ruler",
+        "spring-tabs"
+      ],
+      "groupedSpecimens": [
+        "Buttons",
+        "Fields",
+        "Selection & status"
+      ]
+    },
+    {
+      "id": "spatial-ui",
+      "label": "Spatial UI",
+      "specimens": [
+        "liquid-menu",
+        "activity-island",
+        "notification-stack",
+        "file-disclosure"
+      ],
+      "groupedSpecimens": [
+        "Surfaces",
+        "Loading & empty",
+        "Navigation & icons"
+      ]
+    },
+    {
+      "id": "typography",
+      "label": "Typography",
+      "specimens": [
+        "wordmark",
+        "marquee",
+        "rolling-number",
+        "staggered-text"
+      ],
+      "groupedSpecimens": []
+    },
+    {
+      "id": "data",
+      "label": "Data",
+      "specimens": [],
+      "groupedSpecimens": [
+        "Area chart",
+        "Bar chart",
+        "Donut chart",
+        "Heatmap",
+        "Filters & date range",
+        "Sortable table",
+        "Breakdown"
+      ]
+    },
+    {
+      "id": "materials",
+      "label": "Materials",
+      "specimens": [
+        "foil-wordmark",
+        "reactive-field"
+      ],
+      "groupedSpecimens": []
+    }
+  ]
 }

@@ -10,7 +10,7 @@ body.gallery-page{background:#09090b;color:#f4f4f5;margin:0}
 .gallery-stage{position:relative;min-height:272px;background:var(--gallery-stage);border:1px solid var(--gallery-border);border-radius:10px;display:grid;align-items:center;min-width:0;overflow:clip}
 .gallery-motion{min-height:380px;height:auto;display:grid;align-items:center}
 .gallery-motion>astro-island{display:grid;align-items:center;min-width:0}
-.gallery-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 1px 0}.gallery-caption h2{margin:0;font-size:12px;font-weight:500;color:#b0b0ba;letter-spacing:-.012em}.gallery-caption-actions{display:flex;align-items:center;gap:2px}.gallery-caption a,.gallery-icon-button{width:26px;height:26px;font-size:17px}
+.gallery-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 1px 0}.gallery-caption h3{margin:0;font-size:12px;font-weight:500;color:#b0b0ba;letter-spacing:-.012em}.gallery-caption-actions{display:flex;align-items:center;gap:2px}.gallery-caption a,.gallery-icon-button{width:26px;height:26px;font-size:17px}
 .gallery-sample{padding:34px 28px;min-width:0;width:100%;display:grid;gap:12px}.gallery-sample figure{margin:0;min-width:0}
 .gallery-sample .lab-inline{justify-content:flex-start}
 .gallery-sample .lab-form{max-width:330px;width:100%;margin:auto}
@@ -48,3 +48,22 @@ body.gallery-page{background:#09090b;color:#f4f4f5;margin:0}
 .gallery-stage:has(.repro-marker-stage) :is(button,input):focus-visible{outline-color:#926516}
 .gallery-stage:has(.repro-reader) :is(button,input,summary):focus-visible{outline-color:#926516}
 
+
+/* Six disciplines; the original grid and specimen interaction surfaces remain unchanged. */
+.gallery{display:block;padding-top:8px}
+.discipline-nav{position:sticky;top:0;z-index:40;background:#09090b;border-bottom:1px solid #ffffff10}
+.discipline-nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:27px;overflow-x:auto;scrollbar-width:none}
+.discipline-nav-inner::-webkit-scrollbar{display:none}
+.discipline-nav a{flex:none;position:relative;display:block;padding:13px 0 14px;font-size:12px;font-weight:500;white-space:nowrap;color:#8d8d96;text-decoration:none;transition:color .15s}
+.discipline-nav a:hover,.discipline-nav a[aria-current="location"]{color:#f4f4f5}
+.discipline-nav a[aria-current="location"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#e9e9ec}
+.gallery-discipline{scroll-margin-top:60px;padding:28px 0 10px;min-width:0}
+.discipline-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px;gap:12px}
+.discipline-heading h2{font-size:14px;font-weight:550;letter-spacing:-.025em;color:#e7e7e9;margin:0}
+.discipline-count{font:10px/1.4 ui-monospace,monospace;color:#898991;font-variant-numeric:tabular-nums}
+.discipline-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:30px 18px}
+.gallery-discipline+.gallery-discipline{margin-top:16px;border-top:1px solid #ffffff0d}
+@media(max-width:740px){.discipline-nav-inner{padding-inline:14px;gap:20px}.discipline-nav a{font-size:11px;padding-block:12px}.gallery-discipline{padding-top:22px;scroll-margin-top:50px}.discipline-grid{grid-template-columns:1fr;gap:22px}.gallery-discipline+.gallery-discipline{margin-top:8px}.discipline-heading{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.discipline-nav a{transition:none}}
+html:has(body.gallery-page){scroll-padding-top:0;scroll-behavior:auto}
+@media(prefers-reduced-motion:reduce){html:has(body.gallery-page){scroll-behavior:auto}}
