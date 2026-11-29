@@ -1,0 +1,70 @@
+import assert from "node:assert/strict";
+import {createRequire} from "node:module";
+const require=createRequire(import.meta.url);
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]});
+try{
+ const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];
+ page.on("pageerror",e=>errors.push(e.message));
+ const base=process.env.TEST_URL||"http://127.0.0.1:18755/";
+ const load=async()=>page.goto(base,{waitUntil:"networkidle"});
+ const ready=async id=>{const tile=page.locator("#"+id);await tile.scrollIntoViewIfNeeded();await page.waitForFunction(id=>!document.querySelector("#"+id+" astro-island[ssr]"),id);return tile};
+ const wait=ms=>page.waitForTimeout(ms);
+ await load();
+ const drawer=await ready("elastic-drawer"),root=drawer.locator(".is-drawer"),handle=drawer.getByRole("slider",{name:"Drawer position"});
+ await drawer.getByRole("button",{name:"Half",exact:true}).click();await wait(1100);assert.ok(Math.abs(Number(await root.getAttribute("data-position"))-.5)<.01);
+ await handle.press("End");await wait(1100);assert.equal(await root.getAttribute("data-snap"),"1");
+ await drawer.getByRole("switch",{name:"Show favorites"}).click();assert.equal(await drawer.getByRole("switch",{name:"Show favorites"}).getAttribute("aria-checked"),"true");
+ await drawer.screenshot({path:"/tmp/design-elastic-drawer.png"});
+ await drawer.getByRole("button",{name:"Done",exact:true}).click();await wait(1100);assert.equal(await root.getAttribute("data-snap"),"0");
+ const h=await handle.boundingBox(),b=await root.boundingBox();assert.ok(h&&b&&h.height>10);
+ await page.mouse.move(h.x+h.width/2,h.y+h.height/2);await page.mouse.down();await page.mouse.move(h.x+h.width/2,h.y+h.height/2-(b.height-h.height-38)*.52,{steps:14});await wait(180);await page.mouse.up();await wait(1100);
+ assert.equal(await root.getAttribute("data-snap"),"0.5");
+ // Interrupt an active transition from its actual position.
+ const continuity=await drawer.evaluate(async el=>{const root=el.querySelector(".is-drawer"),p=()=>Number(root.dataset.position);const b=name=>[...el.querySelectorAll(".study-choices button")].find(x=>x.textContent===name);b("Expanded").click();for(let i=0;i<30&&p()<.62;i++)await new Promise(requestAnimationFrame);const before=p();b("Collapsed").click();return {before,after:p()}});
+ assert.ok(continuity.before>.5&&continuity.before<1);assert.equal(continuity.before,continuity.after);
+ console.log("PASS drawer controlled snap, drag, keyboard, options, interruption");
+ const grid=await ready("fluid-reorder-grid"),gridRoot=grid.locator(".is-reorder-grid");
+ const first=grid.getByRole("button",{name:"Image",exact:true}),last=grid.getByRole("button",{name:"Settings",exact:true});
+ await wait(300);const f=await first.boundingBox(),l=await last.boundingBox();
+ await page.mouse.move(f.x+f.width/2,f.y+f.height/2);await page.mouse.down();await page.mouse.move(l.x+l.width/2,l.y+l.height/2,{steps:18});await wait(280);await grid.screenshot({path:"/tmp/design-fluid-grid.png"});await page.mouse.up();await wait(550);
+ let order=(await gridRoot.getAttribute("data-order")).split(",");assert.equal(order.length,9);assert.equal(new Set(order).size,9);assert.equal(order.at(-1),"image");
+ await first.press("Home");await wait(300);assert.equal((await gridRoot.getAttribute("data-order")).split(",")[0],"image");
+ await first.press("ArrowRight");await wait(300);assert.equal((await gridRoot.getAttribute("data-order")).split(",")[1],"image");
+ await grid.getByRole("button",{name:"Reset",exact:true}).click();assert.equal((await gridRoot.getAttribute("data-order")).split(",")[0],"image");
+ console.log("PASS grid pointer reorder, stable identity, keyboard, reset");
+ const map=await ready("spatial-minimap"),world=map.locator(".is-map");
+ const verifyMap=async()=>{const view=(await map.locator(".is-map-main svg").getAttribute("viewBox")).split(" ").map(Number),r=await map.locator(".is-map-viewport").evaluate(el=>["x","y","width","height"].map(k=>Number(el.getAttribute(k))));r.forEach((n,i)=>assert.ok(Math.abs(n-view[i])<.00001))};
+ await verifyMap();const beforeX=Number(await world.getAttribute("data-x"));
+ const mini=map.locator(".is-map-overview svg"),mp=await mini.evaluate(el=>{const p=new DOMPoint(870,550).matrixTransform(el.getScreenCTM());return {x:p.x,y:p.y}});
+ await page.mouse.move(mp.x,mp.y);await page.mouse.down();await page.mouse.up();await wait(150);assert.ok(Number(await world.getAttribute("data-x"))>beforeX+80);await verifyMap();
+ await map.getByRole("button",{name:"Zoom in",exact:true}).click();assert.equal(Number(await world.getAttribute("data-zoom")),1.2);await verifyMap();
+ const main=map.locator(".is-map-main svg");const bb=await main.boundingBox(),old=Number(await world.getAttribute("data-x"));
+ await page.mouse.move(bb.x+bb.width*.45,bb.y+bb.height*.4);await page.mouse.down();await page.mouse.move(bb.x+bb.width*.7,bb.y+bb.height*.4,{steps:10});await page.mouse.up();assert.ok(Number(await world.getAttribute("data-x"))<old);await verifyMap();await map.screenshot({path:"/tmp/design-spatial-minimap.png"});
+ console.log("PASS canvas pan, minimap seek, zoom, exact viewport synchronization");
+ const cursor=await ready("adaptive-cursor"),cursorRoot=cursor.locator(".is-cursor");
+ for(const [selector,mode] of [[".study-magnetic","magnetic"],[".study-text-field","text"],[".study-knob","grab"],[".study-resize-handle","resize"]]){
+  await cursor.locator(selector).hover();await wait(300);assert.equal(await cursorRoot.getAttribute("data-mode"),mode);assert.equal(await cursorRoot.getAttribute("data-active"),"true");
+ }
+ await cursor.screenshot({path:"/tmp/design-adaptive-cursor.png"});await cursor.getByRole("button",{name:"Continue",exact:true}).click();assert.equal(await cursor.getByRole("button",{name:"Continue ✓",exact:true}).getAttribute("aria-pressed"),"true");
+ await cursor.getByRole("textbox",{name:"Sample text"}).fill("Edited");assert.equal(await cursor.getByRole("textbox",{name:"Sample text"}).inputValue(),"Edited");
+ const knob=cursor.getByRole("slider",{name:"Dial value"}),kb=await knob.boundingBox();await page.mouse.move(kb.x+kb.width/2,kb.y+kb.height/2);await page.mouse.down();await page.mouse.move(kb.x+kb.width/2,kb.y+kb.height/2-18,{steps:8});await page.mouse.up();assert.ok(Number(await knob.getAttribute("aria-valuenow"))>42);
+ await cursor.getByRole("slider",{name:"Object width"}).press("ArrowRight");assert.equal(await cursor.getByRole("slider",{name:"Object width"}).getAttribute("aria-valuenow"),"137");
+ await page.mouse.move(2,2);assert.equal(await cursorRoot.getAttribute("data-active"),"false");
+ console.log("PASS cursor states, native button and text, dial, resize");
+ const chart=await ready("chart-morphing"),chartRoot=chart.locator(".is-chart");
+ const values=()=>chart.locator("[data-datum]").evaluateAll(els=>els.map(e=>[e.dataset.datum,e.dataset.value]));
+ const initial=await values(),bars=await chart.locator(".is-chart-mark").evaluateAll(els=>els.map(e=>Number(e.getAttribute("height"))));
+ await chart.getByRole("button",{name:"Line",exact:true}).click();await wait(850);
+ assert.equal(await chartRoot.getAttribute("data-mode"),"line");assert.deepEqual(await values(),initial);
+ const dots=await chart.locator(".is-chart-mark").evaluateAll(els=>els.map(e=>Number(e.getAttribute("height"))));assert.ok(dots.every(n=>Math.abs(n-5.5)<.01));assert.ok(bars.every(n=>n>5.5));
+ await chart.screenshot({path:"/tmp/design-chart-morph.png"});await chart.getByRole("button",{name:"Bar",exact:true}).click();await wait(70);await chart.getByRole("button",{name:"Line",exact:true}).click();await wait(850);assert.deepEqual(await values(),initial);
+ console.log("PASS chart bar-to-point geometry, rapid retarget, same data");
+ for(const width of [390,320]){await page.setViewportSize({width,height:844});await load();for(const id of ["elastic-drawer","fluid-reorder-grid","spatial-minimap","adaptive-cursor","chart-morphing"]){const tile=await ready(id);assert.ok(await tile.evaluate(el=>el.scrollWidth<=el.clientWidth+2),id+" overflow at "+width);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)}}
+ await page.emulateMedia({reducedMotion:"reduce"});await load();
+ const rmDrawer=await ready("elastic-drawer");await rmDrawer.getByRole("button",{name:"Expanded",exact:true}).click();await wait(100);assert.equal(Number(await rmDrawer.locator(".is-drawer").getAttribute("data-position")),1);
+ const rmCursor=await ready("adaptive-cursor");await rmCursor.locator(".study-magnetic").hover();assert.equal(await rmCursor.locator(".is-cursor").getAttribute("data-active"),"false");
+ const rmChart=await ready("chart-morphing");await rmChart.getByRole("button",{name:"Line",exact:true}).click();await wait(100);assert.equal(Number(await rmChart.locator(".is-chart").getAttribute("data-progress")),1);
+ assert.deepEqual(errors,[]);
+ console.log("PASS 320/390px, reduced motion, no uncaught browser errors");
+}finally{await browser.close()}

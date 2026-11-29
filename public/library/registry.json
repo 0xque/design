@@ -1,6 +1,6 @@
 {
   "name": "querencia-design",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "distribution": "source modules",
   "license": "AGPL-3.0",
   "dependencies": {
@@ -240,6 +240,61 @@
         "spring-physics.ts"
       ],
       "description": "Analytical spring curve, synchronized moving object, replay and time scrub; arbitrary spring configuration."
+    },
+    {
+      "name": "ElasticDrawer",
+      "files": [
+        "InteractionStudies.tsx",
+        "interaction-studies.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Velocity-based elastic sheet with configurable snap points, keyboard controls and arbitrary content."
+    },
+    {
+      "name": "FluidReorderGrid",
+      "files": [
+        "InteractionStudies.tsx",
+        "interaction-studies.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Stable item identity, pointer and keyboard reordering, spring neighbor movement."
+    },
+    {
+      "name": "SpatialMinimap",
+      "files": [
+        "InteractionStudies.tsx",
+        "interaction-studies.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Controlled viewport, caller SVG scene, synchronized overview, panning and zoom."
+    },
+    {
+      "name": "AdaptiveCursor",
+      "files": [
+        "InteractionStudies.tsx",
+        "interaction-studies.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Scoped morphing cursor with magnetic, text, grab and resize targets, with native fallback."
+    },
+    {
+      "name": "ChartMorph",
+      "files": [
+        "InteractionStudies.tsx",
+        "interaction-studies.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Spring-based bar-to-line geometry with stable data identifiers and accessible values."
     }
   ],
   "sourceArchive": "source.tar.gz",
@@ -273,6 +328,8 @@
       "id": "input",
       "label": "Input",
       "specimens": [
+        "adaptive-cursor",
+        "fluid-reorder-grid",
         "proximity-dock",
         "spotlight-search",
         "reading-ruler",
@@ -288,6 +345,8 @@
       "id": "spatial-ui",
       "label": "Spatial UI",
       "specimens": [
+        "spatial-minimap",
+        "elastic-drawer",
         "liquid-menu",
         "activity-island",
         "notification-stack",
@@ -313,7 +372,9 @@
     {
       "id": "data",
       "label": "Data",
-      "specimens": [],
+      "specimens": [
+        "chart-morphing"
+      ],
       "groupedSpecimens": [
         "Area chart",
         "Bar chart",
