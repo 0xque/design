@@ -12,3 +12,7 @@
 .mp-tabs{display:inline-flex;max-width:100%;padding:3px;gap:3px;background:color-mix(in srgb,var(--mp-ink) 7%,transparent);border:1px solid var(--mp-border);border-radius:calc(var(--mp-radius)*.9)}.mp-tabs button{position:relative;isolation:isolate;border:0;background:none;min-width:0;padding:8px 13px;border-radius:calc(var(--mp-radius)*.7);color:var(--mp-muted);white-space:nowrap}.mp-tabs button[aria-pressed="true"]{color:var(--mp-on-accent);font-weight:600}.mp-tab-indicator{position:absolute;inset:0;background:var(--mp-accent);border-radius:inherit;z-index:-1;box-shadow:0 2px 6px #0002}.mp-tab-label{position:relative}
 .mp-wave-text{display:inline-block;font-size:inherit;font-weight:inherit;letter-spacing:inherit;line-height:1.35;outline-offset:6px;max-width:100%}.mp-wave-letters{display:inline-flex;flex-wrap:wrap;justify-content:center}.mp-wave-letters>span{display:inline-block;white-space:pre}
 @media(prefers-reduced-motion:reduce){.mp *{transition-duration:0s!important;animation-duration:0s!important}.mp-liquid-bridge{display:none}}
+
+/* Centered menu keeps the anchor on the horizontal midpoint without interfering with Motion transforms. */
+.mp-liquid[data-align="center"] .mp-liquid-pop{left:50%;right:auto;translate:-50% 0;transform-origin:top center}
+.mp-liquid[data-align="center"] .mp-liquid-bridge{left:50%;right:auto;translate:-50% 0}

@@ -20,7 +20,7 @@ function Glyph({name,size=16}:{name:"plus"|"search"|"check"|"close"|"chevron"|"a
 }
 
 export type MenuAction={id:string;label:string;description?:string;icon?:ReactNode;disabled?:boolean};
-export type LiquidMenuProps=Styled&{label:string;icon?:ReactNode;items:readonly MenuAction[];onSelect:(id:string)=>void;align?:"start"|"end";disabled?:boolean};
+export type LiquidMenuProps=Styled&{label:string;icon?:ReactNode;items:readonly MenuAction[];onSelect:(id:string)=>void;align?:"start"|"center"|"end";disabled?:boolean};
 /** A spring-open action menu, independent of application navigation or backend. */
 export function LiquidMenu({label,icon,items,onSelect,align="end",disabled,className,style}:LiquidMenuProps){
  const id=useId(),reduce=useReducedMotion(),root=useRef<HTMLDivElement>(null),trigger=useRef<HTMLButtonElement>(null),list=useRef<HTMLDivElement>(null),[open,setOpen]=useState(false),[focusIndex,setFocusIndex]=useState(0);
