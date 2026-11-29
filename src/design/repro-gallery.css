@@ -14,6 +14,7 @@
 }
 .repro-ruler-stage{display:grid;place-items:center;padding:38px;min-height:146px;box-sizing:border-box;width:100%;min-width:0;border-radius:inherit;background:#121316}
 .repro-ruler-stage>.q-reading-ruler{width:min(100%,530px);min-width:0;border-color:transparent;background:transparent;box-shadow:none}
+@media(forced-colors:none){.repro-ruler-stage>.q-reading-ruler{--ruler-mark:#96989e;--ruler-line:#767981}}
 .repro-marker-stage{display:grid;justify-items:center;align-content:center;gap:13px;padding:27px 28px;min-height:230px}
 .repro-marker-track{position:relative;width:min(100%,485px);height:108px}
 .repro-marker-rail{position:absolute;left:16%;right:16%;height:1px;top:54px;background:var(--study-edge)}

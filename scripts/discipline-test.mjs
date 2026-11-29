@@ -10,6 +10,8 @@ try{
  await page.goto(base,{waitUntil:"networkidle"});
  const github=page.getByRole("link",{name:"GitHub",exact:true});
  assert.equal(await github.getAttribute("href"),"https://github.com/0xque/design");
+ const githubColors=await github.evaluate(el=>{const s=getComputedStyle(el);return [s.color,s.backgroundColor,s.borderColor]});
+ assert.deepEqual(githubColors,["rgb(228, 228, 231)","rgb(36, 36, 39)","rgb(102, 102, 109)"]);
  assert.equal(await page.getByRole("link",{name:"Download library source",exact:true}).getAttribute("href"),"/library/source.tar.gz");
  await page.waitForFunction(()=>document.documentElement.classList.contains("lenis"));
  await page.mouse.move(8,150);await page.mouse.wheel(0,380);

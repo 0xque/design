@@ -111,6 +111,8 @@ try{
  assert.equal(await rulerStage.getByRole("button").count(),0);
  assert.equal(await rulerStage.innerText(),"");
  assert.equal(await rulerStage.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(18, 19, 22)");
+ const idleTick=rulerStage.locator(".q-ruler-ticks i:not([data-passed]):not([data-active]):not([data-major])").first();
+ assert.equal(await idleTick.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(150, 152, 158)");
  assert.equal(await page.locator("#foil-wordmark,.q-foil").count(),0);
  const detail=page.locator("#file-disclosure details.q-file-disclosure");await detail.locator("summary").click();assert.equal(await detail.evaluate(e=>e.open),true);await detail.getByText("2 orders",{exact:false}).waitFor();await detail.locator("summary").click();await detail.evaluate(el=>new Promise((resolve,reject)=>{const start=performance.now();function tick(){if(!el.open)resolve(true);else if(performance.now()-start>2000)reject(new Error("Disclosure did not close"));else requestAnimationFrame(tick)}tick()}));assert.equal(await detail.evaluate(e=>e.open),false);
  const marker=page.locator("#spring-marker"), shape=marker.locator(".q-spring-marker path").first();
