@@ -145,13 +145,39 @@ function updateTheme(light: boolean) {
 }
 
 if (toggle) {
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let transition: ViewTransition | undefined;
   updateTheme(root.dataset.galleryTheme === "light");
   toggle.hidden = false;
   toggle.addEventListener("click", () => {
+    if (transition) return;
     const light = root.dataset.galleryTheme !== "light";
-    updateTheme(light);
-    try { localStorage.setItem("design-theme", light ? "light" : "dark"); } catch {}
-    window.dispatchEvent(new Event("gallery-theme-change"));
+    const applyTheme = () => {
+      updateTheme(light);
+      try { localStorage.setItem("design-theme", light ? "light" : "dark"); } catch {}
+      window.dispatchEvent(new Event("gallery-theme-change"));
+    };
+
+    if (!document.startViewTransition || reduceMotion.matches) {
+      applyTheme();
+      return;
+    }
+
+    const { left, top, width, height } = toggle.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.style.setProperty("--gallery-reveal-origin", `${x}px ${y}px`);
+    root.style.setProperty("--gallery-reveal-radius", `${Math.ceil(radius)}px`);
+    root.classList.add("gallery-theme-reveal");
+    transition = document.startViewTransition(applyTheme);
+    const cleanup = () => {
+      transition = undefined;
+      root.classList.remove("gallery-theme-reveal");
+      root.style.removeProperty("--gallery-reveal-origin");
+      root.style.removeProperty("--gallery-reveal-radius");
+    };
+    void transition.finished.then(cleanup, cleanup);
   });
 }
 

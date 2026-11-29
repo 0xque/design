@@ -85,3 +85,18 @@ html:has(body.gallery-page){scroll-padding-top:0;scroll-behavior:auto}
 .gallery-theme-toggle[hidden],.gallery-theme-moon,[data-gallery-theme=light] .gallery-theme-sun{display:none}
 [data-gallery-theme=light] .gallery-theme-moon{display:block}
 @media(prefers-reduced-motion:reduce){.gallery-theme-toggle{transition:none}}
+
+html.gallery-theme-reveal::view-transition-old(root),
+html.gallery-theme-reveal::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.gallery-theme-reveal::view-transition-new(root) {
+  animation: gallery-theme-reveal 440ms cubic-bezier(.22,.68,.3,1) both;
+}
+
+@keyframes gallery-theme-reveal {
+  from { clip-path: circle(0 at var(--gallery-reveal-origin)); }
+  to { clip-path: circle(var(--gallery-reveal-radius) at var(--gallery-reveal-origin)); }
+}
