@@ -34,7 +34,7 @@ try {
   assert.ok(dark.length >= 65);
   assert.ok(dark.every(color => color === "rgb(17, 17, 20)"));
 
-  const canvases = await page.locator(".gallery-stage canvas").all();
+  const canvases = await page.locator(".gallery-stage canvas:not(.ref-vanish-particles)").all();
   assert.equal(canvases.length, 4);
 
   async function readCanvases(previous = []) {
@@ -123,6 +123,19 @@ try {
   assert.equal(await toggle.getAttribute("aria-pressed"), "false");
   assert.equal(await page.locator("html").getAttribute("data-gallery-theme"), "dark");
   if (screenshots) await page.screenshot({ path: join(screenshots, "mobile-dark.png") });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const before = await toggle.boundingBox();
+  await toggle.click();
+  await page.waitForFunction(() => document.getAnimations().some(animation =>
+    animation.animationName === "gallery-theme-reveal"
+  ));
+  await page.waitForFunction(() => !document.documentElement.classList.contains("gallery-theme-reveal"));
+  assert.equal(await toggle.getAttribute("aria-pressed"), "true");
+  assert.deepEqual(await toggle.boundingBox(), before);
+  await page.reload();
+  assert.equal(await toggle.getAttribute("aria-pressed"), "true");
+  console.log("PASS animated reveal from the existing header button and persisted theme");
+
   assert.deepEqual(errors, []);
   console.log(`PASS global theme for ${dark.length} stages, four raster canvases, transient menus, state, keyboard, storage and mobile`);
 } finally {
