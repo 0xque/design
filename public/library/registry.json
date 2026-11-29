@@ -1,6 +1,6 @@
 {
   "name": "querencia-design",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "distribution": "source modules",
   "license": "AGPL-3.0",
   "dependencies": {
@@ -352,6 +352,94 @@
         "spring-physics.ts"
       ],
       "description": "Controlled timeline, anchored zoom, scrubber and synchronized overview."
+    },
+    {
+      "name": "CollectiveDrag",
+      "files": [
+        "PhysicalStudies.tsx",
+        "physical-studies.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Controlled multi-item selection and spring-driven group drag between lanes."
+    },
+    {
+      "name": "CrossSurfaceHandoff",
+      "files": [
+        "PhysicalStudies.tsx",
+        "physical-studies.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Stable asset geometry morphs between list and grid representations."
+    },
+    {
+      "name": "SemanticZoom",
+      "files": [
+        "PhysicalStudies.tsx",
+        "physical-studies.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Shared-element hierarchy from collections to records to detail."
+    },
+    {
+      "name": "LinkedDataBrushing",
+      "files": [
+        "PhysicalStudies.tsx",
+        "physical-studies.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Real rectangular selection drives category totals, plot highlights, and histogram from one dataset."
+    },
+    {
+      "name": "ElasticContourSurface",
+      "files": [
+        "PhysicalStudies.tsx",
+        "physical-studies.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Pointer-driven fixed-boundary damped wave equation on Canvas."
+    },
+    {
+      "name": "DitherDissolve",
+      "files": [
+        "PhysicalStudies.tsx",
+        "physical-studies.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Deterministic ordered Bayer mask applied to arbitrary React content."
+    },
+    {
+      "name": "KineticTextReflow",
+      "files": [
+        "PhysicalStudies.tsx",
+        "physical-studies.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Measured browser word wrapping with shared-layout transitions and resizable surface."
+    },
+    {
+      "name": "IntelligentSnapping",
+      "files": [
+        "PhysicalStudies.tsx",
+        "physical-studies.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Real edge/center alignment and equal spacing with hysteresis."
     }
   ],
   "sourceArchive": "source.tar.gz",
@@ -370,6 +458,7 @@
       "id": "motion",
       "label": "Motion",
       "specimens": [
+        "cross-surface-handoff",
         "directional-navigation",
         "morph",
         "interruptible-card",
@@ -386,6 +475,8 @@
       "id": "input",
       "label": "Input",
       "specimens": [
+        "intelligent-snapping",
+        "collective-drag",
         "elastic-range-slider",
         "adaptive-cursor",
         "fluid-reorder-grid",
@@ -422,6 +513,7 @@
       "id": "typography",
       "label": "Typography",
       "specimens": [
+        "kinetic-text-reflow",
         "variable-typography",
         "wordmark",
         "marquee",
@@ -434,6 +526,8 @@
       "id": "data",
       "label": "Data",
       "specimens": [
+        "linked-data-brushing",
+        "semantic-zoom",
         "zoomable-timeline",
         "chart-morphing"
       ],
@@ -451,6 +545,8 @@
       "id": "materials",
       "label": "Materials",
       "specimens": [
+        "dither-dissolve",
+        "elastic-contour-surface",
         "reactive-field"
       ],
       "groupedSpecimens": []
