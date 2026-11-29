@@ -1,0 +1,161 @@
+---
+import "../styles/app.css";
+import "../library/tokens.css";
+import "../design/library.css";
+import "../design/gallery.css";
+import Discipline from "../design/Discipline.astro";
+import Specimen from "../design/Specimen.astro";
+import { ThemeMorphIcon } from "../library/ThemeMorphIcon";
+import { ShortcutDemo, ChangeGutterDemo, DropzoneDemo, TransferDemo, VirtualListDemo } from "./CaptureDemos";
+import { BreadcrumbDemo, TokenDemo, ScrubberDemo, StepperDemo, ConflictDemo } from "./EditingDemos";
+import { AsyncComboDemo, InspectorDemo, ScrollDemo, QueueDemo, AvailabilityDemo } from "./LookupDemos";
+import { MeasurementDemo, RouteDemo, ImageAnnotationDemo, ShortcutOverlayDemo, CodeRangeDemo } from "./ReferenceDemos";
+
+const groups = [
+  { id: "capture", name: "Capture and review" },
+  { id: "editing", name: "Editing and validation" },
+  { id: "lookup", name: "Lookup and scheduling" },
+  { id: "reference", name: "Measurement and reference" },
+];
+---
+<!doctype html>
+<html lang="en" class="dark" data-gallery-theme="dark">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="robots" content="noindex"/>
+    <meta name="theme-color" content="#09090b"/>
+    <link rel="icon" href="/library-icon.svg"/>
+    <title>Component workbench · Querencia</title>
+    <script is:inline>
+      try {
+        if (localStorage.getItem("design-theme") === "light") {
+          document.documentElement.dataset.galleryTheme = "light";
+          document.documentElement.classList.remove("dark");
+        }
+      } catch {}
+    </script>
+  </head>
+  <body class="gallery-page">
+    <a class="gallery-skip" href="#workbench">Skip to components</a>
+    <header class="gallery-header">
+      <a class="gallery-home" href="/" aria-label="Design home">
+        <svg width="21" height="21" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M40 32H176V80H88Q80 80 80 88V176H32V40Q32 32 40 32Z"/><rect x="108" y="108" width="116" height="116" rx="8"/></svg>
+        <span>design.</span>
+      </a>
+      <div class="gallery-header-actions">
+        <button type="button" class="gallery-icon-button gallery-theme-toggle" aria-label="Light mode" aria-pressed="false" hidden>
+          <ThemeMorphIcon size={19}/>
+        </button>
+      </div>
+    </header>
+    <nav class="discipline-nav" aria-label="Workbench groups">
+      <div class="discipline-nav-inner">
+        {groups.map((group, index) => <a href={"#" + group.id} aria-current={index === 0 ? "location" : undefined}>{group.name}</a>)}
+      </div>
+    </nav>
+    <main id="workbench" class="gallery wb-page">
+      <h1>Component workbench</h1>
+      <Discipline id="capture" name="Capture and review">
+        <Specimen id="shortcut-recorder" name="Shortcut Recorder"><div class="wb-sample"><ShortcutDemo client:visible/></div></Specimen>
+        <Specimen id="change-gutter" name="Change Gutter"><div class="wb-sample"><ChangeGutterDemo client:visible/></div></Specimen>
+        <Specimen id="file-dropzone" name="File Dropzone"><div class="wb-sample"><DropzoneDemo client:visible/></div></Specimen>
+        <Specimen id="transfer-list" name="Transfer List"><div class="wb-sample"><TransferDemo client:visible/></div></Specimen>
+        <Specimen id="virtual-list" name="Virtual List" wide><div class="wb-sample"><VirtualListDemo client:visible/></div></Specimen>
+      </Discipline>
+      <Discipline id="editing" name="Editing and validation">
+        <Specimen id="breadcrumb-overflow" name="Breadcrumb Overflow"><div class="wb-sample"><BreadcrumbDemo client:visible/></div></Specimen>
+        <Specimen id="token-composer" name="Token Composer"><div class="wb-sample"><TokenDemo client:visible/></div></Specimen>
+        <Specimen id="number-scrubber" name="Number Scrubber"><div class="wb-sample"><ScrubberDemo client:visible/></div></Specimen>
+        <Specimen id="validation-stepper" name="Validation Stepper"><div class="wb-sample"><StepperDemo client:visible/></div></Specimen>
+        <Specimen id="conflict-resolver" name="Conflict Resolver" wide><div class="wb-sample"><ConflictDemo client:visible/></div></Specimen>
+      </Discipline>
+      <Discipline id="lookup" name="Lookup and scheduling">
+        <Specimen id="async-combobox" name="Async Combobox"><div class="wb-sample"><AsyncComboDemo client:visible/></div></Specimen>
+        <Specimen id="key-value-inspector" name="Key-Value Inspector"><div class="wb-sample"><InspectorDemo client:visible/></div></Specimen>
+        <Specimen id="scroll-restoration-region" name="Scroll Restoration Region"><div class="wb-sample"><ScrollDemo client:visible/></div></Specimen>
+        <Specimen id="job-queue-controls" name="Job Queue Controls"><div class="wb-sample"><QueueDemo client:visible/></div></Specimen>
+        <Specimen id="availability-picker" name="Availability Picker" wide><div class="wb-sample"><AvailabilityDemo client:visible/></div></Specimen>
+      </Discipline>
+      <Discipline id="reference" name="Measurement and reference">
+        <Specimen id="measurement-field" name="Unit-Aware Measurement Field"><div class="wb-sample"><MeasurementDemo client:visible/></div></Specimen>
+        <Specimen id="route-status-rail" name="Route Status Rail"><div class="wb-sample"><RouteDemo client:visible/></div></Specimen>
+        <Specimen id="hotspot-annotations" name="Hotspot Image Annotations" wide><div class="wb-sample"><ImageAnnotationDemo client:visible/></div></Specimen>
+        <Specimen id="shortcuts-overlay" name="In-Page Shortcuts Overlay"><div class="wb-sample"><ShortcutOverlayDemo client:visible/></div></Specimen>
+        <Specimen id="code-range-selector" name="Code Range Selector"><div class="wb-sample"><CodeRangeDemo client:visible/></div></Specimen>
+      </Discipline>
+    </main>
+    <script src="../design/gallery-scroll.ts"></script>
+    <script>
+      const root = document.documentElement;
+      const button = document.querySelector<HTMLButtonElement>(".gallery-theme-toggle");
+      const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      function applyTheme(light: boolean) {
+        root.dataset.galleryTheme = light ? "light" : "dark";
+        root.classList.toggle("dark", !light);
+        button?.setAttribute("aria-pressed", String(light));
+        if (themeColor) themeColor.content = getComputedStyle(root).getPropertyValue("--color-surface-canvas").trim();
+      }
+      if (button) {
+        applyTheme(root.dataset.galleryTheme === "light");
+        button.hidden = false;
+        button.addEventListener("click", () => {
+          const light = root.dataset.galleryTheme !== "light";
+          applyTheme(light);
+          try { localStorage.setItem("design-theme", light ? "light" : "dark"); } catch {}
+          window.dispatchEvent(new Event("gallery-theme-change"));
+        });
+      }
+
+      const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".discipline-nav a"));
+      function updateNavigation() {
+        const current = links.findLast(link => {
+          const section = document.getElementById(link.hash.slice(1));
+          return section && section.getBoundingClientRect().top <= 116;
+        }) ?? links[0];
+        for (const link of links) {
+          if (link === current) {
+            if (!link.hasAttribute("aria-current")) {
+              link.setAttribute("aria-current", "location");
+              const strip = link.parentElement;
+              if (strip) {
+                const bounds = strip.getBoundingClientRect();
+                const item = link.getBoundingClientRect();
+                if (item.left < bounds.left) strip.scrollLeft += item.left - bounds.left - 14;
+                else if (item.right > bounds.right) strip.scrollLeft += item.right - bounds.right + 14;
+              }
+            }
+          } else link.removeAttribute("aria-current");
+        }
+      }
+      addEventListener("scroll", updateNavigation, { passive: true });
+      addEventListener("resize", updateNavigation);
+      updateNavigation();
+    </script>
+  </body>
+</html>
+<style is:global>
+  .wb-page h1 {
+    margin: var(--space-6) 0 0;
+    font-size: var(--font-size-h2);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -.035em;
+  }
+  .wb-page .gallery-tile { scroll-margin-top: 55px; }
+  .wb-page .gallery-stage { min-height: 245px; }
+  #breadcrumb-overflow .gallery-stage { overflow: visible; }
+  #breadcrumb-overflow:has(details[open]) { position: relative; z-index: 3; }
+  .wb-sample {
+    width: min(100%, 38rem);
+    min-width: 0;
+    margin-inline: auto;
+    padding: var(--space-5);
+    display: grid;
+    gap: var(--space-2);
+  }
+  .wb-sample > astro-island { display: grid; min-width: 0; gap: var(--space-2); }
+  @media (max-width: 740px) {
+    .wb-page .gallery-stage { min-height: 0; }
+    .wb-sample { padding: var(--space-4); }
+  }
+</style>
