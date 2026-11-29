@@ -53,3 +53,9 @@ are exported from InteractionStudies.tsx. They use caller-owned state, content
 and callbacks. See public/library/interaction-studies.md. Their browser suite
 covers real pointer gestures, keyboard controls, continuity, shared geometry,
 mobile widths and reduced-motion behavior.
+
+## Advanced interactions
+
+The next five specimens add native contextual selection actions, an elastic
+dual-thumb range, variable-font proximity, synchronized timeline zoom, and
+directional navigation. See public/library/advanced-interactions.md.

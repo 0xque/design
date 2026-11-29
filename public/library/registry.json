@@ -1,6 +1,6 @@
 {
   "name": "querencia-design",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "distribution": "source modules",
   "license": "AGPL-3.0",
   "dependencies": {
@@ -297,6 +297,61 @@
         "spring-physics.ts"
       ],
       "description": "Spring-based bar-to-line geometry with stable data identifiers and accessible values."
+    },
+    {
+      "name": "ElasticRangeSlider",
+      "files": [
+        "AdvancedInteractions.tsx",
+        "advanced-interactions.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Two controlled thumbs with bounded values and elastic overshoot on release."
+    },
+    {
+      "name": "ContextualToolbar",
+      "files": [
+        "AdvancedInteractions.tsx",
+        "advanced-interactions.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Floating action toolbar anchored to real DOM text selection."
+    },
+    {
+      "name": "DirectionalNavigation",
+      "files": [
+        "AdvancedInteractions.tsx",
+        "advanced-interactions.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Controlled page stack with directional spring transitions and breadcrumbs."
+    },
+    {
+      "name": "VariableTypography",
+      "files": [
+        "AdvancedInteractions.tsx",
+        "advanced-interactions.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Fixed glyph cells with spring-driven variable font weight proximity."
+    },
+    {
+      "name": "ZoomableTimeline",
+      "files": [
+        "AdvancedInteractions.tsx",
+        "advanced-interactions.css",
+        "PhysicsMotion.tsx",
+        "physics-motion.css",
+        "spring-physics.ts"
+      ],
+      "description": "Controlled timeline, anchored zoom, scrubber and synchronized overview."
     }
   ],
   "sourceArchive": "source.tar.gz",
@@ -315,6 +370,7 @@
       "id": "motion",
       "label": "Motion",
       "specimens": [
+        "directional-navigation",
         "morph",
         "interruptible-card",
         "morph-toolbar",
@@ -330,6 +386,7 @@
       "id": "input",
       "label": "Input",
       "specimens": [
+        "elastic-range-slider",
         "adaptive-cursor",
         "fluid-reorder-grid",
         "proximity-dock",
@@ -347,6 +404,7 @@
       "id": "spatial-ui",
       "label": "Spatial UI",
       "specimens": [
+        "contextual-toolbar",
         "spatial-minimap",
         "elastic-drawer",
         "liquid-menu",
@@ -364,6 +422,7 @@
       "id": "typography",
       "label": "Typography",
       "specimens": [
+        "variable-typography",
         "wordmark",
         "marquee",
         "rolling-number",
@@ -375,6 +434,7 @@
       "id": "data",
       "label": "Data",
       "specimens": [
+        "zoomable-timeline",
         "chart-morphing"
       ],
       "groupedSpecimens": [
