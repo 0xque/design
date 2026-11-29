@@ -18,3 +18,8 @@ AGPL-3.0 as stated by Parallax's upstream credits; preserve LICENSE, UPSTREAM-NO
 
 ## Source archive and browser checks
 After committing source changes, run `git archive --format=tar.gz --prefix=querencia-design/ -o public/library/source.tar.gz HEAD`, then `npm run build`. The source archive is generated, not tracked. To run the browser regression suite, serve dist locally, set TEST_URL and PLAYWRIGHT_MODULE (an installed Playwright module path) and optionally CHROMIUM_PATH, then run node scripts/browser-test.mjs.
+
+## Gallery and REPRO
+The root page is an interaction-first gallery, with minimal component names, optional settings, and source links. The previous Parallax specimens remain at /examples/parallax/ and the full audit remains at /audit/report.md.
+
+REPRO reference: https://repro.querencia.art/ (source revision e910ec8a9a5ca9ba98a7d932f3ad9c78832700ac). FoilWordmark, ReadingRuler, SpringMarker, and FileDisclosure are reusable React/CSS adaptations of its public interaction patterns. The reading ruler is an independent implementation with a scroll-container API, not a redistribution of the private vendored minimap package. The reading rule handoff is demonstrated in a contained reader rather than bound to global page geometry. The foil wordmark accepts caller typography and uses local serif fallbacks by default; no REPRO font asset or private repository source tree is redistributed. Checkout results are saved synthetic evidence, never a live execution.

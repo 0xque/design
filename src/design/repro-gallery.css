@@ -1,0 +1,29 @@
+.repro-foil-stage,.repro-file-stage,.repro-reading-stage,.repro-marker-stage{width:100%;background:#eeece3;color:#29271f;min-height:378px;display:grid;place-items:center;container-type:inline-size}
+.repro-foil-stage{padding:28px}
+.repro-file-stage{padding:28px;background:#f6f5ef;align-content:center}
+.repro-fixture-note{font:10px/1.4 ui-monospace,monospace;color:#535b51}
+.repro-reading-stage{padding:24px;background:#eeece3}
+.repro-reader{width:min(100%,440px);height:308px;background:#f6f5ef;border:1px solid #d5d4c8;border-radius:6px;display:grid;grid-template-columns:65px minmax(0,1fr);gap:9px;padding:15px 10px 15px 15px;box-shadow:0 6px 24px #272b2810}
+.repro-rail{padding:14px 0 12px 3px}
+.repro-reading-content{position:relative;min-width:0;min-height:0}
+.repro-reader-scroll{height:100%;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.repro-reader-scroll:focus-visible{outline:2px solid #926516!important;outline-offset:2px!important}
+.repro-reading-document{padding:15px 15px 8px 30px}
+.repro-reading-document section{padding:10px 0 26px;margin:0}
+.repro-reading-document h3{font:500 16px/1.2 Georgia,serif;color:#29271f;margin:0 0 14px}
+.repro-reader-lines{display:grid;gap:7px;margin-bottom:10px}
+.repro-reader-lines i{height:4px;border-radius:2px;background:#d0d1c5}
+.repro-reading-document .q-file-disclosure summary{min-height:36px;grid-template-columns:14px 1fr 12px;gap:5px;font-size:10px}.repro-reading-document .q-file-disclosure summary svg{width:14px;height:16px}.repro-reading-document .q-file-body{padding-left:0}.repro-reading-document .q-file-body code{font-size:10px}
+.repro-reader-end{border-top:1px solid #926516;padding:16px 0 6px;display:grid;place-items:center}
+.repro-reading-overlay{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.repro-docking-line{position:absolute;left:0;height:1px;background:#926516;z-index:2;opacity:.82;pointer-events:none}
+.repro-docking-line i{position:absolute;right:0;top:1px;background:#76500e;color:#fffaf0;font:11px/1 monospace;padding:5px 6px}
+.repro-marker-stage{align-content:center;gap:16px;padding:25px}
+.repro-marker-track{width:min(100%,260px);height:176px;position:relative}
+.repro-marker-target{position:absolute;inset-inline:0;display:flex;align-items:center;height:1px;background:#bbbdb1}
+.repro-marker-target i{height:8px;width:8px;border-radius:50%;border:1px solid #bbbdb1;position:absolute;left:20px;background:#eeece3}
+.repro-marker-target span{font:12px Georgia,serif;background:#eeece3;padding:5px 12px;margin-left:45px}
+.repro-marker-controls{display:flex;align-items:center;gap:12px;width:min(100%,260px)}
+.repro-marker-controls button{display:grid;place-items:center;width:30px;height:30px;border:1px solid #bbbdb1;border-radius:6px;color:#76500e;background:none;cursor:pointer;font-size:20px}
+.repro-marker-controls input{flex:1;min-width:0;accent-color:#926516}
+@media(max-width:740px){.repro-foil-stage,.repro-file-stage,.repro-reading-stage,.repro-marker-stage{min-height:338px}.repro-reading-stage{padding:14px}.repro-reader{height:285px;grid-template-columns:56px minmax(0,1fr);gap:5px;padding:12px 8px 12px 12px}.repro-reader .q-reading-ruler{width:50px}.repro-reading-document{padding-right:8px}.repro-file-stage{padding:24px 20px}}

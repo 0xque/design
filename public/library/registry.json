@@ -1,6 +1,6 @@
 {
   "name": "querencia-design",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "distribution": "source modules",
   "license": "AGPL-3.0",
   "dependencies": {
@@ -114,9 +114,46 @@
       "files": [
         "Icon.tsx"
       ]
+    },
+    {
+      "name": "FoilWordmark",
+      "files": [
+        "FoilWordmark.tsx",
+        "foil-wordmark.css"
+      ],
+      "source": "REPRO footer effect; configurable text, font, colors and pointer-local highlight"
+    },
+    {
+      "name": "ReadingRuler",
+      "files": [
+        "ReadingRuler.tsx",
+        "reading-ruler.css"
+      ],
+      "source": "Independent container-local implementation inspired by REPRO's public reading ruler; private vendor package excluded"
+    },
+    {
+      "name": "SpringMarker",
+      "files": [
+        "SpringMarker.tsx",
+        "spring-marker.css"
+      ],
+      "source": "Adapted from REPRO section-marker motion; scrubbable poses and directional hover"
+    },
+    {
+      "name": "FileDisclosure",
+      "files": [
+        "FileDisclosure.tsx",
+        "file-disclosure.css"
+      ],
+      "source": "Adapted from REPRO's native details specimen; arbitrary entries, diffs, command and copy state"
     }
   ],
   "caseStudy": "/examples/parallax/",
   "sourceArchive": "source.tar.gz",
-  "audit": "/audit/report.md"
+  "audit": "/audit/report.md",
+  "reproSource": {
+    "url": "https://repro.querencia.art/",
+    "revision": "e910ec8a9a5ca9ba98a7d932f3ad9c78832700ac",
+    "notes": "Public site interactions only; the private minimap package, product backend, and bundled font files are not included. Reading ruler and footer handoff are container-local adaptations, not identical whole-page behavior. Foil wordmark uses caller typography and local serif fallbacks."
+  }
 }

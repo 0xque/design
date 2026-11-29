@@ -1,46 +1,44 @@
 ---
 import "../styles/app.css";
-import "../app/app-ui.css";
 import "../library/tokens.css";
-import "../design/system.css";
 import "../design/library.css";
+import "../design/gallery.css";
+import Specimen from "../design/Specimen.astro";
 import {MorphDemo,WordmarkDemo,MarqueeDemo,SplitDemo} from "../design/MotionGallery";
 import PrimitiveGallery from "../design/PrimitiveGallery";
 import ChartGallery from "../design/ChartGallery";
 import CollectionGallery from "../design/CollectionGallery";
-const sections=[["overview","Overview"],["foundations","Foundations"],["primitives","Primitives"],["charts","Charts"],["morph","Shared-element morph"],["wordmark","Pointer reveal"],["marquee","Marquee"],["layers","Layered motion"],["source","Source & audit"]];
-const colors=[["Surface / canvas","--color-surface-canvas"],["Surface / section","--color-surface-section"],["Surface / card","--color-surface-card"],["Surface / popover","--color-surface-popover"],["Text / primary","--color-text-primary"],["Text / secondary","--color-text-secondary"],["Brand / primary","--color-brand-primary"],["Brand / secondary","--color-brand-secondary"],["Data / tertiary","--color-data-tertiary"],["Status / success","--color-status-success"],["Status / error","--color-status-error"]];
-const snippet=`import { MorphTimeline } from "./library";
-import "./library/tokens.css";
-
-// Your data, your geometry, your visual identity.
-<MorphTimeline
-  title="Project timeline"
-  lanes={lanes}
-  intervals={intervals}
-  duration={120}
-  blocks={markBlocks}
-  markSize={[52, 32]}
-  trigger="click"
-/>`;
+import {FoilDemo,ReadingDemo,FileDemo,MarkerDemo} from "../design/ReproGallery";
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="description" content="Reusable interfaces, interaction patterns, and motion primitives. A source-first component library."/><meta name="theme-color" content="#09090b"/><link rel="icon" href="/library-icon.svg"/><title>Design — Querencia</title></head>
-<body><a class="ds-skip" href="#overview">Skip to content</a>
-<aside class="ds-sidebar"><a class="ds-brand lab-brand" href="#overview"><span class="lab-brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>design.<small>querencia.art</small></span></a><nav aria-label="Library"><span class="ds-kicker">Library / 01</span>{sections.map(([id,name])=><a href={`#${id}`}>{name}</a>)}<a href="/examples/parallax/">Parallax case study ↗</a></nav><div class="ds-sidebar-bottom"><span>Source-first library</span><br/><a href="/audit/report.md">Read the audit ↗</a></div></aside>
-<main class="ds-main lab-main">
-<header class="ds-top"><span>Design / Components</span><div class="lab-header-links"><a href="/audit/report.md">Audit</a><a href="/library/source.tar.gz" download>Source ↓</a></div></header>
-<section id="overview" class="ds-intro lab-intro"><div class="ds-kicker">Design / Open component library</div><h1>Interfaces<br/><strong>in motion.</strong></h1><p>Reusable primitives, data visualization, and carefully composed transitions. Change the data, theme, shape and timing. Keep the interaction.</p><div class="ds-intro-foot"><a href="#morph">Explore motion ↓</a><span>Source-derived · React + CSS</span></div></section>
-<section id="foundations" class="ds-section"><div class="ds-section-heading"><span class="ds-index">01 / Foundations</span><h2>Semantic tokens.</h2><p>One neutral surface hierarchy, explicit action and data roles, a reduced spacing scale and consistent typography. The defaults derive from Parallax; every token is overridable.</p></div><div class="ds-colors">{colors.map(([name,token])=><button class="ds-color" type="button" data-copy={token}><span style={`background:var(${token})`}></span><b>{name}</b><code>{token}</code></button>)}</div><p class="ds-meta" role="status" id="copy-status">Select a swatch to copy the CSS variable.</p><div class="ds-type"><div><span class="ds-kicker">Display / Plus Jakarta Sans</span><div class="ds-type-display">Design.</div><p>Readable, precise, grounded.</p></div><div><span class="ds-kicker">Readouts / Geist Mono</span><div class="ds-type-mono">012345</div><p class="font-mono">10:24:00 · 48m / 25m</p></div></div><div class="lab-file-links"><a href="/library/tokens.css" download>CSS variables ↓</a><a href="/library/tokens.json" download>Token JSON ↓</a><a href="/audit/raw.json">Raw evidence ↗</a></div></section>
-<section id="primitives" class="ds-section"><div class="ds-section-heading"><span class="ds-index">02 / Components</span><h2>Interface primitives.</h2><p>Portable, semantic controls and surfaces. Native inputs, keyboard focus, disabled states and reduced-motion support.</p></div><PrimitiveGallery client:load/><CollectionGallery client:load/><div class="lab-file-links"><a href="/library/Primitives.tsx" download>Primitives.tsx ↓</a><a href="/library/primitives.css" download>Styles ↓</a><a href="/library/Collections.tsx" download>Collections ↓</a><a href="/audit/report.md#component-specifications">Component specifications ↗</a></div></section>
-<section id="charts" class="ds-section"><div class="ds-section-heading"><span class="ds-index">03 / Data</span><h2>Read the data.</h2><p>The original Bklit chart primitives used in Parallax, shown with neutral sample data. Use your own series, colours, labels and chart configuration.</p></div><ChartGallery client:visible/><div class="lab-file-links"><a href="/library/source.tar.gz" download>Chart library source ↓</a><a href="/audit/inventory.json">Inventory ↗</a></div></section>
-<section id="morph" class="ds-section"><div class="ds-section-heading"><span class="ds-index">04 / Shared geometry</span><h2>Mark to timeline.</h2><p>Every block maps to a real destination. Change the mark coordinates, lane data, number of tracks, activation mode and timing without touching the interpolation engine.</p></div><div class="ds-specimen"><div class="ds-specimen-top"><span>MorphTimeline</span><span>Interactive specimen</span></div><MorphDemo client:load/><div class="ds-specimen-foot"><span>Two different marks · two different datasets</span><a href="/library/MorphTimeline.tsx" download>TSX ↓</a><a href="/library/morph-timeline.css" download>CSS ↓</a></div></div><pre class="lab-code"><code>{snippet}</code></pre></section>
-<section id="wordmark" class="ds-section"><div class="ds-section-heading"><span class="ds-index">05 / Pointer mask</span><h2>Reveal typography.</h2><p>Pass any text and an SVG overlay. A softened pointer trail exposes the layer behind the word. Touch and reduced motion preserve the static text.</p></div><div class="ds-specimen"><div class="ds-specimen-top"><span>WordmarkReveal</span><span>Interactive specimen</span></div><WordmarkDemo client:load/><div class="ds-specimen-foot"><span>Configurable text, trail, geometry and artwork</span><a href="/library/WordmarkReveal.tsx" download>TSX ↓</a><a href="/library/wordmark-reveal.css" download>CSS ↓</a></div></div></section>
-<section id="marquee" class="ds-section"><div class="ds-section-heading"><span class="ds-index">06 / Continuous</span><h2>Opposing tracks.</h2><p>Supply any number of rows of items. Each repeat is measured against the viewport, with opposite directions, edge masks and a pause control.</p></div><div class="ds-specimen"><div class="ds-specimen-top"><span>Marquee</span><span>Interactive specimen</span></div><MarqueeDemo client:load/><div class="ds-specimen-foot"><span>Custom rows, gap, speed and direction</span><a href="/library/Marquee.tsx" download>TSX ↓</a><a href="/library/marquee.css" download>CSS ↓</a></div></div></section>
-<section id="layers" class="ds-section"><div class="ds-section-heading"><span class="ds-index">07 / Pointer motion</span><h2>Layered motion.</h2><p>Supply two SVG layers. Their offset responds to the pointer relative to a stationary wrapper, so the same behavior works for marks, illustrations and abstract forms.</p></div><div class="ds-specimen"><div class="ds-specimen-top"><span>SplitLayers</span><span>Interactive specimen</span></div><SplitDemo client:load/><div class="ds-specimen-foot"><span>Custom SVG layers and travel</span><a href="/library/SplitLayers.tsx" download>TSX ↓</a><a href="/library/split-layers.css" download>CSS ↓</a></div></div></section>
-<section id="source" class="ds-section"><div class="ds-section-heading"><span class="ds-index">08 / Source of truth</span><h2>Evidence, not imitation.</h2><p>Derived from the entire Parallax repository's UI source, including the server templates, extension, charts and PR #9. Product-specific styles and motion remain available in the original case study. Legacy palettes are recorded separately, not silently mixed into the default theme.</p></div><div class="lab-grid"><div class="lab-example"><h3>Source registry</h3><p>Copy files into a React project or inspect the complete project, including its license and upstream notices.</p><div class="lab-file-links"><a href="/library/source.tar.gz" download>Complete source ↓</a><a href="/library/registry.json">Registry ↗</a></div></div><div class="lab-example"><h3>Audit & rationale</h3><p>Foundations, visual debt, component anatomy, state mappings, contrast findings and normalization decisions.</p><div class="lab-file-links"><a href="/audit/report.md">Markdown report ↗</a><a href="/audit/raw.json">Raw audit ↗</a><a href="/audit/inventory.json">Inventory ↗</a></div></div><div class="lab-example"><h3>Parallax case study</h3><p>Preserved original PR #9 specimens, with original geometry and branded content.</p><a href="/examples/parallax/">Open case study ↗</a></div><div class="lab-example"><h3>License</h3><p>Derived source distributed under AGPL-3.0. Charts retain upstream attribution and included license notices. Review license obligations before commercial reuse.</p><a href="/library/LICENSE">License ↗</a></div></div></section>
-<footer class="ds-footer"><span>design.querencia.art / Component library</span><a href="/library/source.tar.gz" download>Source ↓</a></footer></main>
-<script>
-const status=document.querySelector("#copy-status");
-document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{const text="var("+button.dataset.copy+")";try{await navigator.clipboard.writeText(text);if(status)status.textContent="Copied "+text;}catch{if(status)status.textContent=text+" — select and copy manually.";}}));
-const links=[...document.querySelectorAll<HTMLAnchorElement>(".ds-sidebar nav a[href^='#']")];const sections=links.map(a=>document.querySelector(a.hash)).filter(Boolean) as HTMLElement[];let queued=false;function mark(){queued=false;let active=sections[0];for(const section of sections){if(section.getBoundingClientRect().top<=140)active=section;}for(const link of links){if(link.hash==="#"+active.id)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");}}addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(mark)}},{passive:true});mark();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#09090b"/>
+<link rel="icon" href="/library-icon.svg"/>
+<title>Design — Querencia</title>
+</head>
+<body class="gallery-page">
+<a class="gallery-skip" href="#overview">Skip to components</a>
+<header class="gallery-header">
+  <a class="gallery-home" href="/" aria-label="Design home"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h18v16H3zM7 8h10v8H7z" stroke="currentColor" stroke-width="1.4"/><path d="m3 4 4 4m14-4-4 4M3 20l4-4m14 4-4-4" stroke="currentColor" stroke-width="1.4"/></svg><span>design.</span></a>
+  <div class="gallery-header-actions" id="source">
+    <a href="/examples/parallax/" title="Original Parallax specimens" aria-label="Original Parallax specimens"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 4h7v5H3zM10 11h7v5h-7zM12 4h5v5h-5zM3 11h5v5H3z"/></svg></a>
+    <a href="/library/source.tar.gz" download title="Download library source" aria-label="Download library source"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5v10m-4-4 4 4 4-4M3 13v3.5h14V13"/></svg></a>
+  </div>
+</header>
+<main id="overview" class="gallery">
+  <h1 class="gallery-sr">Components</h1>
+  <Specimen name="Shared-element morph" id="morph" source="/library/MorphTimeline.tsx"><MorphDemo client:load/></Specimen>
+  <Specimen name="Reading ruler" id="reading-ruler" source="/library/ReadingRuler.tsx"><ReadingDemo client:load/></Specimen>
+  <Specimen name="Wordmark reveal" id="wordmark" source="/library/WordmarkReveal.tsx"><WordmarkDemo client:load/></Specimen>
+  <Specimen name="Foil wordmark" id="foil-wordmark" source="/library/FoilWordmark.tsx"><FoilDemo client:load/></Specimen>
+  <Specimen name="Marquee" id="marquee" source="/library/Marquee.tsx"><MarqueeDemo client:load/></Specimen>
+  <Specimen name="Split layers" id="layers" source="/library/SplitLayers.tsx"><SplitDemo client:load/></Specimen>
+  <Specimen name="Spring marker" id="spring-marker" source="/library/SpringMarker.tsx"><MarkerDemo client:load/></Specimen>
+  <Specimen name="File disclosure" id="file-disclosure" source="/library/FileDisclosure.tsx"><FileDemo client:load/></Specimen>
+  <div class="gallery-group" id="charts"><ChartGallery client:load/></div>
+  <div class="gallery-group" id="primitives"><PrimitiveGallery client:load/><CollectionGallery client:load/></div>
+</main>
+</body></html>
