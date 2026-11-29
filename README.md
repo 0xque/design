@@ -81,3 +81,14 @@ Six controlled React studies: query composition, hierarchical drag tree,
 constraint-aware split panes, timeline editing, advanced data table and
 transactional undo. See public/library/product-interactions.md for interfaces,
 constraints and keyboard behavior.
+
+## Curated workbench components
+
+Sixteen selected patterns from the optional workbench are part of the public Input, Spatial UI and Data galleries. The public registry identifies their source dependencies and specimen anchors. For each pattern, download the listed files into their relative folders and include the library tokens. The file drop demo holds files locally and the combobox uses fixture data to show cancelable loading, error, retry, and offline states.
+
+The full 20-pattern workbench remains available only via the optional local configuration:
+
+```sh
+npm run dev -- --config astro.workbench.config.mjs --host 127.0.0.1
+# Open /workbench/ on the port printed by Astro.
+```

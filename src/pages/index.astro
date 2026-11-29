@@ -21,6 +21,12 @@ import {SectionNavigatorDemo,IntelligentInputDemo,InlineEditDemo} from "../desig
 import {BrightnessDemo,WheelInputDemo,ExclusionTabsDemo,CopyPasteDemo,HoldConfirmDemo,CommandMenuDemo} from "../design/SelectedCraftGallery";
 import {ThemeMorphIcon} from "../library/ThemeMorphIcon";
 import {SpatialTooltipDemo,VanishInputDemo} from "../design/ReferenceGallery";
+import {ShortcutDemo,ChangeGutterDemo,VirtualListDemo} from "../workbench/CaptureDemos";
+import {BreadcrumbDemo,TokenDemo,ScrubberDemo,ConflictDemo} from "../workbench/EditingDemos";
+import {InspectorDemo,ScrollDemo,QueueDemo,AvailabilityDemo} from "../workbench/LookupDemos";
+import {MeasurementDemo,ShortcutOverlayDemo,CodeRangeDemo} from "../workbench/ReferenceDemos";
+import {PublicDropzoneDemo,PublicAsyncComboDemo} from "../design/WorkbenchGallery";
+import "../design/workbench-gallery.css";
 const canonical = new URL("/", Astro.site);
 const shareImage = new URL("/share/querencia-design-v1.png", canonical);
 const shareTitle = "querencia";
@@ -122,6 +128,12 @@ const selectedStudies=[{"id":"fluid-reorder-grid","name":"Fluid reorder grid","d
     <Specimen name="Adaptive cursor" id="adaptive-cursor" source="/library/InteractionStudies.tsx"><AdaptiveCursorDemo client:visible/></Specimen>
     <Specimen name="Reading ruler" id="reading-ruler" source="/library/ReadingRuler.tsx"><ReadingDemo client:load/></Specimen>
     <Specimen name="Spring tabs" id="spring-tabs" source="/library/MotionPatterns.tsx"><TabsDemo client:load/></Specimen>
+    <Specimen name="Shortcut Recorder" id="shortcut-recorder" source="/library/components/ShortcutRecorder.tsx"><div class="gallery-workbench-sample"><ShortcutDemo client:visible/></div></Specimen>
+    <Specimen name="File Dropzone" id="file-dropzone" source="/library/components/FileDropzone.tsx"><div class="gallery-workbench-sample"><PublicDropzoneDemo client:visible/></div></Specimen>
+    <Specimen name="Token Composer" id="token-composer" source="/library/components/TokenComposer.tsx"><div class="gallery-workbench-sample"><TokenDemo client:visible/></div></Specimen>
+    <Specimen name="Number Scrubber" id="number-scrubber" source="/library/components/NumberScrubber.tsx"><div class="gallery-workbench-sample"><ScrubberDemo client:visible/></div></Specimen>
+    <Specimen name="Async Combobox" id="async-combobox" source="/library/components/AsyncCombobox.tsx" wide><div class="gallery-workbench-sample"><PublicAsyncComboDemo client:visible/></div></Specimen>
+    <Specimen name="Unit-Aware Measurement Field" id="measurement-field" source="/library/components/UnitAwareMeasurementField.tsx"><div class="gallery-workbench-sample"><MeasurementDemo client:visible/></div></Specimen>
     <div class="gallery-group" id="primitives"><PrimitiveGallery group="input" client:load/></div>
   </Discipline>
   <Discipline featured={selectedStudies.filter(study=>study.discipline==="spatial-ui")} id="spatial-ui" name="Spatial UI">
@@ -134,6 +146,10 @@ const selectedStudies=[{"id":"fluid-reorder-grid","name":"Fluid reorder grid","d
     <Specimen name="Activity island" id="activity-island" source="/library/MotionPatterns.tsx"><IslandDemo client:load/></Specimen>
     <Specimen name="Notification stack" id="notification-stack" source="/library/MotionPatterns.tsx"><StackDemo client:load/></Specimen>
     <Specimen name="File disclosure" id="file-disclosure" source="/library/FileDisclosure.tsx"><FileDemo client:load/></Specimen>
+    <Specimen name="Breadcrumb Overflow" id="breadcrumb-overflow" source="/library/components/BreadcrumbOverflow.tsx"><div class="gallery-workbench-sample"><BreadcrumbDemo client:visible/></div></Specimen>
+    <Specimen name="Scroll Restoration Region" id="scroll-restoration-region" source="/library/components/ScrollRestorationRegion.tsx"><div class="gallery-workbench-sample"><ScrollDemo client:visible/></div></Specimen>
+    <Specimen name="In-Page Shortcuts Overlay" id="shortcuts-overlay" source="/library/components/InPageShortcutsOverlay.tsx"><div class="gallery-workbench-sample"><ShortcutOverlayDemo client:visible/></div></Specimen>
+    <Specimen name="Conflict Resolver" id="conflict-resolver" source="/library/components/ConflictResolver.tsx" wide><div class="gallery-workbench-sample"><ConflictDemo client:visible/></div></Specimen>
     <div class="gallery-group"><PrimitiveGallery group="spatial-ui" client:load/><CollectionGallery group="spatial-ui" client:load/></div>
   </Discipline>
   <Discipline featured={selectedStudies.filter(study=>study.discipline==="typography")} id="typography" name="Typography">
@@ -152,6 +168,12 @@ const selectedStudies=[{"id":"fluid-reorder-grid","name":"Fluid reorder grid","d
     <Specimen name="Semantic zoom" id="semantic-zoom" source="/library/PhysicalStudies.tsx"><SemanticZoomDemo client:visible/></Specimen>
     <Specimen name="Zoomable timeline" id="zoomable-timeline" source="/library/AdvancedInteractions.tsx"><ZoomableTimelineDemo client:visible/></Specimen>
     <Specimen name="Chart morphing" id="chart-morphing" source="/library/InteractionStudies.tsx"><ChartMorphDemo client:visible/></Specimen>
+    <Specimen name="Change Gutter" id="change-gutter" source="/library/components/ChangeGutter.tsx"><div class="gallery-workbench-sample"><ChangeGutterDemo client:visible/></div></Specimen>
+    <Specimen name="Key-Value Inspector" id="key-value-inspector" source="/library/components/KeyValueInspector.tsx"><div class="gallery-workbench-sample"><InspectorDemo client:visible/></div></Specimen>
+    <Specimen name="Job Queue Controls" id="job-queue-controls" source="/library/components/JobQueueControls.tsx"><div class="gallery-workbench-sample"><QueueDemo client:visible/></div></Specimen>
+    <Specimen name="Availability Picker" id="availability-picker" source="/library/components/AvailabilityPicker.tsx"><div class="gallery-workbench-sample"><AvailabilityDemo client:visible/></div></Specimen>
+    <Specimen name="Virtual List" id="virtual-list" source="/library/components/VirtualList.tsx" wide><div class="gallery-workbench-sample"><VirtualListDemo client:visible/></div></Specimen>
+    <Specimen name="Code Range Selector" id="code-range-selector" source="/library/components/CodeRangeSelector.tsx" wide><div class="gallery-workbench-sample"><CodeRangeDemo client:visible/></div></Specimen>
     <div class="gallery-group" id="charts"><ChartGallery client:load/></div>
     <div class="gallery-group"><CollectionGallery group="data" client:load/></div>
   </Discipline>
