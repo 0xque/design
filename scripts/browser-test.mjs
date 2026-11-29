@@ -81,6 +81,20 @@ try{
  await page.getByRole("button",{name:"Pause wave"}).click();
  assert.equal(await page.locator(".q-wave span").first().evaluate(e=>getComputedStyle(e).animationPlayState),"paused");
  console.log("PASS filters, date preset, sorting, breakdown and wave controls");
+ const grouping=page.getByRole("group",{name:"Date grouping",exact:true});
+ await grouping.scrollIntoViewIfNeeded();await page.evaluate(()=>document.fonts.ready);
+ const indicator=grouping.locator(".q-segment-indicator"),day=grouping.getByRole("button",{name:"Day",exact:true}),week=grouping.getByRole("button",{name:"Week",exact:true});
+ await day.click();
+ await page.waitForFunction(()=>{const d=document.querySelector('[aria-label="Date grouping"] [aria-pressed=true]'),i=d?.querySelector(".q-segment-indicator");return i&&Math.abs(i.getBoundingClientRect().x-d.getBoundingClientRect().x)<1});
+ const glide=await grouping.evaluate(async node=>{
+  const from=node.querySelector(".q-segment-indicator").getBoundingClientRect().x;
+  const target=[...node.querySelectorAll("button")].find(b=>b.textContent==="Week");
+  const to=target.getBoundingClientRect().x;target.click();
+  const xs=[];for(let i=0;i<12;i++){await new Promise(requestAnimationFrame);xs.push(node.querySelector(".q-segment-indicator").getBoundingClientRect().x)}
+  return {from,to,xs};
+ });
+ assert.ok(glide.xs.some(x=>x>glide.from+2&&x<glide.to-2),JSON.stringify(glide));
+ assert.equal(await week.getAttribute("aria-pressed"),"true");assert.equal(await indicator.count(),1);
  const ruler=page.locator("#reading-ruler");
  const rail=ruler.getByRole("slider",{name:"Reading progress",exact:true});
  await rail.scrollIntoViewIfNeeded();assert.equal(await rail.getAttribute("aria-orientation"),"horizontal");
@@ -112,7 +126,7 @@ try{
  const scrub=marker.getByRole("slider",{name:"Marker animation progress"});
  await scrub.focus();await scrub.press("Home");assert.equal(await scrub.inputValue(),"0");
  await marker.getByRole("button",{name:"Replay marker"}).click();await page.waitForFunction(()=>document.querySelector('#spring-marker input[type="range"]').value==='100');
- console.log("PASS horizontal ruler drag + keyboard and themes, file disclosure, spring contours and replay");
+ console.log("PASS sliding Date grouping, dark ruler drag + keyboard, file disclosure, spring contours and replay");
  await page.locator("#charts .gallery-tile").first().scrollIntoViewIfNeeded();await page.waitForTimeout(1800);
  const charts=page.locator(".lab-chart-grid svg");assert.ok(await charts.count()>=4,"missing rendered charts");
  await page.getByRole("button",{name:"Stack bars"}).click();await page.getByRole("button",{name:"Group bars"}).waitFor();
