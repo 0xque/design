@@ -1,6 +1,6 @@
 {
   "name": "querencia-design",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "distribution": "source modules",
   "license": "AGPL-3.0",
   "dependencies": {
@@ -136,9 +136,11 @@
       "name": "FileDisclosure",
       "files": [
         "FileDisclosure.tsx",
-        "file-disclosure.css"
+        "file-disclosure.css",
+        "spring-physics.ts"
       ],
-      "source": "Adapted from REPRO's native details specimen; arbitrary entries, diffs, command and copy state"
+      "source": "Adapted from REPRO's native details specimen; arbitrary entries, diffs, command and copy state",
+      "description": "Interruptible spring disclosure with dark and light themes, file tree, diff rows, controlled or uncontrolled state, and clipboard feedback."
     },
     {
       "name": "LiquidMenu",

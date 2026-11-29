@@ -90,7 +90,7 @@ try{
  await page.mouse.move(rb.x+10,rb.y+rb.height*.2);await page.mouse.down();await page.mouse.move(rb.x+10,rb.y+rb.height*.7,{steps:7});await page.mouse.up();await page.waitForTimeout(200);
  assert.ok(Number(await rail.inputValue())>650&&Number(await rail.inputValue())<750);
  assert.equal(await page.locator("#foil-wordmark,.q-foil").count(),0);
- const detail=page.locator("#file-disclosure details.q-file-disclosure");await detail.locator("summary").click();assert.equal(await detail.evaluate(e=>e.open),true);await detail.getByText("2 orders",{exact:false}).waitFor();await detail.locator("summary").click();assert.equal(await detail.evaluate(e=>e.open),false);
+ const detail=page.locator("#file-disclosure details.q-file-disclosure");await detail.locator("summary").click();assert.equal(await detail.evaluate(e=>e.open),true);await detail.getByText("2 orders",{exact:false}).waitFor();await detail.locator("summary").click();await detail.evaluate(el=>new Promise((resolve,reject)=>{const start=performance.now();function tick(){if(!el.open)resolve(true);else if(performance.now()-start>2000)reject(new Error("Disclosure did not close"));else requestAnimationFrame(tick)}tick()}));assert.equal(await detail.evaluate(e=>e.open),false);
  await page.getByRole("button",{name:"Replay marker"}).click();await page.waitForTimeout(800);assert.equal(await page.getByRole("slider",{name:"Marker animation progress"}).inputValue(),"100");
  console.log("PASS REPRO ruler drag + keyboard, file disclosure and spring replay");
  await page.locator("#charts .gallery-tile").first().scrollIntoViewIfNeeded();await page.waitForTimeout(1800);
