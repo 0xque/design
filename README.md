@@ -59,3 +59,10 @@ mobile widths and reduced-motion behavior.
 The next five specimens add native contextual selection actions, an elastic
 dual-thumb range, variable-font proximity, synchronized timeline zoom, and
 directional navigation. See public/library/advanced-interactions.md.
+
+## Physical interface studies
+
+Eight additional interactive React components are exported from PhysicalStudies.tsx.
+They use controlled data, pointer capture, stable identities, shared-layout motion,
+a damped wave simulation and a deterministic pixel mask. See
+public/library/physical-studies.md and scripts/physical-studies-test.mjs.

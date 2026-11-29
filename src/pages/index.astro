@@ -14,6 +14,7 @@ import {LiquidMenuDemo,IslandDemo,RollingDemo,SpotlightDemo,StackDemo,TabsDemo,T
 import {InterruptibleCardDemo,MorphToolbarDemo,ProximityDockDemo,ReactiveFieldDemo,SpringPlaygroundDemo} from "../design/PhysicsGallery";
 import {ElasticDrawerDemo,FluidGridDemo,SpatialMinimapDemo,AdaptiveCursorDemo,ChartMorphDemo} from "../design/InteractionGallery";
 import {ContextualToolbarDemo,ElasticRangeDemo,VariableTypographyDemo,ZoomableTimelineDemo,DirectionalNavigationDemo} from "../design/AdvancedGallery";
+import {CollectiveDragDemo,CrossSurfaceDemo,SemanticZoomDemo,LinkedBrushingDemo,ContourSurfaceDemo,DitherDissolveDemo,KineticReflowDemo,IntelligentSnappingDemo} from "../design/PhysicalGallery";
 const disciplines=[["motion","Motion"],["input","Input"],["spatial-ui","Spatial UI"],["typography","Typography"],["data","Data"],["materials","Materials"]];
 ---
 <!doctype html>
@@ -37,6 +38,7 @@ const disciplines=[["motion","Motion"],["input","Input"],["spatial-ui","Spatial 
 <main id="overview" class="gallery">
   <h1 class="gallery-sr">Components</h1>
   <Discipline id="motion" name="Motion">
+    <Specimen name="Cross-surface handoff" id="cross-surface-handoff" source="/library/PhysicalStudies.tsx"><CrossSurfaceDemo client:visible/></Specimen>
     <Specimen name="Directional navigation" id="directional-navigation" source="/library/AdvancedInteractions.tsx"><DirectionalNavigationDemo client:visible/></Specimen>
     <Specimen name="Shared-element morph" id="morph" source="/library/MorphTimeline.tsx"><MorphDemo client:load/></Specimen>
     <Specimen name="Interruptible card" id="interruptible-card" source="/library/PhysicsMotion.tsx"><InterruptibleCardDemo client:visible/></Specimen>
@@ -47,6 +49,8 @@ const disciplines=[["motion","Motion"],["input","Input"],["spatial-ui","Spatial 
     <div class="gallery-group"><CollectionGallery group="motion" client:load/></div>
   </Discipline>
   <Discipline id="input" name="Input">
+    <Specimen name="Collective drag" id="collective-drag" source="/library/PhysicalStudies.tsx"><CollectiveDragDemo client:visible/></Specimen>
+    <Specimen name="Intelligent snapping" id="intelligent-snapping" source="/library/PhysicalStudies.tsx"><IntelligentSnappingDemo client:visible/></Specimen>
     <Specimen name="Elastic range slider" id="elastic-range-slider" source="/library/AdvancedInteractions.tsx"><ElasticRangeDemo client:visible/></Specimen>
     <Specimen name="Fluid reorder grid" id="fluid-reorder-grid" source="/library/InteractionStudies.tsx"><FluidGridDemo client:visible/></Specimen>
     <Specimen name="Adaptive cursor" id="adaptive-cursor" source="/library/InteractionStudies.tsx"><AdaptiveCursorDemo client:visible/></Specimen>
@@ -67,6 +71,7 @@ const disciplines=[["motion","Motion"],["input","Input"],["spatial-ui","Spatial 
     <div class="gallery-group"><PrimitiveGallery group="spatial-ui" client:load/><CollectionGallery group="spatial-ui" client:load/></div>
   </Discipline>
   <Discipline id="typography" name="Typography">
+    <Specimen name="Kinetic text reflow" id="kinetic-text-reflow" source="/library/PhysicalStudies.tsx"><KineticReflowDemo client:visible/></Specimen>
     <Specimen name="Variable typography" id="variable-typography" source="/library/AdvancedInteractions.tsx"><VariableTypographyDemo client:visible/></Specimen>
     <Specimen name="Wordmark reveal" id="wordmark" source="/library/WordmarkReveal.tsx"><WordmarkDemo client:load/></Specimen>
     <Specimen name="Marquee" id="marquee" source="/library/Marquee.tsx"><MarqueeDemo client:load/></Specimen>
@@ -74,12 +79,16 @@ const disciplines=[["motion","Motion"],["input","Input"],["spatial-ui","Spatial 
     <Specimen name="Staggered text" id="staggered-text" source="/library/MotionPatterns.tsx"><TextWaveDemo client:load/></Specimen>
   </Discipline>
   <Discipline id="data" name="Data">
+    <Specimen name="Semantic zoom" id="semantic-zoom" source="/library/PhysicalStudies.tsx"><SemanticZoomDemo client:visible/></Specimen>
+    <Specimen name="Linked data brushing" id="linked-data-brushing" source="/library/PhysicalStudies.tsx"><LinkedBrushingDemo client:visible/></Specimen>
     <Specimen name="Zoomable timeline" id="zoomable-timeline" source="/library/AdvancedInteractions.tsx"><ZoomableTimelineDemo client:visible/></Specimen>
     <Specimen name="Chart morphing" id="chart-morphing" source="/library/InteractionStudies.tsx"><ChartMorphDemo client:visible/></Specimen>
     <div class="gallery-group" id="charts"><ChartGallery client:load/></div>
     <div class="gallery-group"><CollectionGallery group="data" client:load/></div>
   </Discipline>
   <Discipline id="materials" name="Materials">
+    <Specimen name="Elastic contour surface" id="elastic-contour-surface" source="/library/PhysicalStudies.tsx"><ContourSurfaceDemo client:visible/></Specimen>
+    <Specimen name="Dither dissolve" id="dither-dissolve" source="/library/PhysicalStudies.tsx"><DitherDissolveDemo client:visible/></Specimen>
     <Specimen name="Reactive field" id="reactive-field" source="/library/PhysicsMotion.tsx"><ReactiveFieldDemo client:visible/></Specimen>
   </Discipline>
 </main>

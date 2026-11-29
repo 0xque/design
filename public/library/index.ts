@@ -20,3 +20,4 @@ export * from "./MotionPatterns";
 export * from "./PhysicsMotion";
 export * from "./InteractionStudies";
 export * from "./AdvancedInteractions";
+export * from "./PhysicalStudies";
