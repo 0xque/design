@@ -27,16 +27,17 @@ try{
  assert.deepEqual(await page.locator(".gallery-discipline").evaluateAll(els=>els.map(el=>el.id)),ids);
  assert.deepEqual(await page.locator(".discipline-nav a").evaluateAll(els=>els.map(el=>el.hash)),ids.map(id=>"#"+id));
  assert.equal(await page.locator(".gallery-tile").count(),59);
- const featured=["morph","dynamic-relief-lighting","particle-typography","fluid-reorder-grid","workspace-docking","temporal-comparison"];
+ const featured=["fluid-reorder-grid", "linked-data-brushing", "workspace-docking", "elastic-drawer", "spotlight-search", "proximity-dock", "focus-lens", "contextual-toolbar"];
  assert.deepEqual(await page.locator("#selected .gallery-tile").evaluateAll(els=>els.map(el=>el.id)),featured);
- assert.equal(await page.locator("#selected .gallery-interaction-hint").count(),6);
+ assert.equal(await page.locator("#selected .gallery-interaction-hint").count(),8);
+ for(const [id,category] of [["morph","motion"],["dynamic-relief-lighting","materials"],["particle-typography","typography"],["temporal-comparison","data"]])assert.equal(await page.locator("#"+category+" #"+id).count(),1);
  for(const id of featured){assert.equal(await page.locator("#"+id).count(),1);assert.equal(await page.locator('[data-featured-link][href="#'+id+'"]').count(),1)}
  assert.equal(await page.locator(".discipline-nav a[aria-current=location]").getAttribute("href"),"#selected");
  await page.goto(base,{waitUntil:"networkidle"});
  await page.screenshot({path:"/tmp/selected-studies-desktop.png"});
- await page.locator('#materials [data-featured-link]').click();await page.waitForTimeout(400);
+ await page.locator('#data [data-featured-link]').click();await page.waitForTimeout(400);
  assert.equal(await page.locator(".discipline-nav a[aria-current=location]").getAttribute("href"),"#selected");
- assert.ok(await page.locator("#dynamic-relief-lighting").evaluate(el=>el.getBoundingClientRect().top>=35));
+ assert.ok(await page.locator("#linked-data-brushing").evaluate(el=>el.getBoundingClientRect().top>=35));
  assert.equal(await page.locator("a[href=\"/examples/parallax/\"],a[href=\"/orchard/\"],#foil-wordmark,.q-foil").count(),0);
  for(const id of ids){
    await page.locator('.discipline-nav a[href="#'+id+'"]').click();

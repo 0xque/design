@@ -14,7 +14,9 @@ Requires React and Motion. The gallery fixtures are not runtime dependencies.
   content, controlled collection/record IDs and onViewChange.
 - LinkedDataBrushing: provide x/y/category records, a controlled rectangular
   extent and callback. Scatter, category counts and histogram share actual
-  selected IDs. The exported brushedRecords helper returns the same selection.
+  selected IDs. Optional categoryColors maps each category to a color shared
+  across scatter points, category bars and stacked selected histogram bins.
+  The exported brushedRecords helper returns the same selection.
 - ElasticContourSurface: a fixed-edge, finite-difference damped wave field.
   Configure tension, damping, strength, radius, line count and color. Pointer
   or keyboard moves the driver, Escape releases it; offscreen simulation pauses.

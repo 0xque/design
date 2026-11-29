@@ -17,7 +17,7 @@ import {ContextualToolbarDemo,ElasticRangeDemo,VariableTypographyDemo,ZoomableTi
 import {CollectiveDragDemo,CrossSurfaceDemo,SemanticZoomDemo,LinkedBrushingDemo,ContourSurfaceDemo,DitherDissolveDemo,KineticReflowDemo,IntelligentSnappingDemo} from "../design/PhysicalGallery";
 import {WorkspaceDockingDemo,FocusLensDemo,ConnectorsDemo,MomentumDemo,InkGeometryDemo,ReliefLightingDemo,ParticleTypographyDemo,TemporalComparisonDemo} from "../design/SignatureGallery";
 const disciplines=[["selected","Selected"],["motion","Motion"],["input","Input"],["spatial-ui","Spatial UI"],["typography","Typography"],["data","Data"],["materials","Materials"]];
-const selectedStudies=[{"id":"morph","name":"Shared-element morph","discipline":"motion"},{"id":"dynamic-relief-lighting","name":"Dynamic relief lighting","discipline":"materials"},{"id":"particle-typography","name":"Particle typography","discipline":"typography"},{"id":"fluid-reorder-grid","name":"Fluid reorder grid","discipline":"input"},{"id":"workspace-docking","name":"Fluid workspace docking","discipline":"spatial-ui"},{"id":"temporal-comparison","name":"Temporal comparison","discipline":"data"}];
+const selectedStudies=[{"id":"fluid-reorder-grid","name":"Fluid reorder grid","discipline":"input"},{"id":"linked-data-brushing","name":"Linked data brushing","discipline":"data"},{"id":"workspace-docking","name":"Fluid workspace docking","discipline":"spatial-ui"},{"id":"elastic-drawer","name":"Elastic drawer","discipline":"spatial-ui"},{"id":"spotlight-search","name":"Spotlight search","discipline":"input"},{"id":"proximity-dock","name":"Proximity dock","discipline":"input"},{"id":"focus-lens","name":"Focus lens","discipline":"spatial-ui"},{"id":"contextual-toolbar","name":"Contextual toolbar","discipline":"spatial-ui"}];
 ---
 <!doctype html>
 <html lang="en">
@@ -43,14 +43,17 @@ const selectedStudies=[{"id":"morph","name":"Shared-element morph","discipline":
 <main id="overview" class="gallery">
   <h1 class="gallery-sr">Components</h1>
   <Discipline id="selected" name="Selected studies">
-    <Specimen name="Shared-element morph" id="morph" hint="Click to morph" source="/library/MorphTimeline.tsx"><MorphDemo client:load/></Specimen>
-    <Specimen name="Dynamic relief lighting" id="dynamic-relief-lighting" hint="Move the light" source="/library/SignatureMaterials.tsx"><ReliefLightingDemo client:visible/></Specimen>
-    <Specimen name="Particle typography" id="particle-typography" hint="Move across the type" source="/library/SignatureMaterials.tsx"><ParticleTypographyDemo client:visible/></Specimen>
     <Specimen name="Fluid reorder grid" id="fluid-reorder-grid" hint="Drag to reorder" source="/library/InteractionStudies.tsx"><FluidGridDemo client:visible/></Specimen>
+    <Specimen name="Linked data brushing" id="linked-data-brushing" hint="Drag to select" source="/library/PhysicalStudies.tsx"><LinkedBrushingDemo client:visible/></Specimen>
     <Specimen name="Fluid workspace docking" id="workspace-docking" hint="Drag the inspector" source="/library/SignatureStudies.tsx"><WorkspaceDockingDemo client:visible/></Specimen>
-    <Specimen name="Temporal comparison" id="temporal-comparison" hint="Explore the chart" source="/library/SignatureStudies.tsx"><TemporalComparisonDemo client:visible/></Specimen>
+    <Specimen name="Elastic drawer" id="elastic-drawer" hint="Pull the handle" source="/library/InteractionStudies.tsx"><ElasticDrawerDemo client:visible/></Specimen>
+    <Specimen name="Spotlight search" id="spotlight-search" hint="Search anything" source="/library/MotionPatterns.tsx"><SpotlightDemo client:load/></Specimen>
+    <Specimen name="Proximity dock" id="proximity-dock" hint="Move across icons" source="/library/PhysicsMotion.tsx"><ProximityDockDemo client:visible/></Specimen>
+    <Specimen name="Focus lens" id="focus-lens" hint="Explore a record" source="/library/SignatureStudies.tsx"><FocusLensDemo client:visible/></Specimen>
+    <Specimen name="Contextual toolbar" id="contextual-toolbar" hint="Select some text" source="/library/AdvancedInteractions.tsx"><ContextualToolbarDemo client:visible/></Specimen>
   </Discipline>
   <Discipline featured={selectedStudies.filter(study=>study.discipline==="motion")} id="motion" name="Motion">
+    <Specimen name="Shared-element morph" id="morph" source="/library/MorphTimeline.tsx"><MorphDemo client:load/></Specimen>
     <Specimen name="Momentum handoff" id="momentum-handoff" source="/library/SignatureStudies.tsx"><MomentumDemo client:visible/></Specimen>
     <Specimen name="Cross-surface handoff" id="cross-surface-handoff" source="/library/PhysicalStudies.tsx"><CrossSurfaceDemo client:visible/></Specimen>
     <Specimen name="Directional navigation" id="directional-navigation" source="/library/AdvancedInteractions.tsx"><DirectionalNavigationDemo client:visible/></Specimen>
@@ -68,16 +71,11 @@ const selectedStudies=[{"id":"morph","name":"Shared-element morph","discipline":
     <Specimen name="Intelligent snapping" id="intelligent-snapping" source="/library/PhysicalStudies.tsx"><IntelligentSnappingDemo client:visible/></Specimen>
     <Specimen name="Elastic range slider" id="elastic-range-slider" source="/library/AdvancedInteractions.tsx"><ElasticRangeDemo client:visible/></Specimen>
     <Specimen name="Adaptive cursor" id="adaptive-cursor" source="/library/InteractionStudies.tsx"><AdaptiveCursorDemo client:visible/></Specimen>
-    <Specimen name="Proximity dock" id="proximity-dock" source="/library/PhysicsMotion.tsx"><ProximityDockDemo client:visible/></Specimen>
-    <Specimen name="Spotlight search" id="spotlight-search" source="/library/MotionPatterns.tsx"><SpotlightDemo client:load/></Specimen>
     <Specimen name="Reading ruler" id="reading-ruler" source="/library/ReadingRuler.tsx"><ReadingDemo client:load/></Specimen>
     <Specimen name="Spring tabs" id="spring-tabs" source="/library/MotionPatterns.tsx"><TabsDemo client:load/></Specimen>
     <div class="gallery-group" id="primitives"><PrimitiveGallery group="input" client:load/></div>
   </Discipline>
   <Discipline featured={selectedStudies.filter(study=>study.discipline==="spatial-ui")} id="spatial-ui" name="Spatial UI">
-    <Specimen name="Focus lens" id="focus-lens" source="/library/SignatureStudies.tsx"><FocusLensDemo client:visible/></Specimen>
-    <Specimen name="Contextual toolbar" id="contextual-toolbar" source="/library/AdvancedInteractions.tsx"><ContextualToolbarDemo client:visible/></Specimen>
-    <Specimen name="Elastic drawer" id="elastic-drawer" source="/library/InteractionStudies.tsx"><ElasticDrawerDemo client:visible/></Specimen>
     <Specimen name="Spatial minimap" id="spatial-minimap" source="/library/InteractionStudies.tsx"><SpatialMinimapDemo client:visible/></Specimen>
     <Specimen name="Liquid menu" id="liquid-menu" source="/library/MotionPatterns.tsx"><LiquidMenuDemo client:load/></Specimen>
     <Specimen name="Activity island" id="activity-island" source="/library/MotionPatterns.tsx"><IslandDemo client:load/></Specimen>
@@ -86,6 +84,7 @@ const selectedStudies=[{"id":"morph","name":"Shared-element morph","discipline":
     <div class="gallery-group"><PrimitiveGallery group="spatial-ui" client:load/><CollectionGallery group="spatial-ui" client:load/></div>
   </Discipline>
   <Discipline featured={selectedStudies.filter(study=>study.discipline==="typography")} id="typography" name="Typography">
+    <Specimen name="Particle typography" id="particle-typography" source="/library/SignatureMaterials.tsx"><ParticleTypographyDemo client:visible/></Specimen>
     <Specimen name="Kinetic text reflow" id="kinetic-text-reflow" source="/library/PhysicalStudies.tsx"><KineticReflowDemo client:visible/></Specimen>
     <Specimen name="Variable typography" id="variable-typography" source="/library/AdvancedInteractions.tsx"><VariableTypographyDemo client:visible/></Specimen>
     <Specimen name="Wordmark reveal" id="wordmark" source="/library/WordmarkReveal.tsx"><WordmarkDemo client:load/></Specimen>
@@ -94,14 +93,15 @@ const selectedStudies=[{"id":"morph","name":"Shared-element morph","discipline":
     <Specimen name="Staggered text" id="staggered-text" source="/library/MotionPatterns.tsx"><TextWaveDemo client:load/></Specimen>
   </Discipline>
   <Discipline featured={selectedStudies.filter(study=>study.discipline==="data")} id="data" name="Data">
+    <Specimen name="Temporal comparison" id="temporal-comparison" source="/library/SignatureStudies.tsx"><TemporalComparisonDemo client:visible/></Specimen>
     <Specimen name="Semantic zoom" id="semantic-zoom" source="/library/PhysicalStudies.tsx"><SemanticZoomDemo client:visible/></Specimen>
-    <Specimen name="Linked data brushing" id="linked-data-brushing" source="/library/PhysicalStudies.tsx"><LinkedBrushingDemo client:visible/></Specimen>
     <Specimen name="Zoomable timeline" id="zoomable-timeline" source="/library/AdvancedInteractions.tsx"><ZoomableTimelineDemo client:visible/></Specimen>
     <Specimen name="Chart morphing" id="chart-morphing" source="/library/InteractionStudies.tsx"><ChartMorphDemo client:visible/></Specimen>
     <div class="gallery-group" id="charts"><ChartGallery client:load/></div>
     <div class="gallery-group"><CollectionGallery group="data" client:load/></div>
   </Discipline>
   <Discipline featured={selectedStudies.filter(study=>study.discipline==="materials")} id="materials" name="Materials">
+    <Specimen name="Dynamic relief lighting" id="dynamic-relief-lighting" source="/library/SignatureMaterials.tsx"><ReliefLightingDemo client:visible/></Specimen>
     <Specimen name="Elastic contour surface" id="elastic-contour-surface" source="/library/PhysicalStudies.tsx"><ContourSurfaceDemo client:visible/></Specimen>
     <Specimen name="Dither dissolve" id="dither-dissolve" source="/library/PhysicalStudies.tsx"><DitherDissolveDemo client:visible/></Specimen>
     <Specimen name="Reactive field" id="reactive-field" source="/library/PhysicsMotion.tsx"><ReactiveFieldDemo client:visible/></Specimen>

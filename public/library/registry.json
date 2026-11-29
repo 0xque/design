@@ -455,7 +455,7 @@
         "physics-motion.css",
         "spring-physics.ts"
       ],
-      "description": "Real rectangular selection drives category totals, plot highlights, and histogram from one dataset."
+      "description": "Rectangular brushing synchronizes scatter points, category totals and histogram counts; optional category colors carry through all three views."
     },
     {
       "name": "ElasticContourSurface",
@@ -831,11 +831,13 @@
     }
   ],
   "featuredSpecimens": [
-    "morph",
-    "dynamic-relief-lighting",
-    "particle-typography",
     "fluid-reorder-grid",
+    "linked-data-brushing",
     "workspace-docking",
-    "temporal-comparison"
+    "elastic-drawer",
+    "spotlight-search",
+    "proximity-dock",
+    "focus-lens",
+    "contextual-toolbar"
   ]
 }
