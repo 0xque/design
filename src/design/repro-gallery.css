@@ -12,8 +12,8 @@
  --study-ink:#23232b;--study-muted:#5d606b;--study-edge:#cfd1d8;--study-paper:#f0f0f3;--study-card:#e8e9ef;
  --study-active:#23242d;--study-active-ink:#fff;--study-accent:#344e87
 }
-.repro-ruler-stage{display:grid;place-items:center;padding:44px 38px;min-height:185px}
-.repro-ruler-stage>.q-reading-ruler{width:min(100%,530px);min-width:0}
+.repro-ruler-stage{display:grid;place-items:center;padding:38px;min-height:146px;box-sizing:border-box;width:100%;min-width:0;border-radius:inherit;background:#121316}
+.repro-ruler-stage>.q-reading-ruler{width:min(100%,530px);min-width:0;border-color:transparent;background:transparent;box-shadow:none}
 .repro-marker-stage{display:grid;justify-items:center;align-content:center;gap:13px;padding:27px 28px;min-height:230px}
 .repro-marker-track{position:relative;width:min(100%,485px);height:108px}
 .repro-marker-rail{position:absolute;left:16%;right:16%;height:1px;top:54px;background:var(--study-edge)}
@@ -21,11 +21,10 @@
 .repro-marker-scrub{display:flex;align-items:center;gap:11px;width:min(100%,425px)}
 .repro-marker-scrub input{width:100%;min-width:0;accent-color:var(--study-accent);cursor:pointer;margin:0}
 .repro-study-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:9px 12px;border-top:1px solid var(--study-edge)}
-.repro-ruler-footer{justify-content:flex-end}
 .repro-shape-switch,.repro-theme-switch{display:flex;align-items:center;max-width:100%;gap:3px;flex-wrap:wrap}
 .repro-study-footer button,.repro-marker-scrub .repro-replay{min-height:29px;padding:0 8px;border:1px solid transparent;border-radius:5px;color:var(--study-muted);background:transparent;font:500 11px/1 system-ui,sans-serif;white-space:nowrap;cursor:pointer}
 .repro-study-footer button:hover,.repro-marker-scrub .repro-replay:hover{background:var(--study-card);color:var(--study-ink)}
 .repro-study-footer button[aria-pressed=true]{background:var(--study-active);color:var(--study-active-ink)}
 .repro-marker-scrub .repro-replay{display:grid;place-items:center;flex:none;width:29px;padding:0;border-color:var(--study-edge);color:var(--study-ink)}
 .repro-study :is(button,input):focus-visible{outline:2px solid var(--study-accent);outline-offset:2px}
-@media(max-width:650px){.repro-ruler-stage{min-height:146px;padding:27px 18px}.repro-marker-stage{min-height:185px;padding:17px}.repro-study-footer{padding:7px 8px}.repro-study-footer button{padding:0 7px}}
+@media(max-width:650px){.repro-ruler-stage{min-height:115px;padding:22px 18px}.repro-marker-stage{min-height:185px;padding:17px}.repro-study-footer{padding:7px 8px}.repro-study-footer button{padding:0 7px}}

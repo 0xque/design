@@ -26,11 +26,7 @@ function ThemeControls({theme,onChange,label}:{theme:Theme;onChange:(theme:Theme
 }
 
 export function ReadingDemo(){
- const [theme,setTheme]=useState<Theme>("dark");
- return <div className="repro-study" data-theme={theme}>
-  <div className="repro-ruler-stage"><ReadingRuler theme={theme} defaultProgress={.36}/></div>
-  <div className="repro-study-footer repro-ruler-footer"><ThemeControls theme={theme} onChange={setTheme} label="Reading ruler theme"/></div>
- </div>;
+ return <div className="repro-ruler-stage"><ReadingRuler theme="dark" defaultProgress={.36}/></div>;
 }
 
 export function MarkerDemo(){

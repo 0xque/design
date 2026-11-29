@@ -91,10 +91,12 @@ try{
  const rb=await ruler.locator(".q-ruler-track").boundingBox();assert.ok(rb&&rb.width>rb.height);
  await page.mouse.move(rb.x+rb.width*.2,rb.y+rb.height*.5);await page.mouse.down();await page.mouse.move(rb.x+rb.width*.7,rb.y+rb.height*.5,{steps:7});await page.mouse.up();
  assert.ok(Number(await rail.inputValue())>650&&Number(await rail.inputValue())<750);
- assert.equal(await ruler.locator(".repro-reader-scroll,[data-reading-anchor]").count(),0);
- await ruler.getByRole("button",{name:"Light",exact:true}).click();
- assert.equal(await ruler.locator(".q-reading-ruler").getAttribute("data-theme"),"light");
- assert.ok(Number(await rail.inputValue())>650&&Number(await rail.inputValue())<750);
+ const stage=ruler.locator(".repro-ruler-stage");
+ assert.equal(await stage.locator(":scope > *").count(),1);
+ assert.equal(await stage.locator(":scope > .q-reading-ruler").count(),1);
+ assert.equal(await stage.getByRole("button").count(),0);
+ assert.equal(await stage.innerText(),"");
+ assert.equal(await stage.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(18, 19, 22)");
  assert.equal(await page.locator("#foil-wordmark,.q-foil").count(),0);
  const detail=page.locator("#file-disclosure details.q-file-disclosure");await detail.locator("summary").click();assert.equal(await detail.evaluate(e=>e.open),true);await detail.getByText("2 orders",{exact:false}).waitFor();await detail.locator("summary").click();await detail.evaluate(el=>new Promise((resolve,reject)=>{const start=performance.now();function tick(){if(!el.open)resolve(true);else if(performance.now()-start>2000)reject(new Error("Disclosure did not close"));else requestAnimationFrame(tick)}tick()}));assert.equal(await detail.evaluate(e=>e.open),false);
  const marker=page.locator("#spring-marker"), shape=marker.locator(".q-spring-marker path").first();
