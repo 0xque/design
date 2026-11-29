@@ -1,6 +1,6 @@
 {
   "name": "querencia-design",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "distribution": "source modules",
   "license": "AGPL-3.0",
   "dependencies": {
@@ -791,6 +791,22 @@
         "Icon.tsx"
       ],
       "description": "Brightness, WheelInput, ExclusionTabs, CopyPaste, HoldConfirm and CommandMenu. Controlled data, native keyboard interactions and semantic theme tokens."
+    },
+    {
+      "name": "VanishInput",
+      "files": [
+        "ReferenceInteractions.tsx",
+        "reference-interactions.css"
+      ],
+      "description": "Actual glyph-pixel dissolve on submit; controlled text and immediate interruption."
+    },
+    {
+      "name": "SpatialTooltip",
+      "files": [
+        "ReferenceInteractions.tsx",
+        "reference-interactions.css"
+      ],
+      "description": "Six-action floating toolbar with shared moving tooltip and configurable items."
     }
   ],
   "sourceArchive": "source.tar.gz",
@@ -828,6 +844,7 @@
       "id": "input",
       "label": "Input",
       "specimens": [
+        "vanish-input",
         "brightness",
         "wheel-input",
         "exclusion-tabs",
@@ -859,6 +876,7 @@
       "id": "spatial-ui",
       "label": "Spatial UI",
       "specimens": [
+        "spatial-tooltip",
         "command-menu",
         "scroll-linked-section-navigator",
         "constraint-aware-split-panes",

@@ -1,0 +1,27 @@
+import assert from "node:assert/strict";
+import {chromium} from "playwright";
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]});
+try{
+ const page=await browser.newPage({viewport:{width:1440,height:960}}),errors=[];
+ page.on("pageerror",e=>errors.push(e.message));
+ const base=process.env.TEST_URL||"http://127.0.0.1:18771/",wait=ms=>page.waitForTimeout(ms);
+ const ready=async id=>{const el=page.locator("#"+id);await el.scrollIntoViewIfNeeded();await page.waitForFunction(id=>!document.querySelector("#"+id+" astro-island[ssr]"),id);return el};
+ await page.goto(base,{waitUntil:"networkidle"});
+ const dock=await ready("proximity-dock"),button=dock.getByRole("button",{name:"Toggle theme"}),rail=dock.locator(".pm-dock");
+ const initial=await rail.boundingBox();await button.hover();await wait(450);const raised=await button.boundingBox(),after=await rail.boundingBox();assert.ok(raised.height>after.height);assert.ok(after.height<=initial.height+3);assert.equal(await button.evaluate(el=>getComputedStyle(el).borderRadius),"50%");await dock.screenshot({path:"/tmp/reference-dock-dark.png"});
+ await button.click();await page.waitForFunction(()=>document.documentElement.dataset.galleryTheme==="light");await page.waitForFunction(()=>!document.documentElement.classList.contains("gallery-theme-reveal"));await dock.screenshot({path:"/tmp/reference-dock-light.png"});
+ await page.getByRole("button",{name:"Light mode",exact:true}).click();await page.waitForFunction(()=>document.documentElement.dataset.galleryTheme==="dark");await page.waitForFunction(()=>!document.documentElement.classList.contains("gallery-theme-reveal"));
+ console.log("PASS dock pill geometry, magnification and actual theme reveal");
+ const spatial=await ready("spatial-tooltip"),draft=spatial.getByRole("button",{name:"Draft Mode"}),share=spatial.getByRole("button",{name:"Share"}),tip=spatial.getByRole("tooltip");
+ await draft.hover();await wait(350);assert.equal(await tip.innerText(),"Draft Mode");const a=await tip.locator(".ref-spatial-tip").boundingBox();await share.hover();await wait(350);const b=await tip.locator(".ref-spatial-tip").boundingBox();assert.equal(await tip.innerText(),"Share");assert.ok(b.x>a.x&&b.width<a.width);await spatial.screenshot({path:"/tmp/reference-spatial-tooltip.png"});await share.click();assert.equal(await spatial.locator(".ref-gallery-stage").getAttribute("data-action"),"share");await share.focus();await share.press("ArrowLeft");assert.equal(await spatial.getByRole("button",{name:"Focus Mode"}).evaluate(el=>el===document.activeElement),true);await page.keyboard.press("Escape");await tip.waitFor({state:"detached"});
+ console.log("PASS moving spatial tooltip, actual actions and keyboard navigation");
+ const tabs=await ready("exclusion-tabs"),all=tabs.getByRole("tab",{name:"All Posts"}),engineering=tabs.getByRole("tab",{name:"Engineering"}),mask=tabs.locator(".sc-tab-mask");
+ await all.click();await wait(400);const start=await mask.boundingBox();assert.equal(start.height,32);await engineering.click();await wait(500);const next=await mask.boundingBox(),eb=await engineering.boundingBox();assert.ok(Math.abs(next.width-eb.width)<=1);assert.ok(Math.abs(next.x-eb.x)<=1);assert.ok(next.width>start.width);await engineering.press("End");await wait(400);await tabs.screenshot({path:"/tmp/reference-exclusion-tabs.png"});
+ console.log("PASS variable-width exclusion mask, native tab selection and measured 32px height");
+ const vanish=await ready("vanish-input"),input=vanish.getByRole("textbox",{name:"Search"}),form=vanish.locator("form"),canvas=vanish.locator("canvas");
+ await input.fill("just hypnotize me");const box=await input.boundingBox();assert.equal(box.width,250);assert.equal(box.height,40);await vanish.screenshot({path:"/tmp/reference-vanish-input.png"});await input.press("Enter");assert.equal(await input.inputValue(),"");assert.equal(await form.getAttribute("data-vanishing"),"true");assert.equal(await vanish.locator(".ref-gallery-stage").getAttribute("data-submitted"),"just hypnotize me");await wait(80);assert.ok(await canvas.evaluate(el=>{const c=el.getContext("2d"),d=c.getImageData(0,0,el.width,el.height).data;for(let i=3;i<d.length;i+=4)if(d[i]>0)return true;return false}));await vanish.screenshot({path:"/tmp/reference-vanish-particles.png"});await input.fill("second search");assert.equal(await form.getAttribute("data-vanishing"),"false");assert.equal(await input.inputValue(),"second search");await input.press("Enter");await page.waitForFunction(()=>document.querySelector("#vanish-input form").dataset.vanishing==="false");assert.equal(await input.inputValue(),"");
+ console.log("PASS real glyph pixels, measured input, submit and interruptible dissolve");
+ for(const width of [390,320]){await page.setViewportSize({width,height:844});for(const id of ["proximity-dock","spatial-tooltip","exclusion-tabs","vanish-input"]){const el=await ready(id);assert.ok(await el.evaluate(e=>e.scrollWidth<=e.clientWidth+2),id+" overflow");assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)}}
+ await page.emulateMedia({reducedMotion:"reduce"});await input.fill("instant");await input.press("Enter");assert.equal(await form.getAttribute("data-vanishing"),"false");assert.equal(await input.inputValue(),"");
+ assert.deepEqual(errors,[]);console.log("PASS mobile, reduced motion and no browser errors");
+}finally{await browser.close()}

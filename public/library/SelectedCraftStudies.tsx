@@ -3,6 +3,7 @@
 import {useEffect, useId, useLayoutEffect, useRef, useState} from "react";
 import type {CSSProperties, ReactNode} from "react";
 import {Icon} from "./Icon";
+import {motion,useReducedMotion} from "motion/react";
 import "./selected-craft-studies.css";
 
 type Styled = {className?: string; style?: CSSProperties};
@@ -53,18 +54,15 @@ export function WheelInput({value, onValueChange, minYear = 2010, maxYear = 2030
   </div><output>{months[month - 1]} {day}, {year}</output></div>;
 }
 
-export type ExclusionTab = {id: string; label: string; content: ReactNode};
-export type ExclusionTabsProps = Styled & {items: readonly ExclusionTab[]; value: string; onValueChange: (value: string) => void; label?: string};
-export function ExclusionTabs({items, value, onValueChange, label = "Workspace views", className = "", style}: ExclusionTabsProps) {
-  const id = useId(), buttons = useRef<(HTMLButtonElement | null)[]>([]), active = Math.max(0, items.findIndex(item => item.id === value));
-  return <div className={"sc-root sc-tabs " + className} style={style}><div role="tablist" aria-label={label} className="sc-tab-track">
-    <i className="sc-tab-mask" aria-hidden="true" style={{width: `calc((100% - 8px) / ${Math.max(1, items.length)})`, transform: `translateX(${active * 100}%)`}}/>
-    {items.map((item, index) => <button type="button" key={item.id} role="tab" id={`${id}-tab-${index}`} aria-controls={`${id}-panel`} aria-selected={index === active} tabIndex={index === active ? 0 : -1} ref={node => {buttons.current[index] = node;}} onClick={() => onValueChange(item.id)} onKeyDown={event => {
-      if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
-      event.preventDefault(); const next = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + items.length) % items.length;
-      const item = items[next]; if (item) {onValueChange(item.id); buttons.current[next]?.focus();}
-    }}>{item.label}</button>)}
-  </div>{items[active] && <div className="sc-tab-panel" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${active}`} tabIndex={0}>{items[active].content}</div>}</div>;
+export type ExclusionTab = {id:string;label:string;content?:ReactNode};
+export type ExclusionTabsProps=Styled&{items:readonly ExclusionTab[];value:string;onValueChange:(value:string)=>void;label?:string;showPanel?:boolean};
+export function ExclusionTabs({items,value,onValueChange,label="Workspace views",showPanel=true,className="",style}:ExclusionTabsProps){
+ const id=useId(),track=useRef<HTMLDivElement>(null),buttons=useRef<(HTMLButtonElement|null)[]>([]),active=Math.max(0,items.findIndex(item=>item.id===value)),still=useReducedMotion(),[pose,setPose]=useState({left:0,width:0});
+ useLayoutEffect(()=>{const el=track.current;if(!el)return;const measure=()=>{const b=buttons.current[active];if(b)setPose({left:b.offsetLeft,width:b.offsetWidth})};measure();const ro=new ResizeObserver(measure);ro.observe(el);buttons.current.forEach(b=>{if(b)ro.observe(b)});return()=>ro.disconnect()},[active,items]);
+ return <div className={"sc-root sc-tabs "+className} style={style}><div className="sc-tab-scroll"><div ref={track} role="tablist" aria-label={label} className="sc-tab-track">
+ {pose.width>0&&<motion.i className="sc-tab-mask" aria-hidden="true" initial={false} animate={{left:pose.left,width:pose.width}} transition={still?{duration:0}:{type:"spring",stiffness:420,damping:35,mass:.75}}/>}
+ {items.map((item,index)=><button type="button" key={item.id} role="tab" id={id+"-tab-"+index} aria-controls={id+"-panel"} aria-selected={index===active} tabIndex={index===active?0:-1} ref={node=>{buttons.current[index]=node}} onClick={()=>onValueChange(item.id)} onKeyDown={e=>{if(!["ArrowRight","ArrowLeft","Home","End"].includes(e.key))return;e.preventDefault();const next=e.key==="Home"?0:e.key==="End"?items.length-1:(index+(e.key==="ArrowRight"?1:-1)+items.length)%items.length;if(items[next]){onValueChange(items[next].id);buttons.current[next]?.focus()}}}><span>{item.label}</span></button>)}
+ </div></div>{items[active]&&<div className={showPanel?"sc-tab-panel":"sc-tab-panel sc-tab-panel-sr"} role="tabpanel" id={id+"-panel"} aria-labelledby={id+"-tab-"+active} tabIndex={showPanel?0:-1}>{items[active].content}</div>}</div>
 }
 
 export type CraftSwatch = {name: string; color: string};

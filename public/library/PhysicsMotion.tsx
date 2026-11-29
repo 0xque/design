@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useId,useRef,useState,useMemo} from "react";
+import {Fragment,useEffect,useId,useRef,useState,useMemo} from "react";
 import type {CSSProperties,ReactNode,PointerEvent as ReactPointerEvent,KeyboardEvent} from "react";
 import {DEFAULT_SPRING,SPRING_PRESETS,springStep,springSettled,springResponse,normalizeSpring,type SpringConfig,type SpringState} from "./spring-physics";
 import "./physics-motion.css";
@@ -64,26 +64,27 @@ export function MorphToolbar({mode,onModeChange,tools,selected,onSelect,children
   {children&&<div className="pm-tool-panel" id={id} inert={mode!=="panel"} aria-hidden={mode!=="panel"}>{children}</div>}
  </div>
 }
-export type DockItem={id:string;label:string;icon:ReactNode;disabled?:boolean};
+export type DockItem={id:string;label:string;icon:ReactNode;disabled?:boolean;separatorBefore?:boolean};
 export type ProximityDockProps=Styled&{items:readonly DockItem[];selected?:string;onSelect?:(id:string)=>void;radius?:number;baseSize?:number;magnification?:number;spring?:SpringConfig;label?:string};
-export function ProximityDock({items,selected,onSelect,radius=106,baseSize=38,magnification=1.8,spring={stiffness:350,damping:27,mass:.7},label="Dock",className="",style}:ProximityDockProps){
+export function ProximityDock({items,selected,onSelect,radius=106,baseSize=40,magnification=1.8,spring={stiffness:350,damping:27,mass:.7},label="Dock",className="",style}:ProximityDockProps){
  const host=useRef<HTMLDivElement>(null),buttons=useRef<(HTMLButtonElement|null)[]>([]),[available,setAvailable]=useState(420),[pointer,setPointer]=useState<number|null>(null),[focus,setFocus]=useState<number|null>(null);
  const safeMag=clamp(magnification,1,2.6),safeRadius=clamp(radius,20,500);
  useEffect(()=>{const el=host.current;if(!el)return;const ro=new ResizeObserver(()=>setAvailable(el.clientWidth));ro.observe(el);setAvailable(el.clientWidth);return()=>ro.disconnect()},[]);
- const n=Math.max(1,items.length),gap=6;
- // Reserve space for a magnified neighborhood and keep all targets inside the container.
- const unit=Math.max(18,Math.min(baseSize,(available-22-gap*(n-1))/(n+Math.min(n,3)*(safeMag-1))));
- const restWidth=n*unit+(n-1)*gap,restLeft=(available-restWidth)/2;
- const focal=focus!==null?restLeft+(unit+gap)*focus+unit/2:pointer;
- const targets=items.map((_,i)=>{const center=restLeft+i*(unit+gap)+unit/2;return focal===null?1:1+(safeMag-1)*Math.exp(-.5*((center-focal)/(safeRadius*.43))**2)});
+ const n=Math.max(1,items.length),gap=8,separators=items.filter((item,i)=>i>0&&item.separatorBefore).length,extra=separators*(gap+1);
+ // The reference's resting circles are 40px. Compress only when the host demands it.
+ const unit=Math.max(12,Math.min(baseSize,(available-20-gap*(n-1)-extra)/n));
+ const restWidth=n*unit+(n-1)*gap+extra,restLeft=(available-restWidth)/2;
+ const centers=items.map((_,i)=>restLeft+i*(unit+gap)+unit/2+items.slice(1,i+1).filter(item=>item.separatorBefore).length*(gap+1));
+ const focal=focus!==null?centers[focus]:pointer;
+ const targets=items.map((_,i)=>focal===null?1:1+(safeMag-1)*Math.exp(-.5*((centers[i]-focal)/(safeRadius*.43))**2));
  const scales=useSpringVector(targets,spring);
- const sum=scales.reduce((s,v)=>s+unit*Math.max(1,v),0)+gap*(n-1)+16,fit=Math.min(1,Math.max(1,available-2)/Math.max(1,sum));
- const nearest=focal===null?-1:Math.max(0,Math.min(n-1,Math.round((focal-restLeft-unit/2)/(unit+gap))));
+ const sum=scales.reduce((s,v)=>s+unit*Math.max(1,v),0),fit=Math.min(1,Math.max(1,available-20-gap*(n-1)-extra)/Math.max(1,sum));
+ const nearest=focal===null?-1:centers.reduce((best,x,i)=>Math.abs(x-focal)<Math.abs(centers[best]-focal)?i:best,0);
  function move(e:ReactPointerEvent){if(e.pointerType==="touch")return;const b=host.current?.getBoundingClientRect();if(b){setFocus(null);setPointer(e.clientX-b.left)}}
  function keys(e:KeyboardEvent<HTMLButtonElement>,i:number){if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.preventDefault();const enabled=items.map((item,j)=>!item.disabled?j:-1).filter(j=>j>=0);if(!enabled.length)return;const at=enabled.indexOf(i),next=e.key==="Home"?enabled[0]:e.key==="End"?enabled.at(-1)!:enabled[(at+(e.key==="ArrowRight"?1:-1)+enabled.length)%enabled.length];buttons.current[next]?.focus()}
  return <div ref={host} className={"pm-dock-host "+className} style={style} onPointerMove={move} onPointerLeave={()=>setPointer(null)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocus(null)}}>
-  <div className="pm pm-dock" role="toolbar" aria-label={label} style={{gap}}>
-   {items.map((item,i)=>{const scale=Math.max(1,scales[i]??1),size=unit*scale*fit,hot=nearest===i&&(pointer!==null||focus!==null);return <button ref={el=>{buttons.current[i]=el}} key={item.id} type="button" disabled={item.disabled} aria-label={item.label} aria-pressed={selected===item.id} className="pm-dock-button" data-scale={scale.toFixed(4)} style={{width:size,height:size,"--pm-dock-icon":Math.max(12,size*.43)+"px","--pm-dock-glow":clamp((scale-1)/(safeMag-1||1))} as CSSProperties} onFocus={()=>{setPointer(null);setFocus(i)}} onKeyDown={e=>keys(e,i)} onClick={()=>onSelect?.(item.id)}>{item.icon}<span className="pm-dock-tip" aria-hidden="true" data-visible={hot}>{item.label}</span><i className="pm-dock-dot" aria-hidden="true"/></button>})}
+  <div className="pm pm-dock" role="toolbar" aria-label={label} style={{gap,"--pm-dock-base":unit+"px"} as CSSProperties}>
+   {items.map((item,i)=>{const scale=Math.max(1,scales[i]??1),size=unit*scale*fit,hot=nearest===i&&(pointer!==null||focus!==null);return <Fragment key={item.id}>{i>0&&item.separatorBefore&&<span className="pm-dock-separator" aria-hidden="true"/>}<button ref={el=>{buttons.current[i]=el}} type="button" disabled={item.disabled} aria-label={item.label} aria-pressed={selected===item.id} className="pm-dock-button" data-scale={scale.toFixed(4)} style={{width:size,height:size,"--pm-dock-icon":Math.max(12,size*.51)+"px","--pm-dock-glow":clamp((scale-1)/(safeMag-1||1))} as CSSProperties} onFocus={()=>{setPointer(null);setFocus(i)}} onKeyDown={e=>keys(e,i)} onClick={()=>onSelect?.(item.id)}>{item.icon}<span className="pm-dock-tip" aria-hidden="true" data-visible={hot}>{item.label}</span><i className="pm-dock-dot" aria-hidden="true"/></button></Fragment>})}
   </div>
  </div>
 }

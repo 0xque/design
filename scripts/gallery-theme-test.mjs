@@ -34,7 +34,7 @@ try {
   assert.ok(dark.length >= 65);
   assert.ok(dark.every(color => color === "rgb(17, 17, 20)"));
 
-  const canvases = await page.locator(".gallery-stage canvas").all();
+  const canvases = await page.locator(".gallery-stage canvas:not(.ref-vanish-particles)").all();
   assert.equal(canvases.length, 4);
 
   async function readCanvases(previous = []) {

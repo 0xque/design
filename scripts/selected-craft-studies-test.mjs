@@ -11,10 +11,10 @@ try{
  await page.goto(base,{waitUntil:"networkidle"});
  const ids=["brightness","wheel-input","exclusion-tabs","copy-paste","hold-enter-to-confirm","command-menu"];
  const ready=async id=>{const tile=page.locator("#"+id);await tile.scrollIntoViewIfNeeded();await page.waitForFunction(id=>!document.querySelector("#"+id+" astro-island[ssr]"),id);return tile;};
- assert.equal(await page.locator(".gallery-tile").count(),74);
+ assert.equal(await page.locator(".gallery-tile").count(),76);
  for(const id of ids){assert.equal(await page.locator("#"+id).count(),1);assert.equal(await page.locator("#"+id+" .gallery-caption a").getAttribute("href"),"/library/SelectedCraftStudies.tsx");}
  for(const file of ["SelectedCraftStudies.tsx","selected-craft-studies.css","index.ts"]){const response=await page.request.get(base+"library/"+file);assert.equal(response.status(),200);assert.equal(await response.text(),await readFile("src/library/"+file,"utf8"));}
- results.push("PASS 74 specimens, six unique cards and matching source downloads");
+ results.push("PASS 76 specimens, six unique cards and matching source downloads");
  const bright=await ready("brightness"),slider=bright.getByRole("slider");
  await slider.focus();await slider.press("End");assert.equal(await slider.getAttribute("aria-valuenow"),"100");assert.equal(await bright.locator(".sc-light-preview").evaluate(el=>getComputedStyle(el).filter),"brightness(1)");
  await slider.press("Home");assert.equal(await bright.locator(".sc-light-preview").evaluate(el=>getComputedStyle(el).filter),"brightness(0)");
@@ -27,7 +27,7 @@ try{
  await month.evaluate(el=>{el.scrollTop=6*36;});await page.waitForFunction(()=>document.querySelector('#wheel-input output')?.textContent==='July 28, 2025');
  await month.getByRole("option",{name:"August",exact:true}).click();assert.equal(await wheel.locator("output").innerText(),"August 28, 2025");
  results.push("PASS wheel keyboard, native scroll, pointer selection and leap-year day clamping");
- const tabs=await ready("exclusion-tabs");await tabs.getByRole("tab",{name:"Overview"}).focus();await page.keyboard.press("ArrowRight");assert.equal(await tabs.getByRole("tab",{selected:true}).innerText(),"Research");assert.equal(await tabs.getByRole("tabpanel").innerText(),"Two notebooks with field notes.");await page.keyboard.press("End");assert.equal(await tabs.getByRole("tab",{selected:true}).innerText(),"Archive");await tabs.getByRole("tab",{name:"Updates"}).click();assert.equal(await tabs.getByRole("tabpanel").innerText(),"One update since your last visit.");
+ const tabs=await ready("exclusion-tabs");await tabs.getByRole("tab",{name:"All Posts"}).focus();await page.keyboard.press("ArrowRight");assert.equal(await tabs.getByRole("tab",{selected:true}).innerText(),"Engineering");assert.equal(await tabs.getByRole("tabpanel").innerText(),"Engineering posts");await page.keyboard.press("End");assert.equal(await tabs.getByRole("tab",{selected:true}).innerText(),"Changelog");await tabs.getByRole("tab",{name:"Press"}).click();assert.equal(await tabs.getByRole("tabpanel").innerText(),"Press posts");
  results.push("PASS tabs keyboard, pointer, focus and linked panel content");
  const copy=await ready("copy-paste"),paste=copy.getByRole("button",{name:"Paste",exact:true});assert.equal(await paste.isDisabled(),true);await copy.getByRole("button",{name:"Rose",exact:true}).click();await copy.getByRole("button",{name:"Copy",exact:true}).click();await paste.click();assert.equal(await copy.locator('.sc-paste-canvas i[aria-label="Rose"]').count(),1);
  const native=await copy.locator(".sc-root").evaluate(el=>{const data=new DataTransfer();el.dispatchEvent(new ClipboardEvent("copy",{bubbles:true,cancelable:true,clipboardData:data}));const name=data.getData("text/plain");data.setData("text/plain","Mint");el.dispatchEvent(new ClipboardEvent("paste",{bubbles:true,cancelable:true,clipboardData:data}));return name;});assert.equal(native,"Rose");assert.equal(await copy.locator('.sc-paste-canvas i[aria-label="Mint"]').count(),1);

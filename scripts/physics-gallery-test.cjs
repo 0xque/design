@@ -46,14 +46,14 @@ const base=process.env.BASE_URL||'http://127.0.0.1:4327';
  assert.equal(await toolbar.getByRole('button',{name:'Pen',exact:true}).getAttribute('aria-pressed'),'true');
  await toolbar.screenshot({path:'/tmp/physics-toolbar.png'});
  const dock=await ready('proximity-dock');
- const files=dock.getByRole('button',{name:'Files',exact:true});
+ const files=dock.getByRole('button',{name:'Craft',exact:true});
  await files.hover();await wait(550);
  const scales=await dock.locator('.pm-dock-button').evaluateAll(nodes=>nodes.map(n=>Number(n.dataset.scale)));
  assert.ok(Math.max(...scales)>1.45);
  assert.ok(scales[1]>scales[6]);
  await dock.screenshot({path:'/tmp/physics-dock.png'});
  await files.click();assert.equal(await files.getAttribute('aria-pressed'),'true');
- await files.focus();await page.keyboard.press('ArrowRight');assert.equal(await dock.getByRole('button',{name:'Layers',exact:true}).evaluate(el=>document.activeElement===el),true);
+ await files.focus();await page.keyboard.press('ArrowRight');assert.equal(await dock.getByRole('button',{name:'Writing',exact:true}).evaluate(el=>document.activeElement===el),true);
  await page.mouse.move(2,2);await page.evaluate(()=>document.activeElement?.blur());await wait(900);
  const field=await ready('reactive-field');
  const canvas=field.locator('canvas');const box=await canvas.boundingBox();
@@ -83,7 +83,7 @@ const base=process.env.BASE_URL||'http://127.0.0.1:4327';
  for(const id of ['interruptible-card','morph-toolbar','proximity-dock','reactive-field','spring-playground']){
   const tile=await ready(id);assert.ok(await tile.evaluate(el=>el.scrollWidth<=el.clientWidth+2),id+' horizontal overflow');
  }
- const mobile=await ready('proximity-dock');await mobile.getByRole('button',{name:'Files',exact:true}).focus();await wait(500);
+ const mobile=await ready('proximity-dock');await mobile.getByRole('button',{name:'Craft',exact:true}).focus();await wait(500);
  assert.ok(await mobile.evaluate(el=>el.scrollWidth<=el.clientWidth+2));
  await mobile.screenshot({path:'/tmp/physics-dock-mobile.png'});
  await page.emulateMedia({reducedMotion:'reduce'});await page.reload({waitUntil:'networkidle'});
