@@ -41,6 +41,9 @@ area chart. Place it in a relative .q-data-readout-host with a normalized
 anchor, title, rows and optional extra content. Set anchorViewBox when the
 anchor is in the direct SVG child's viewBox; measured letterboxing is included.
 The native Bklit panel, typography, spring motion and theme tokens are shared.
+Use size="compact" for dense plots: smaller padding, markers and typography,
+with real layout sizing rather than a transform. TemporalComparison opts in;
+other charts retain their default density.
 ChartMorph uses the same adapter. Use the complete source archive for the
 vendored chart modules, utility imports and Tailwind setup (rather than only
 copying the two adapter files). No new npm packages are required in this repo.

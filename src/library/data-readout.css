@@ -5,3 +5,18 @@
 .q-data-readout [data-bklit-tooltip-panel]{min-width:min(160px,100%);max-width:100%}
 .q-data-readout-delta{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:8px;border-top:1px solid var(--border,#ffffff18);color:var(--chart-tooltip-muted,#b0b0ba);font-size:var(--text-sm,14px);line-height:var(--text-sm--line-height,1.42857)}
 .q-data-readout-delta strong{font:inherit;font-weight:var(--font-weight-medium,550);font-variant-numeric:tabular-nums;color:var(--chart-tooltip-foreground,#f4f4f5);white-space:nowrap}
+
+/* Compact Bklit density: keep the same panel and springs; use real layout
+   dimensions so the native measurement, flipping and clamping remain correct. */
+.q-data-readout-host > .q-data-readout--compact{--radius-xl:12px;--text-sm:12px;--text-sm--line-height:16px;min-width:min(116px,calc(100% - 10px))}
+.q-data-readout--compact [data-bklit-tooltip-panel]{min-width:min(116px,100%)}
+.q-data-readout--compact [data-bklit-tooltip-header]{padding:6px 9px;font-size:12px;line-height:16px}
+.q-data-readout--compact [data-bklit-tooltip-body]{padding:6px 9px}
+.q-data-readout--compact [data-bklit-tooltip-body]>.space-y-2{display:grid;gap:3px}
+.q-data-readout--compact [data-bklit-tooltip-body]>.space-y-2>*{margin-block:0}
+.q-data-readout--compact [data-bklit-tooltip-row]{gap:12px;font-size:12px;line-height:16px}
+.q-data-readout--compact [data-bklit-tooltip-row]>div{gap:6px}
+.q-data-readout--compact [data-bklit-tooltip-marker]{width:6px;height:6px}
+.q-data-readout--compact [data-bklit-tooltip-value],.q-data-readout--compact [data-bklit-tooltip-row] .text-chart-tooltip-muted{font-size:12px;line-height:16px}
+.q-data-readout--compact [data-bklit-tooltip-body]>.mt-2{margin-top:5px}
+.q-data-readout--compact .q-data-readout-delta{gap:12px;padding-top:5px;font-size:12px;line-height:16px}
