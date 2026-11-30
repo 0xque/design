@@ -55,7 +55,10 @@ export function FileDisclosure({filename,subtitle,entries=[],changes=[],command,
   if(next==="copied")resetTimer.current=setTimeout(()=>{if(token===request.current)setStatus("idle")},1800);
  }
  const phase=Math.max(0,Math.min(1,progress)),settled=expanded&&progress===1;
- return <details className={"q-file-disclosure "+className} open={present} data-theme={theme} data-expanded={expanded} data-progress={progress.toFixed(4)} style={style}>
+ // Expose the closed endpoint only after the native disclosure has actually closed.
+ // Rounding an in-flight value near zero can otherwise announce completion early.
+ const reportedProgress=!present?0:progress===0?Number.EPSILON:progress;
+ return <details className={"q-file-disclosure "+className} open={present} data-theme={theme} data-expanded={expanded} data-progress={reportedProgress} style={style}>
   <summary ref={summary} aria-expanded={expanded} aria-controls={panelId} onClick={e=>{e.preventDefault();change(!expanded)}}>
    <span className="q-file-icon"><FileIcon/></span>
    <span className="q-file-heading"><span className="q-file-name">{filename}</span>{subtitle&&<small>{subtitle}</small>}</span>
