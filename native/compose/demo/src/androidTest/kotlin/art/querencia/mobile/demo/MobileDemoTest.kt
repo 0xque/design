@@ -2,19 +2,30 @@
 // Copyright (c) 2026 0xQuerencia
 package art.querencia.mobile.demo
 
+import android.graphics.Bitmap
+import android.view.KeyEvent
+import android.view.ViewConfiguration
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
-import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performKeyInput
-import androidx.compose.ui.test.pressKey
-import androidx.compose.ui.test.performSemanticsAction
-import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
-import androidx.test.espresso.Espresso.pressBack
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pressKey
+import androidx.test.platform.app.InstrumentationRegistry
+import java.io.File
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -24,6 +35,7 @@ class MobileDemoTest {
     @Test fun drawerHasAnAccessibleOpenControlAndBackDismisses() {
         rule.onNodeWithContentDescription("Open demo drawer").performClick()
         rule.onNodeWithText("Gesture drawer").assertIsDisplayed()
+        capture("native-demo-dark-drawer")
         pressBack()
         rule.onNodeWithContentDescription("Open demo drawer").assertIsDisplayed()
     }
@@ -56,8 +68,73 @@ class MobileDemoTest {
         rule.onNodeWithText("Inspect item").assertIsFocused()
             .performKeyInput { pressKey(Key.DirectionDown) }
         rule.onNodeWithText("Duplicate item").assertIsFocused()
-            .performKeyInput { pressKey(Key.Enter) }
+        capture("native-demo-keyboard-menu")
+        rule.onNodeWithText("Duplicate item").performKeyInput { pressKey(Key.Enter) }
         rule.onNodeWithText("Duplicated sample item").assertExists()
+    }
+
+    @Test fun heldDrawerDragFollowsThePointerAndCancelRestoresTheBackground() {
+        val root = rule.onRoot().fetchSemanticsNode().boundsInRoot
+        val handle = rule.onNodeWithContentDescription("Open demo drawer").fetchSemanticsNode().boundsInRoot
+        val start = handle.center - root.topLeft
+        val firstDistance = root.height * 0.22f
+        val nextDistance = root.height * 0.12f
+        rule.onRoot().performTouchInput {
+            down(start)
+            moveTo(start + Offset(0f, -firstDistance), delayMillis = 160)
+        }
+        val firstTop = rule.onNodeWithText("Gesture drawer").fetchSemanticsNode().boundsInRoot.top
+        assertTrue("The sheet must remain partially open while the pointer is held", firstTop > root.center.y)
+        capture("native-demo-drawer-partial")
+        rule.onRoot().performTouchInput {
+            moveTo(start + Offset(0f, -firstDistance - nextDistance), delayMillis = 160)
+        }
+        val secondTop = rule.onNodeWithText("Gesture drawer").fetchSemanticsNode().boundsInRoot.top
+        assertEquals("Sheet travel must match held pointer travel", nextDistance, firstTop - secondTop, 3f)
+        rule.onRoot().performTouchInput { cancel() }
+        rule.onNodeWithContentDescription("Open demo drawer").assertIsDisplayed()
+        rule.onNodeWithText("Gesture drawer").assertDoesNotExist()
+        capture("native-demo-drawer-cancelled")
+    }
+
+    @Test fun favoriteGripPreviewsCancelsAndCommitsOnlyOnDrop() {
+        rule.onNodeWithContentDescription("Reorder Sketch").performScrollTo()
+        rule.onNodeWithContentDescription("Reorder Read").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Reorder Sketch").assertIsDisplayed()
+        val root = rule.onRoot().fetchSemanticsNode().boundsInRoot
+        val grip = rule.onNodeWithContentDescription("Reorder Read").fetchSemanticsNode().boundsInRoot
+        val secondRow = rule.onNode(hasText("Sketch") and hasClickAction()).fetchSemanticsNode().boundsInRoot
+        val firstTop = rule.onNodeWithText("Read", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot.top
+        val start = grip.center - root.topLeft
+        val travel = secondRow.height * 0.85f + ViewConfiguration.get(rule.activity).scaledTouchSlop
+        val end = start + Offset(0f, travel)
+        assertTrue("The measured gesture must stay inside the viewport", end.y < root.height)
+        rule.onRoot().performTouchInput {
+            down(start)
+            moveTo(start + Offset(0f, travel / 2), delayMillis = 120)
+            moveTo(end, delayMillis = 120)
+        }
+        val previewTop = rule.onNodeWithText("Read", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot.top
+        assertTrue("The row must follow the held grip", previewTop > firstTop + secondRow.height / 2)
+        rule.onNodeWithText("Choose an item or reorder the list.").assertExists()
+        capture("native-demo-favorites-preview")
+        rule.onRoot().performTouchInput { cancel() }
+        rule.onNodeWithText("Choose an item or reorder the list.").assertExists()
+        val restoredTop = rule.onNodeWithText("Read", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot.top
+        assertEquals("Cancellation restores the initial row position", firstTop, restoredTop, 3f)
+        capture("native-demo-favorites-cancelled")
+        rule.onRoot().performTouchInput {
+            down(start)
+            moveTo(start + Offset(0f, travel / 2), delayMillis = 120)
+            moveTo(end, delayMillis = 120)
+            up()
+        }
+        rule.onNodeWithText("Order saved: Sketch, Read, Listen").assertExists()
+        val sketchTop = rule.onNodeWithText("Sketch", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot.top
+        val readTop = rule.onNodeWithText("Read", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot.top
+        assertTrue("Committed order must match the preview", sketchTop < readTop)
+        rule.onNodeWithText("Show details").assertDoesNotExist()
+        capture("native-demo-favorites-drop")
     }
 
     @Test fun lightThemeAndReducedMotionKeepTheSameCommands() {
@@ -67,5 +144,21 @@ class MobileDemoTest {
         rule.onNodeWithText("Gesture drawer").assertIsDisplayed()
         rule.onNodeWithContentDescription("Close demo drawer").performClick()
         rule.onNodeWithContentDescription("Open demo drawer").assertIsDisplayed()
+        capture("native-demo-light-reduced-motion")
+    }
+
+    private fun pressBack() {
+        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+    }
+
+    private fun capture(name: String) {
+        rule.waitForIdle()
+        val bitmap = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
+            ?: error("Android could not capture the native sample")
+        val label = InstrumentationRegistry.getArguments().getString("evidenceLabel", "default")
+            .replace(Regex("[^A-Za-z0-9_-]"), "_")
+        val directory = File(rule.activity.getExternalFilesDir(null), "smoke/$label").apply { mkdirs() }
+        File(directory, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        bitmap.recycle()
     }
 }

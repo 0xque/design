@@ -20,7 +20,7 @@ adb install -r demo/build/outputs/apk/debug/demo-debug.apk
 adb shell am start -n art.querencia.mobile.demo/.DemoActivity
 ```
 
-A connected emulator/device can run the five native interaction checks:
+A connected emulator/device can run the seven native interaction checks:
 
 ```bash
 ./gradlew :demo:connectedDebugAndroidTest
@@ -123,7 +123,10 @@ and cancel the drawer and reorder gesture. Test Menu/Shift+F10, Tab, arrows, Bac
 TalkBack actions, Android animation scale 0, and the explicit Reduced motion toggle.
 Inspect the anchored menu near the top/bottom corners and after rotation. Native JVM
 tests cover unequal item heights, cancellation, stale state, cutouts, velocity thresholds
-and popup clamping; interaction tests cover the ordinary accessible command paths.
+and popup clamping. Native interaction tests hold real pointers to verify drawer travel,
+Favorites preview, cancellation and drop, and exercise keyboard focus and ordinary commands.
+Actual Android screenshots are written to the sample app's external-files `smoke/<evidenceLabel>/`
+directory. These captures are separate from browser documentation screenshots.
 
 ## License
 
