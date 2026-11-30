@@ -68,6 +68,7 @@ const selectedStudies=[{"id":"fluid-reorder-grid","name":"Fluid reorder grid","d
 <header class="gallery-header">
   <a class="gallery-home" href="/" aria-label="Design home"><svg width="21" height="21" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M40 32H176V80H88Q80 80 80 88V176H32V40Q32 32 40 32Z"/><rect x="108" y="108" width="116" height="116" rx="8"/></svg><span>design.</span></a>
   <div class="gallery-header-actions" id="source">
+    <a class="gallery-mobile-link" href="/mobile/">Mobile</a>
     <button type="button" class="gallery-icon-button gallery-theme-toggle" aria-label="Light mode" aria-pressed="false" hidden>
       <ThemeMorphIcon size={19}/>
     </button>
@@ -164,59 +165,7 @@ const selectedStudies=[{"id":"fluid-reorder-grid","name":"Fluid reorder grid","d
 </main>
 <script src="../design/gallery-scroll.ts"></script>
 <script>
-const root = document.documentElement;
-const toggle = document.querySelector<HTMLButtonElement>(".gallery-theme-toggle");
-const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-
-function updateTheme(light: boolean) {
-  root.dataset.galleryTheme = light ? "light" : "dark";
-  root.classList.toggle("dark", !light);
-  toggle?.setAttribute("aria-pressed", String(light));
-  const canvasColor = getComputedStyle(root).getPropertyValue("--color-surface-canvas").trim();
-  if (themeColor && canvasColor) themeColor.content = canvasColor;
-}
-
-if (toggle) {
-  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  let transition: ViewTransition | undefined;
-  updateTheme(root.dataset.galleryTheme === "light");
-  toggle.hidden = false;
-  toggle.addEventListener("click", () => {
-    if (transition) return;
-    const light = root.dataset.galleryTheme !== "light";
-    const applyTheme = () => {
-      updateTheme(light);
-      try { localStorage.setItem("design-theme", light ? "light" : "dark"); } catch {}
-      window.dispatchEvent(new Event("gallery-theme-change"));
-    };
-
-    if (!document.startViewTransition || reduceMotion.matches) {
-      applyTheme();
-      return;
-    }
-
-    const dockOrigin = document.activeElement?.closest<HTMLElement>('.pm-dock-button[aria-label="Toggle theme"]');
-    const origin = dockOrigin ?? toggle;
-    const glyph = origin.querySelector<SVGSVGElement>(".q-theme-morph");
-    glyph?.classList.add("gallery-theme-origin");
-    const { left, top, width, height } = origin.getBoundingClientRect();
-    const x = left + width / 2;
-    const y = top + height / 2;
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    root.style.setProperty("--gallery-reveal-origin", `${x}px ${y}px`);
-    root.style.setProperty("--gallery-reveal-radius", `${Math.ceil(radius)}px`);
-    root.classList.add("gallery-theme-reveal");
-    transition = document.startViewTransition(applyTheme);
-    const cleanup = () => {
-      transition = undefined;
-      glyph?.classList.remove("gallery-theme-origin");
-      root.classList.remove("gallery-theme-reveal");
-      root.style.removeProperty("--gallery-reveal-origin");
-      root.style.removeProperty("--gallery-reveal-radius");
-    };
-    void transition.finished.then(cleanup, cleanup);
-  });
-}
+import "../design/gallery-theme";
 
 const nav=document.querySelector<HTMLElement>(".discipline-nav");
 const links=Array.from(document.querySelectorAll<HTMLAnchorElement>(".discipline-nav a"));

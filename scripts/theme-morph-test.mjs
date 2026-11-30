@@ -15,15 +15,42 @@ try{
  const sample=async(el,click)=>{
   await page.evaluate(()=>{window.__themeSamples=[];window.__sampleRunning=true});
   const handle=await el.elementHandle();
+  // Keep the actual transition object without disturbing live rendering. A busy
+  // CI compositor can skip every RAF inside the short overshoot interval.
+  await page.evaluate(e=>{
+   window.__themeTransition=null;
+   const capture=event=>{
+    if(event.target!==e||event.propertyName!=="--q-theme-phase")return;
+    e.removeEventListener("transitionrun",capture);
+    window.__themeTransition=e.getAnimations().find(value=>value.transitionProperty==="--q-theme-phase");
+   };
+   e.addEventListener("transitionrun",capture);
+  },handle);
   await page.evaluate(e=>{const start=performance.now();function read(now){const c=getComputedStyle(e),disc=getComputedStyle(e.querySelector(".q-theme-disc")),cut=getComputedStyle(e.querySelector(".q-theme-cut"));window.__themeSamples.push({t:now-start,phase:Number(c.getPropertyValue("--q-theme-phase")),radius:parseFloat(disc.r),cutX:parseFloat(cut.cx),scale:Math.hypot(new DOMMatrix(getComputedStyle(e.querySelector(".q-theme-body")).transform).a,new DOMMatrix(getComputedStyle(e.querySelector(".q-theme-body")).transform).b),reveal:document.documentElement.classList.contains("gallery-theme-reveal")});if(window.__sampleRunning&&now-start<1200)requestAnimationFrame(read)}requestAnimationFrame(read)},handle);
   await click();
   await page.waitForFunction(()=>!document.documentElement.classList.contains("gallery-theme-reveal"));
   await page.waitForTimeout(650);
-  const samples=await page.evaluate(()=>{window.__sampleRunning=false;return window.__themeSamples});
-  assert.ok(samples.some(s=>s.phase>.1&&s.phase<.9&&s.reveal),"no intermediate geometry during reveal");
-  assert.ok(samples.some(s=>s.phase<-.01||s.phase>1.01),"no overshoot");
-  assert.ok(samples.some(s=>s.scale>1.03),"no physical rebound");
-  return samples;
+  const live=await page.evaluate(()=>{window.__sampleRunning=false;return window.__themeSamples});
+  assert.ok(live.some(s=>s.phase>.1&&s.phase<.9&&s.reveal),"no intermediate geometry during reveal");
+  // Seek the completed, observed transition only after the live reveal check.
+  // This inspects real computed SVG geometry without pausing the user animation.
+  const curve=await page.evaluate(e=>{
+   const animation=window.__themeTransition,samples=[];
+   if(!animation)return samples;
+   const duration=Number(animation.effect.getTiming().duration);
+   animation.pause();
+   for(let step=0;step<=40;step++){
+    animation.currentTime=duration*step/40;
+    const body=new DOMMatrix(getComputedStyle(e.querySelector(".q-theme-body")).transform);
+    samples.push({phase:Number(getComputedStyle(e).getPropertyValue("--q-theme-phase")),scale:Math.hypot(body.a,body.b)});
+   }
+   animation.finish();
+   return samples;
+  },handle);
+  assert.equal(curve.length,41,"no active CSS transition to inspect");
+  assert.ok(curve.some(s=>s.phase<-.01||s.phase>1.01),"no overshoot in the actual CSS transition");
+  assert.ok(curve.some(s=>s.scale>1.03),"no physical rebound in the rendered SVG geometry");
+  return curve;
  };
  const lightSamples=await sample(icon,()=>button.click());
  const light=await measure(icon);assert.equal(light.phase,0);assert.ok(light.rays>.99);assert.ok(Math.abs(light.radius-5.3)<.02);assert.ok(Math.abs(light.cutX-25)<.02);

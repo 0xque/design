@@ -1,0 +1,46 @@
+name: Native Compose checks
+on:
+  pull_request:
+    paths: ['native/compose/**', '.github/workflows/native-mobile.yml']
+  push:
+    branches: [main]
+    paths: ['native/compose/**', '.github/workflows/native-mobile.yml']
+permissions:
+  contents: read
+concurrency:
+  group: native-mobile-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+          log-accepted-android-sdk-licenses: 'false'
+      - name: Install Android API 37
+        run: |
+          sdkmanager --install "cmdline-tools;latest"
+          manager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "$manager" --list --channel=3 --include_obsolete > /tmp/querencia-sdk-packages.txt
+          platform=""
+          for candidate in "platforms;android-37.0" "platforms;android-37"; do
+            if awk -F "|" -v wanted="$candidate" '{gsub(/^[ \t]+|[ \t]+$/, "", $1); if ($1 == wanted) found=1} END {exit !found}' /tmp/querencia-sdk-packages.txt; then
+              platform="$candidate"
+              break
+            fi
+          done
+          if [ -z "$platform" ]; then
+            echo "::error::Android API 37 is absent from the SDK package index"
+            exit 1
+          fi
+          "$manager" --channel=3 --install "$platform"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew :mobile:testDebugUnitTest :demo:assembleDebug :demo:assembleDebugAndroidTest
+        working-directory: native/compose

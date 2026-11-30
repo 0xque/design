@@ -81,3 +81,13 @@ Six controlled React studies: query composition, hierarchical drag tree,
 constraint-aware split panes, timeline editing, advanced data table and
 transactional undo. See public/library/product-interactions.md for interfaces,
 constraints and keyboard behavior.
+
+## Querencia Mobile (native Android / Jetpack Compose)
+
+`/mobile/` documents a separate native library and Android sample in
+`native/compose/`. The six components are traced to Track's Kotlin sources in
+`public/library/mobile-inventory.json`; their existing web analogues remain in
+the main gallery without duplicate specimens. The native subtree preserves
+Track's MIT license and notices. See `native/compose/README.md` for build,
+keyboard/touch, reduced-motion and verification instructions. Native source
+links are generated from that single source tree at build time.

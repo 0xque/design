@@ -1,0 +1,89 @@
+---
+import "../../styles/app.css";
+import "../../library/tokens.css";
+import "../../design/gallery.css";
+import "../../design/mobile-catalog.css";
+import { ThemeMorphIcon } from "../../library/ThemeMorphIcon";
+import inventory from "../../../public/library/mobile-inventory.json";
+const sourceRoot = "/library/mobile/mobile/src/main/kotlin/art/querencia/mobile/";
+const trackSource = (path: string) => `${inventory.sourceRepository}/blob/${inventory.sourceCommit}/${path}`;
+---
+<!doctype html>
+<html lang="en" class="dark" data-gallery-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#09090b" />
+  <title>Mobile — Querencia</title>
+  <meta name="description" content="Native Android and Jetpack Compose components extracted from Track, with source, a separate native sample, and links to existing web patterns." />
+  <link rel="icon" href="/library-icon.svg" />
+  <script is:inline>
+    try { if (localStorage.getItem("design-theme") === "light") {
+      document.documentElement.dataset.galleryTheme = "light";
+      document.documentElement.classList.remove("dark");
+    } } catch {}
+  </script>
+</head>
+<body class="gallery-page mobile-catalog-page">
+  <a class="gallery-skip" href="#mobile-components">Skip to native components</a>
+  <header class="gallery-header">
+    <a class="gallery-home" href="/" aria-label="Design home"><svg width="21" height="21" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M40 32H176V80H88Q80 80 80 88V176H32V40Q32 32 40 32Z"/><rect x="108" y="108" width="116" height="116" rx="8"/></svg><span>design.</span></a>
+    <div class="gallery-header-actions">
+      <a class="gallery-mobile-link" href="/">Web gallery</a>
+      <button type="button" class="gallery-icon-button gallery-theme-toggle" aria-label="Light mode" aria-pressed="false" hidden><ThemeMorphIcon size={19}/></button>
+    </div>
+  </header>
+  <main id="mobile-components" class="mobile-catalog">
+    <header class="mobile-intro">
+      <p class="mobile-platform">Android / Jetpack Compose</p>
+      <h1>Querencia Mobile</h1>
+      <p>Native components from Track. A separate Android sample lets you exercise the gestures, focus, theme and motion on a device. This page documents the native source; the linked web studies remain in the web gallery.</p>
+      <div class="mobile-links">
+        <a href="/library/mobile/README.md">Build and use the native sample</a>
+        <a href="/library/mobile/demo/src/main/kotlin/art/querencia/mobile/demo/DemoActivity.kt">Sample source</a>
+        <a href="/library/mobile-inventory.json">Source inventory</a>
+      </div>
+    </header>
+    <nav aria-label="Native components" class="mobile-index">
+      {inventory.components.map(component => <a href={`#${component.id}`}>{component.name}</a>)}
+    </nav>
+    <div class="mobile-components">
+      {inventory.components.map(component => <article class="mobile-component" id={component.id} data-native-component>
+        <header><h2>{component.name}</h2><span>Compose</span></header>
+        <p>{component.description}</p>
+        <pre aria-label={`${component.name} Kotlin usage`}><code>{component.snippet}</code></pre>
+        <ul>{component.inputs.map(input => <li>{input}</li>)}</ul>
+        <div class="mobile-links">
+          {component.nativeSources.map(file => <a href={sourceRoot + file}>{file}</a>)}
+          <a href={component.webPattern.href}>Web analogue: {component.webPattern.name}</a>
+        </div>
+        <details>
+          <summary>Source and adaptation</summary>
+          <p>{component.adaptation}</p>
+          <ul>{component.trackSources.map(file => <li><a href={trackSource(file)}>{file.replace("android/app/src/main/java/art/querencia/track/", "Track / ")}</a></li>)}</ul>
+        </details>
+      </article>)}
+    </div>
+    <section class="mobile-evidence" aria-labelledby="mobile-evidence-heading">
+      <h2 id="mobile-evidence-heading">Build and evidence</h2>
+      <p>{inventory.sourceStatus}</p>
+      <p>Track APK source: <a href={`${inventory.sourceRepository}/commit/${inventory.sourceCommit}`}><code>{inventory.sourceCommit.slice(0, 12)}</code></a> · Native sample source: <a href={`https://github.com/0xque/design/commit/${inventory.evidence.nativeCommit}`}><code>{inventory.evidence.nativeCommit.slice(0, 12)}</code></a></p>
+      <dl>
+        <div><dt>Track APK SHA-256</dt><dd><code>{inventory.evidence.trackApkSha256}</code> ({inventory.evidence.trackApkBytes.toLocaleString("en-US")} bytes)</dd></div>
+        <div><dt>Track UI checks</dt><dd>{inventory.evidence.trackUiTests}</dd></div>
+        <div><dt>Emulator</dt><dd>{inventory.evidence.nativeDevice}</dd></div>
+        <div><dt>Native APK SHA-256</dt><dd><code>{inventory.evidence.nativeApkSha256}</code></dd></div>
+        <div><dt>Native build</dt><dd>{inventory.evidence.nativeBuild}</dd></div>
+        <div><dt>Native interaction tests</dt><dd>{inventory.evidence.nativeInteractionTests}</dd></div>
+        <div><dt>Gallery checks</dt><dd>{inventory.evidence.galleryChecks}</dd></div>
+      </dl>
+      <p>{inventory.evidence.limitations.join(" ")}</p>
+      <div class="mobile-links"><a href={inventory.evidence.nativeBuildRun}>Native build check</a><a href={inventory.evidence.galleryRun}>Gallery checks</a></div>
+      <pre><code>cd native/compose{`\n`}./gradlew :mobile:testDebugUnitTest :demo:assembleDebug{`\n`}./gradlew :demo:connectedDebugAndroidTest</code></pre>
+      <p>The sample uses local synthetic items. It requests no launcher role, permissions or server credentials. Its manifest has no Home intent filter.</p>
+      <div class="mobile-links"><a href="/library/mobile/LICENSE">Native MIT license</a><a href="/library/mobile/NOTICE.md">Native notices</a><a href="/library/mobile/mobile/src/main/kotlin/art/querencia/mobile/MobileTheme.kt">Theme source</a></div>
+    </section>
+  </main>
+  <script src="../../design/gallery-theme.ts"></script>
+</body>
+</html>
