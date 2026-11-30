@@ -49,7 +49,7 @@ class MobileDemoTest {
     }
 
     @Test fun favoritesCanMoveWithoutDragging() {
-        rule.onNodeWithContentDescription("Reorder Read").performClick()
+        rule.onNodeWithContentDescription("Reorder Read").performScrollTo().performClick()
         rule.onNodeWithText("Move down").performClick()
         rule.onNodeWithText("Order saved: Sketch, Read, Listen").assertExists()
     }
