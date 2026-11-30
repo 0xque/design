@@ -107,7 +107,7 @@ fun DrawerScene(
             DrawerGeometry(constraints.maxHeight.toFloat(), safeTop.toFloat(), density.density)
         }
         Box(
-            Modifier.fillMaxSize()
+            Modifier.fillMaxSize().background(colors.canvas)
                 .onGloballyPositioned { handles.viewport = it }
                 .drawerDrag(motion, geometry, handles, systemGestures, layoutDirection, enabled),
         ) {
@@ -125,7 +125,7 @@ fun DrawerScene(
                     scaleX = 1f - 0.04f * progress
                     scaleY = scaleX
                     translationY = -8.dp.toPx() * progress
-                }.background(colors.canvas),
+                },
                 content = home,
             )
             if (enabled && !visible) {
