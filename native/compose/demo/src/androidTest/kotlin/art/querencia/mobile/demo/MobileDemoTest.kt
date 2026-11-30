@@ -10,6 +10,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -39,19 +40,22 @@ class MobileDemoTest {
     }
 
     @Test fun actionsStayAttachedAndBackDismissesWithoutActivation() {
-        rule.onNodeWithContentDescription("Open actions").performScrollTo().performClick()
+        val trigger = rule.onNodeWithContentDescription("Open actions").performScrollTo()
+        val handleTop = rule.onNodeWithContentDescription("Open demo drawer").fetchSemanticsNode().boundsInRoot.top
+        val overlap = trigger.fetchSemanticsNode().boundsInRoot.bottom - handleTop + 1f
+        if (overlap > 0f) {
+            // The fixed drawer handle overlays the bottom of the scroll viewport.
+            // Move the whole trigger above it before a physical center click.
+            rule.onNode(hasScrollAction()).performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, overlap) }
+        }
+        assertTrue("The action trigger must be above the drawer handle", trigger.fetchSemanticsNode().boundsInRoot.bottom <= handleTop)
+        trigger.performClick()
         val inspectAction = rule.onNodeWithText("Inspect item")
-        // Popup has a separate native window; wait for its measured layout even
-        // when disabled animations provide no intermediate settling frames.
+        // Popup owns a separate native window; assert its actual displayed bounds.
         try {
             rule.waitUntil(timeoutMillis = 5_000) { inspectAction.isDisplayed() }
         } catch (failure: Throwable) {
             capture("native-demo-popup-visibility-failure")
-            val trigger = rule.onNodeWithContentDescription("Open actions").fetchSemanticsNode()
-            println("Popup trigger: root=${trigger.boundsInRoot} window=${trigger.boundsInWindow} screen=${trigger.positionOnScreen} size=${trigger.size}")
-            generateSequence(inspectAction.fetchSemanticsNode()) { it.parent }.take(5).forEach { node ->
-                println("Popup node ${node.id}: root=${node.boundsInRoot} window=${node.boundsInWindow} screen=${node.positionOnScreen} size=${node.size}")
-            }
             throw failure
         }
         inspectAction.assertIsDisplayed()
