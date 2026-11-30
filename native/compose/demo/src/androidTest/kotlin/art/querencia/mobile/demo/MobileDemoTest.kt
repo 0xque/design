@@ -43,7 +43,17 @@ class MobileDemoTest {
         val inspectAction = rule.onNodeWithText("Inspect item")
         // Popup has a separate native window; wait for its measured layout even
         // when disabled animations provide no intermediate settling frames.
-        rule.waitUntil(timeoutMillis = 5_000) { inspectAction.isDisplayed() }
+        try {
+            rule.waitUntil(timeoutMillis = 5_000) { inspectAction.isDisplayed() }
+        } catch (failure: Throwable) {
+            capture("native-demo-popup-visibility-failure")
+            val trigger = rule.onNodeWithContentDescription("Open actions").fetchSemanticsNode()
+            println("Popup trigger: root=${trigger.boundsInRoot} window=${trigger.boundsInWindow} screen=${trigger.positionOnScreen} size=${trigger.size}")
+            generateSequence(inspectAction.fetchSemanticsNode()) { it.parent }.take(5).forEach { node ->
+                println("Popup node ${node.id}: root=${node.boundsInRoot} window=${node.boundsInWindow} screen=${node.positionOnScreen} size=${node.size}")
+            }
+            throw failure
+        }
         inspectAction.assertIsDisplayed()
         capture("native-demo-anchored-menu")
         pressBack()
