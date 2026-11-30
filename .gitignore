@@ -8,3 +8,8 @@ public/library/source.tar.gz
 public/orchard/
 public/library/orchard-source.tar.gz
 public/library/orchard-graft-ui.tar.gz
+
+# Android native samples
+native/compose/.gradle/
+native/compose/**/build/
+native/compose/local.properties

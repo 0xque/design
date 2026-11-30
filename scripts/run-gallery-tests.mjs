@@ -11,7 +11,7 @@ await once(probe, "listening");
 const { port } = probe.address();
 await new Promise((resolve, reject) => probe.close(error => error ? reject(error) : resolve()));
 const url = "http://127.0.0.1:" + port + "/";
-const server = spawn(process.execPath, ["node_modules/astro/bin/astro.mjs", "preview", "--host", "127.0.0.1", "--port", String(port)], { cwd: root, stdio: "inherit" });
+const server = spawn(process.execPath, ["node_modules/astro/bin/astro.mjs", "preview", "--ignore-lock", "--host", "127.0.0.1", "--port", String(port)], { cwd: root, stdio: "inherit" });
 const exited = once(server, "exit");
 let active;
 try {
@@ -25,7 +25,7 @@ try {
     await delay(250);
   }
   if (!ready) throw new Error("Preview did not become ready");
-  for (const script of ["discipline-test.mjs", "physics-gallery-test.cjs", "browser-test.mjs", "neutral-motion-test.mjs", "interaction-studies-test.mjs", "file-disclosure-test.mjs", "advanced-interactions-test.mjs", "physical-studies-test.mjs", "signature-studies-test.mjs", "bklit-readout-test.mjs", "product-interactions-test.mjs", "gallery-theme-test.mjs", "website-inputs-test.mjs", "selected-craft-studies-test.mjs","reference-interactions-test.mjs","theme-morph-test.mjs"]) {
+  for (const script of ["discipline-test.mjs", "physics-gallery-test.cjs", "browser-test.mjs", "neutral-motion-test.mjs", "interaction-studies-test.mjs", "file-disclosure-test.mjs", "advanced-interactions-test.mjs", "physical-studies-test.mjs", "signature-studies-test.mjs", "bklit-readout-test.mjs", "product-interactions-test.mjs", "gallery-theme-test.mjs", "website-inputs-test.mjs", "selected-craft-studies-test.mjs","reference-interactions-test.mjs","theme-morph-test.mjs","mobile-catalog-test.mjs"]) {
     console.log("\n=== " + script + " ===");
     active = spawn(process.execPath, ["scripts/" + script], { cwd: root, env: { ...process.env, TEST_URL: url, BASE_URL: url }, stdio: "inherit" });
     const [code, signal] = await once(active, "exit");

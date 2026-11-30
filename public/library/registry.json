@@ -961,5 +961,13 @@
     "proximity-dock",
     "focus-lens",
     "contextual-toolbar"
-  ]
+  ],
+  "nativeCatalog": {
+    "platform": "Android / Jetpack Compose",
+    "route": "/mobile/",
+    "inventory": "/library/mobile-inventory.json",
+    "sourceRoot": "native/compose",
+    "license": "MIT",
+    "webDemos": "Existing patterns are linked; no duplicate web specimens."
+  }
 }

@@ -105,3 +105,5 @@ html.gallery-theme-reveal::view-transition-group(gallery-theme-glyph){animation:
 html.gallery-theme-reveal::view-transition-image-pair(gallery-theme-glyph){isolation:auto}
 html.gallery-theme-reveal::view-transition-old(gallery-theme-glyph){display:none;animation:none}
 html.gallery-theme-reveal::view-transition-new(gallery-theme-glyph){animation:none;mix-blend-mode:normal}
+
+.gallery-header-actions .gallery-mobile-link{width:auto;min-height:44px;padding:0 9px;font-size:12px;color:var(--color-text-secondary)}

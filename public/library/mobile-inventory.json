@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "platform": "Android / Jetpack Compose",
+  "route": "/mobile/",
+  "license": "MIT",
+  "sourceRepository": "https://github.com/0xque/track",
+  "sourceCommit": "fb6a26b818b701fd40de58a0524b4cb5cc27fe01",
+  "sourceStatus": "Source audited; final integrated Track APK verification pending.",
+  "evidence": {
+    "trackApkCommit": null,
+    "trackApkSha256": null,
+    "trackDevice": null,
+    "nativeBuild": "pending",
+    "nativeInteractionTests": "pending",
+    "galleryChecks": "pending"
+  },
+  "excluded": [
+    "Track Home, task, settings and pairing screens",
+    "Sync, tokens, database, Rust/UniFFI core and focus protection policy",
+    "Android package enumeration, icons and launcher role",
+    "Unshipped reference mockups"
+  ],
+  "components": [
+    {
+      "id": "gesture-drawer",
+      "name": "Gesture drawer",
+      "export": "DrawerScene",
+      "trackSources": [
+        "android/app/src/main/java/art/querencia/track/ui/mobile/DrawerScene.kt",
+        "android/app/src/main/java/art/querencia/track/ui/mobile/DrawerGeometry.kt"
+      ],
+      "nativeSources": [
+        "DrawerScene.kt",
+        "DrawerGeometry.kt"
+      ],
+      "webPattern": {
+        "name": "Elastic drawer",
+        "href": "/#elastic-drawer"
+      },
+      "description": "A sheet that follows a handle drag and settles using distance and velocity. Background content stops accepting focus while the sheet is visible.",
+      "inputs": [
+        "Pull either handle",
+        "Tap Open or Close",
+        "Android Back"
+      ],
+      "snippet": "val motion = rememberDrawerMotion()\nDrawerScene(motion, enabled = true,\n    onOpen = { motion.settleAt(DrawerAnchor.Open) },\n    home = { /* caller content */ },\n    drawer = { registerHeader -> /* caller sheet */ },\n)",
+      "adaptation": "Caller-owned content slots, labels and color tokens replace Track Home/app-drawer coupling. The reusable scene owns its Back handler."
+    },
+    {
+      "id": "drawer-motion",
+      "name": "Drawer motion",
+      "export": "rememberDrawerMotion",
+      "trackSources": [
+        "android/app/src/main/java/art/querencia/track/ui/mobile/DrawerMotion.kt",
+        "android/app/src/main/java/art/querencia/track/ui/mobile/DrawerGeometry.kt"
+      ],
+      "nativeSources": [
+        "DrawerMotion.kt",
+        "DrawerGeometry.kt"
+      ],
+      "webPattern": {
+        "name": "Spring playground",
+        "href": "/#spring-playground"
+      },
+      "description": "Interruptible settling with a stable destination. Cancellation returns to the starting anchor; a reversed drag responds immediately.",
+      "inputs": [
+        "Position + release velocity",
+        "System animation scale",
+        "Reduced-motion override"
+      ],
+      "snippet": "val motion = rememberDrawerMotion()\nmotion.settleAt(DrawerAnchor.Open)\n// motion.progress, target and visible are observable.",
+      "adaptation": "Original motion state machine plus an explicit reduced-motion override. System animation scaling still applies."
+    },
+    {
+      "id": "anchored-actions",
+      "name": "Anchored action menu",
+      "export": "AnchoredActionMenu",
+      "trackSources": [
+        "android/app/src/main/java/art/querencia/track/ui/mobile/ShortcutPopup.kt"
+      ],
+      "nativeSources": [
+        "AnchoredActionMenu.kt"
+      ],
+      "webPattern": {
+        "name": "Liquid menu",
+        "href": "/#liquid-menu"
+      },
+      "description": "A focusable native popup clamped to the window, with a transform pivot attached to its trigger. Long menus scroll at large text sizes.",
+      "inputs": [
+        "Long press or trigger command",
+        "Menu / Shift+F10",
+        "Tab / arrows / Escape / Back"
+      ],
+      "snippet": "Box {\n    MobileCommand(\"Actions\", { open = true })\n    if (open) AnchoredActionMenu(\n        title = \"Item\", actions = actions,\n        onDismiss = { open = false },\n    )\n}",
+      "adaptation": "Arbitrary action labels/callbacks and theme tokens replace app shortcuts and Track typography. Arrow/Escape controls are explicit."
+    },
+    {
+      "id": "reorderable-favorites",
+      "name": "Reorderable Favorites",
+      "export": "ReorderableFavorites",
+      "trackSources": [
+        "android/app/src/main/java/art/querencia/track/ui/Favorites.kt",
+        "android/app/src/main/java/art/querencia/track/ui/mobile/FavoriteOrder.kt"
+      ],
+      "nativeSources": [
+        "ReorderableFavorites.kt",
+        "ReorderState.kt"
+      ],
+      "webPattern": {
+        "name": "Fluid reorder grid",
+        "href": "/#fluid-reorder-grid"
+      },
+      "description": "A finite, controlled list with stable IDs, uneven row heights, preview motion and a single drop callback. Cancelling never commits the preview.",
+      "inputs": [
+        "Drag a grip",
+        "Tap grip for Move up/down",
+        "Menu / Shift+F10 / TalkBack actions"
+      ],
+      "snippet": "ReorderableFavorites(\n    entries = items,\n    onActivate = ::selectItem,\n    onDrop = { before, after ->\n        if (ids == before) ids = after\n    },\n)",
+      "adaptation": "Generic IDs, labels and leading-content slots replace Android packages/icons. No pin storage, app launch, hidden-app data or focus policy is copied."
+    },
+    {
+      "id": "section-heading",
+      "name": "Section heading",
+      "export": "MobileSectionHeading",
+      "trackSources": [
+        "android/app/src/main/java/art/querencia/track/ui/mobile/MobileSection.kt"
+      ],
+      "nativeSources": [
+        "MobileSection.kt"
+      ],
+      "webPattern": {
+        "name": "Surfaces",
+        "href": "/#spatial-ui"
+      },
+      "description": "A wrapping editorial heading with a native accessibility heading landmark and a separate detail line.",
+      "inputs": [
+        "TalkBack heading navigation",
+        "Dynamic text size",
+        "Light / dark tokens"
+      ],
+      "snippet": "MobileSectionHeading(\n    title = \"Items\",\n    detail = \"Three choices for later\",\n)",
+      "adaptation": "System sans-serif and caller-owned tokens replace Track font and color globals."
+    },
+    {
+      "id": "command",
+      "name": "Native command",
+      "export": "MobileCommand",
+      "trackSources": [
+        "android/app/src/main/java/art/querencia/track/ui/mobile/MobileSection.kt"
+      ],
+      "nativeSources": [
+        "MobileSection.kt"
+      ],
+      "webPattern": {
+        "name": "Buttons",
+        "href": "/#primitives"
+      },
+      "description": "A labeled command with a minimum 48 dp target. Its action remains separate from the content it affects, with a visible keyboard-focus outline.",
+      "inputs": [
+        "Touch / keyboard activation",
+        "Item-specific accessible label",
+        "Disabled and primary states"
+      ],
+      "snippet": "MobileCommand(\n    label = \"Done\",\n    accessibilityLabel = \"Complete selected item\",\n    onClick = ::completeItem,\n)",
+      "adaptation": "Reusable color tokens and a keyboard-focus treatment replace app globals; 48 dp sizing and accessible naming are retained."
+    }
+  ]
+}

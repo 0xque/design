@@ -1,0 +1,27 @@
+name: Native Compose checks
+on:
+  pull_request:
+    paths: ['native/compose/**', '.github/workflows/native-mobile.yml']
+  push:
+    branches: [main]
+    paths: ['native/compose/**', '.github/workflows/native-mobile.yml']
+permissions:
+  contents: read
+concurrency:
+  group: native-mobile-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-37' 'build-tools;37.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew :mobile:testDebugUnitTest :demo:assembleDebug
+        working-directory: native/compose
