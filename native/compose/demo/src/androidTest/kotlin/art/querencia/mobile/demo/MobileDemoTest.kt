@@ -6,7 +6,6 @@ import android.graphics.Bitmap
 import android.view.KeyEvent
 import android.view.ViewConfiguration
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
@@ -17,11 +16,9 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.pressKey
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
 import org.junit.Assert.assertEquals
@@ -55,21 +52,26 @@ class MobileDemoTest {
     }
 
     @Test fun keyboardFocusMovesIntoTheDrawerAndPopup() {
+        // A real hardware navigation event leaves Android touch mode. Compose's
+        // system-defined button focus deliberately rejects focus while in touch mode.
+        sendKey(KeyEvent.KEYCODE_TAB)
         rule.onNodeWithContentDescription("Open drawer")
             .performScrollTo()
             .performSemanticsAction(SemanticsActions.RequestFocus) { it() }
-            .performKeyInput { pressKey(Key.Enter) }
+            .assertIsFocused()
+        sendKey(KeyEvent.KEYCODE_ENTER)
         rule.onNodeWithContentDescription("Close demo drawer").assertIsFocused()
         pressBack()
         rule.onNodeWithContentDescription("Open actions")
             .performScrollTo()
             .performSemanticsAction(SemanticsActions.RequestFocus) { it() }
-            .performKeyInput { pressKey(Key.Menu) }
+            .assertIsFocused()
+        sendKey(KeyEvent.KEYCODE_MENU)
         rule.onNodeWithText("Inspect item").assertIsFocused()
-            .performKeyInput { pressKey(Key.DirectionDown) }
+        sendKey(KeyEvent.KEYCODE_DPAD_DOWN)
         rule.onNodeWithText("Duplicate item").assertIsFocused()
         capture("native-demo-keyboard-menu")
-        rule.onNodeWithText("Duplicate item").performKeyInput { pressKey(Key.Enter) }
+        sendKey(KeyEvent.KEYCODE_ENTER)
         rule.onNodeWithText("Duplicated sample item").assertExists()
     }
 
@@ -147,8 +149,11 @@ class MobileDemoTest {
         capture("native-demo-light-reduced-motion")
     }
 
-    private fun pressBack() {
-        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+    private fun pressBack() = sendKey(KeyEvent.KEYCODE_BACK)
+
+    private fun sendKey(keyCode: Int) {
+        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(keyCode)
+        rule.waitForIdle()
     }
 
     private fun capture(name: String) {
