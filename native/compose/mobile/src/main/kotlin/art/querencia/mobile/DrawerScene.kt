@@ -33,6 +33,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -79,6 +81,7 @@ fun DrawerScene(
     drawer: @Composable ((LayoutCoordinates) -> Unit) -> Unit,
 ) {
     val handles = remember { DrawerHandles() }
+    val sheetFocus = remember { FocusRequester() }
     val colors = LocalMobileColors.current
     BackHandler(enabled = motion.visible) { motion.settleAt(DrawerAnchor.Closed) }
     val density = LocalDensity.current
@@ -138,6 +141,11 @@ fun DrawerScene(
                 }
             }
             if (visible && geometry.travelPx > 0f) {
+                LaunchedEffect(target) {
+                    // Existing focus can otherwise remain on a still-mounted background command.
+                    focus.clearFocus(force = true)
+                    if (target == DrawerAnchor.Open) sheetFocus.requestFocus()
+                }
                 // The visible part of Home is display-only while the drawer is modal.
                 Box(Modifier.matchParentSize().pointerInput(Unit) {
                     awaitEachGesture { awaitFirstDown(requireUnconsumed = false) }
@@ -145,6 +153,7 @@ fun DrawerScene(
                 val sheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
                 Box(
                     Modifier.fillMaxWidth().height(with(density) { geometry.travelPx.toDp() })
+                        .focusRequester(sheetFocus).focusGroup()
                         .graphicsLayer {
                             translationY = geometry.sheetTopPx(motion.progress)
                             shape = sheetShape

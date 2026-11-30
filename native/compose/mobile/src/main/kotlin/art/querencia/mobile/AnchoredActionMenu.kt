@@ -73,7 +73,6 @@ fun AnchoredActionMenu(
 ) {
     val colors = LocalMobileColors.current
     val reduceMotion = LocalMobileReducedMotion.current
-    val focus = LocalFocusManager.current
     val margin = with(LocalDensity.current) { 8.dp.roundToPx() }
     val position = remember(margin) { ShortcutPosition(margin) }
     val maxHeight = minOf(400.dp, (LocalConfiguration.current.screenHeightDp.dp - 16.dp).coerceAtLeast(1.dp))
@@ -82,6 +81,8 @@ fun AnchoredActionMenu(
         onDismissRequest = onDismiss,
         properties = PopupProperties(focusable = true, excludeFromSystemGesture = false),
     ) {
+        // Popup owns a distinct focus tree; arrow navigation must use that owner.
+        val focus = LocalFocusManager.current
         var entered by remember { mutableStateOf(false) }
         val firstAction = remember { FocusRequester() }
         LaunchedEffect(Unit) {

@@ -20,7 +20,7 @@ adb install -r demo/build/outputs/apk/debug/demo-debug.apk
 adb shell am start -n art.querencia.mobile.demo/.DemoActivity
 ```
 
-A connected emulator/device can run the four native interaction checks:
+A connected emulator/device can run the five native interaction checks:
 
 ```bash
 ./gradlew :demo:connectedDebugAndroidTest
@@ -78,8 +78,8 @@ DrawerScene(
 ```
 
 The state machine uses touch slop, position plus velocity settling, immediate direction
-reversal and cancellation to the starting destination. It blocks background focus and
-accessibility while the sheet is visible. It does not intercept scrolling inside the sheet.
+reversal and cancellation to the starting destination. It clears existing background focus and
+moves focus into the sheet when opened, while hiding background accessibility. It does not intercept scrolling inside the sheet.
 
 ### Anchored actions
 

@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
@@ -70,7 +71,7 @@ fun ReorderableFavorites(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     actions: (FavoriteItem) -> List<Pair<String, () -> Unit>> = { emptyList() },
-    leading: @Composable (FavoriteItem) -> Unit = { MobileText(it.label.take(1), Modifier.size(32.dp)) },
+    leading: @Composable (FavoriteItem) -> Unit = { MobileText(it.label.take(1), Modifier.size(32.dp).clearAndSetSemantics {}) },
 ) {
     if (entries.isEmpty()) return
 
@@ -102,19 +103,19 @@ fun ReorderableFavorites(
         } else false
     }) {
         entries.forEach { entry ->
-            val pkg = entry.id
-            key(pkg) {
+            val id = entry.id
+            key(id) {
                 val moveActions = if (canReorder) {
                     listOf("Move up" to -1, "Move down" to 1).mapNotNull { (label, step) ->
-                        moveItem(order, pkg, step)?.let { reordered -> label to { commit(order, reordered) } }
+                        moveItem(order, id, step)?.let { reordered -> label to { commit(order, reordered) } }
                     }
                 } else {
                     emptyList()
                 }
                 val active = drag
                 val current = preview
-                val moving = active?.id == pkg
-                val shift = if (active != null && current != null && !moving) active.neighborOffsetPx(pkg, current.order) else 0f
+                val moving = active?.id == id
+                val shift = if (active != null && current != null && !moving) active.neighborOffsetPx(id, current.order) else 0f
                 val animatedShift by key(order) {
                     animateFloatAsState(
                         shift,
@@ -125,13 +126,13 @@ fun ReorderableFavorites(
                 val ink = if (moving) colors.canvas else colors.ink
                 Row(
                     Modifier.fillMaxWidth()
-                        .onSizeChanged { heights[pkg] = it.height }
+                        .onSizeChanged { heights[id] = it.height }
                         .zIndex(if (moving) 1f else 0f)
                         .graphicsLayer { translationY = if (moving) current?.draggedOffsetPx ?: 0f else animatedShift }
                         .background(if (moving) colors.ink else colors.canvas, RoundedCornerShape(12.dp)),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    val openMenu = { menuFor = pkg }
+                    val openMenu = { menuFor = id }
                     val interaction = remember { MutableInteractionSource() }
                     val focused by interaction.collectIsFocusedAsState()
                     val input = if (enabled && active == null) {
@@ -164,7 +165,7 @@ fun ReorderableFavorites(
                     ) {
                         Box {
                             leading(entry)
-                            if (enabled && menuFor == pkg) {
+                            if (enabled && menuFor == id) {
                                 AnchoredActionMenu(
                                     title = entry.label,
                                     actions = actions(entry) + moveActions,
@@ -175,7 +176,7 @@ fun ReorderableFavorites(
                         MobileText(entry.label, style = TextStyle(fontSize = 20.sp, lineHeight = 28.sp, color = ink))
                     }
                     if (canReorder) {
-                        val handle = if (!enabled) Modifier else Modifier.pointerInput(order, pkg) {
+                        val handle = if (!enabled) Modifier else Modifier.pointerInput(order, id) {
                             var ownedDrag: ReorderDrag? = null
                             var originalSlots = emptyList<ReorderSlot>()
                             fun clearDrag() {
@@ -192,7 +193,7 @@ fun ReorderableFavorites(
                                     onDragStart = {
                                         originalSlots = slots()
                                         if (drag == null && originalSlots.all { it.heightPx > 0 }) {
-                                            ownedDrag = ReorderDrag(originalSlots, pkg)
+                                            ownedDrag = ReorderDrag(originalSlots, id)
                                             drag = ownedDrag
                                         }
                                     },

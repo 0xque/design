@@ -38,7 +38,7 @@ class DrawerMotion internal constructor(private val scope: CoroutineScope) {
 
     private var drag by mutableStateOf<DrawerDrag?>(null)
     private var settle: Job? = null
-    private var forceReducedMotion = false
+    private var forceReducedMotion by mutableStateOf(false)
 
     internal fun setReducedMotion(value: Boolean) {
         forceReducedMotion = value

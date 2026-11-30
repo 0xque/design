@@ -12,7 +12,7 @@
     "trackDevice": null,
     "nativeBuild": "pending",
     "nativeInteractionTests": "pending",
-    "galleryChecks": "pending"
+    "galleryChecks": "Passed: production build, physics tests and all 17 Chromium 158 browser suites; keyboard, 320/360/390 px, themes and reduced motion. Native page is documentation, not APK evidence."
   },
   "excluded": [
     "Track Home, task, settings and pairing screens",

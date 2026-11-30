@@ -6,6 +6,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.SystemBarStyle
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,6 +23,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -55,13 +58,20 @@ class DemoActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent { MobileDemo() }
+        setContent {
+            MobileDemo { dark ->
+                val style = if (dark) SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+                    else SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
+                enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+            }
+        }
     }
 }
 
 @Composable
-private fun MobileDemo() {
+private fun MobileDemo(onThemeChange: (Boolean) -> Unit) {
     var dark by rememberSaveable { mutableStateOf(true) }
+    LaunchedEffect(dark) { onThemeChange(dark) }
     var reduced by rememberSaveable { mutableStateOf(false) }
     var ids by rememberSaveable { mutableStateOf(listOf("read", "sketch", "listen")) }
     var output by rememberSaveable { mutableStateOf("Choose an item or reorder the list.") }
@@ -100,7 +110,7 @@ private fun MobileDemo() {
                         actions = { item -> listOf("Show details" to { output = "Details for ${item.label}" }) },
                         leading = { item ->
                             Box(Modifier.size(32.dp).background(colors.muted, CircleShape), contentAlignment = Alignment.Center) {
-                                MobileText(item.label.take(1))
+                                MobileText(item.label.take(1), Modifier.clearAndSetSemantics {})
                             }
                         },
                     )
@@ -114,6 +124,7 @@ private fun MobileDemo() {
                         )
                     }
                     MobileText(output, Modifier.testTag("demo-output"), TextStyle(color = colors.secondary, fontSize = 14.sp))
+                    MobileCommand("Open drawer", { drawer.settleAt(DrawerAnchor.Open) }, primary = true)
                     MobileText("Pull the bottom handle. The sheet follows your finger, then settles when released.", style = TextStyle(color = colors.secondary, fontSize = 14.sp))
                 }
             },

@@ -20,6 +20,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -60,6 +65,19 @@ fun MobileCommand(
         modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             .clip(shape).background(fill)
             .border(if (focused) 2.dp else 1.dp, if (focused) colors.ink else colors.border, shape)
+            .drawWithContent {
+                drawContent()
+                if (focused && primary && enabled) {
+                    val inset = 4.dp.toPx()
+                    drawRoundRect(
+                        color = colors.canvas,
+                        topLeft = Offset(inset, inset),
+                        size = Size((size.width - 2 * inset).coerceAtLeast(0f), (size.height - 2 * inset).coerceAtLeast(0f)),
+                        cornerRadius = CornerRadius(6.dp.toPx()),
+                        style = Stroke(2.dp.toPx()),
+                    )
+                }
+            }
             .clickable(enabled = enabled, interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = accessibilityLabel }
             .padding(horizontal = 12.dp, vertical = 8.dp),
