@@ -96,6 +96,7 @@ class MobileDemoTest {
     }
 
     @Test fun heldDrawerDragFollowsThePointerAndCancelRestoresTheBackground() {
+        assertClosedDrawerDoesNotReceiveKeyboardFocus()
         val root = rule.onRoot().fetchSemanticsNode().boundsInRoot
         val handle = rule.onNodeWithContentDescription("Open demo drawer").fetchSemanticsNode().boundsInRoot
         val start = handle.center - root.topLeft
@@ -116,7 +117,23 @@ class MobileDemoTest {
         rule.onRoot().performTouchInput { cancel() }
         rule.onNodeWithContentDescription("Open demo drawer").assertIsDisplayed()
         rule.onNodeWithText("Gesture drawer").assertDoesNotExist()
+        assertClosedDrawerDoesNotReceiveKeyboardFocus()
         capture("native-demo-drawer-cancelled")
+    }
+
+    private fun assertClosedDrawerDoesNotReceiveKeyboardFocus() {
+        rule.onNodeWithContentDescription("Close demo drawer").assertDoesNotExist()
+        rule.onNodeWithContentDescription("Done").assertDoesNotExist()
+        // The retained drawer's scroll container must not leak into the merged tree.
+        rule.onNode(hasScrollAction()).assertExists()
+        sendKey(KeyEvent.KEYCODE_TAB)
+        rule.onNodeWithContentDescription("Open demo drawer")
+            .performSemanticsAction(SemanticsActions.RequestFocus) { it() }
+            .assertIsFocused()
+        // The sheet follows this handle in composition order. Next must wrap to
+        // visible Home content, skipping every retained closed-sheet command.
+        sendKey(KeyEvent.KEYCODE_TAB)
+        rule.onNodeWithContentDescription("Light theme").assertIsFocused().assertIsDisplayed()
     }
 
     @Test fun favoriteGripPreviewsCancelsAndCommitsOnlyOnDrop() {

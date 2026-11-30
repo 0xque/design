@@ -70,6 +70,7 @@ DrawerScene(
                 "Close drawer",
                 { motion.settleAt(DrawerAnchor.Closed) },
                 Modifier.fillMaxWidth().onGloballyPositioned(registerHeader),
+                enabled = motion.target == DrawerAnchor.Open,
             )
             // Caller sheet content
         }
@@ -80,6 +81,15 @@ DrawerScene(
 The state machine uses touch slop, position plus velocity settling, immediate direction
 reversal and cancellation to the starting destination. It clears existing background focus and
 moves focus into the sheet when opened, while hiding background accessibility. It does not intercept scrolling inside the sheet.
+
+The sheet stays composed outside the clipped viewport while closed. Its remembered content
+and scroll state survive closing, which avoids mounting the entire subtree on the first drag
+frame. Closed content is removed from the exposed semantics tree and blocked from keyboard
+focus. A partial drag clears background focus even before its destination changes; cancellation
+clears any sheet focus and hides the keyboard. The initial closed scene leaves caller focus alone.
+Pass `enabled = motion.target == DrawerAnchor.Open` to caller commands. Observe `motion.visible`
+to pause caller-owned work or reset search/scroll state after closing when your product needs it;
+closing the sheet no longer disposes that work or resets `remember` state automatically.
 
 ### Anchored actions
 
@@ -125,6 +135,8 @@ Inspect the anchored menu near the top/bottom corners and after rotation. Native
 tests cover unequal item heights, cancellation, stale state, cutouts, velocity thresholds
 and popup clamping. Native interaction tests hold real pointers to verify drawer travel,
 Favorites preview, cancellation and drop, and exercise keyboard focus and ordinary commands.
+The held-drawer check also verifies closed content stays out of the semantics tree and keyboard
+traversal both before a drag and after cancellation.
 Actual Android screenshots are written to the sample app's external-files `smoke/<evidenceLabel>/`
 directory. These captures are separate from browser documentation screenshots.
 

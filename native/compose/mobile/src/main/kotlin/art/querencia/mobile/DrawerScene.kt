@@ -37,7 +37,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -52,6 +51,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
@@ -82,6 +82,7 @@ fun DrawerScene(
 ) {
     val handles = remember { DrawerHandles() }
     val sheetFocus = remember { FocusRequester() }
+    val sheetShape = remember { RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp) }
     val colors = LocalMobileColors.current
     BackHandler(enabled = motion.visible) { motion.settleAt(DrawerAnchor.Closed) }
     val density = LocalDensity.current
@@ -92,14 +93,6 @@ fun DrawerScene(
     val target = motion.target
     val keyboard = LocalSoftwareKeyboardController.current
     val focus = LocalFocusManager.current
-    var wasOpen by remember { mutableStateOf(false) }
-    LaunchedEffect(target) {
-        if (target == DrawerAnchor.Closed && wasOpen) {
-            focus.clearFocus(force = true)
-            keyboard?.hide()
-        }
-        wasOpen = target == DrawerAnchor.Open
-    }
     BoxWithConstraints(
         Modifier.fillMaxSize().background(if (visible) colors.surface else colors.canvas).navigationBarsPadding().clipToBounds(),
     ) {
@@ -140,19 +133,34 @@ fun DrawerScene(
                     Box(Modifier.width(40.dp).height(3.dp).background(colors.ink, CircleShape))
                 }
             }
-            if (visible && geometry.travelPx > 0f) {
-                LaunchedEffect(target) {
-                    // Existing focus can otherwise remain on a still-mounted background command.
-                    focus.clearFocus(force = true)
-                    if (target == DrawerAnchor.Open) sheetFocus.requestFocus()
-                }
+            if (visible) {
                 // The visible part of Home is display-only while the drawer is modal.
                 Box(Modifier.matchParentSize().pointerInput(Unit) {
                     awaitEachGesture { awaitFirstDown(requireUnconsumed = false) }
                 })
-                val sheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+            }
+            if (geometry.travelPx > 0f) {
+                var wasVisible by remember { mutableStateOf(false) }
+                LaunchedEffect(visible, target) {
+                    // A partial opening drag changes visibility before its target.
+                    // Clear background focus then, and clear sheet focus on cancel.
+                    // Initial closed composition must leave caller focus alone.
+                    if (visible || wasVisible) {
+                        focus.clearFocus(force = true)
+                        if (visible && target == DrawerAnchor.Open) sheetFocus.requestFocus()
+                        else keyboard?.hide()
+                    }
+                    wasVisible = visible
+                }
+                // Keep caller layout and remembered state warm between gestures.
+                // Hidden content is outside the clipped viewport and has neither
+                // exposed semantics nor an available keyboard focus group.
+                val hiddenInput = if (visible) Modifier else Modifier
+                    .clearAndSetSemantics {}
+                    .focusProperties { onEnter = { cancelFocusChange() } }
                 Box(
                     Modifier.fillMaxWidth().height(with(density) { geometry.travelPx.toDp() })
+                        .then(hiddenInput)
                         .focusRequester(sheetFocus).focusGroup()
                         .graphicsLayer {
                             translationY = geometry.sheetTopPx(motion.progress)

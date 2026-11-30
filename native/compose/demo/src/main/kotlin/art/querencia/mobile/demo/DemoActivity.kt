@@ -132,7 +132,7 @@ private fun MobileDemo(onThemeChange: (Boolean) -> Unit) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp)) {
                     Box(
                         Modifier.fillMaxWidth().heightIn(min = 56.dp).onGloballyPositioned(registerHandle)
-                            .clickable(role = Role.Button) { drawer.settleAt(DrawerAnchor.Closed) }
+                            .clickable(enabled = drawer.target == DrawerAnchor.Open, role = Role.Button) { drawer.settleAt(DrawerAnchor.Closed) }
                             .semantics { contentDescription = "Close demo drawer" },
                         contentAlignment = Alignment.Center,
                     ) {
@@ -140,7 +140,7 @@ private fun MobileDemo(onThemeChange: (Boolean) -> Unit) {
                     }
                     MobileSectionHeading("Gesture drawer", "Pull the header down, tap Close, or press Back.")
                     MobileText("This is a native Compose specimen. Content and callbacks belong to the caller.", Modifier.padding(vertical = 24.dp))
-                    MobileCommand("Done", { drawer.settleAt(DrawerAnchor.Closed) }, primary = true)
+                    MobileCommand("Done", { drawer.settleAt(DrawerAnchor.Closed) }, enabled = drawer.target == DrawerAnchor.Open, primary = true)
                 }
             },
         )
