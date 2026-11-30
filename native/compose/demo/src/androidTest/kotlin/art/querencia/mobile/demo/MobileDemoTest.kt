@@ -11,6 +11,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -39,7 +40,12 @@ class MobileDemoTest {
 
     @Test fun actionsStayAttachedAndBackDismissesWithoutActivation() {
         rule.onNodeWithContentDescription("Open actions").performScrollTo().performClick()
-        rule.onNodeWithText("Inspect item").assertIsDisplayed()
+        val inspectAction = rule.onNodeWithText("Inspect item")
+        // Popup has a separate native window; wait for its measured layout even
+        // when disabled animations provide no intermediate settling frames.
+        rule.waitUntil(timeoutMillis = 5_000) { inspectAction.isDisplayed() }
+        inspectAction.assertIsDisplayed()
+        capture("native-demo-anchored-menu")
         pressBack()
         rule.onNodeWithText("Inspect item").assertDoesNotExist()
         rule.onNodeWithText("Choose an item or reorder the list.").assertExists()
