@@ -101,7 +101,7 @@ fun DrawerScene(
         wasOpen = target == DrawerAnchor.Open
     }
     BoxWithConstraints(
-        Modifier.fillMaxSize().background(colors.canvas).navigationBarsPadding().clipToBounds(),
+        Modifier.fillMaxSize().background(if (visible) colors.surface else colors.canvas).navigationBarsPadding().clipToBounds(),
     ) {
         val geometry = remember(constraints.maxHeight, safeTop, density.density) {
             DrawerGeometry(constraints.maxHeight.toFloat(), safeTop.toFloat(), density.density)
@@ -125,7 +125,7 @@ fun DrawerScene(
                     scaleX = 1f - 0.04f * progress
                     scaleY = scaleX
                     translationY = -8.dp.toPx() * progress
-                },
+                }.background(colors.canvas),
                 content = home,
             )
             if (enabled && !visible) {
