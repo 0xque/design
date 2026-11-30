@@ -4,15 +4,31 @@
   "route": "/mobile/",
   "license": "MIT",
   "sourceRepository": "https://github.com/0xque/track",
-  "sourceCommit": "fb6a26b818b701fd40de58a0524b4cb5cc27fe01",
-  "sourceStatus": "Source audited; final integrated Track APK verification pending.",
+  "sourceCommit": "54e7b1ace59ee06fe3a0dd8af462353a03517d69",
+  "sourceStatus": "These six patterns are present in the installed Track APK built from this exact revision. Source mappings and adaptations were checked against the emulator-tested launcher; mockups are not used as APK evidence.",
   "evidence": {
-    "trackApkCommit": null,
-    "trackApkSha256": null,
-    "trackDevice": null,
-    "nativeBuild": "pending",
-    "nativeInteractionTests": "pending",
-    "galleryChecks": "Passed: production build, physics tests and all 17 Chromium 158 browser suites; keyboard, 320/360/390 px, themes and reduced motion. Native page is documentation, not APK evidence."
+    "verifiedOn": "2026-11-30",
+    "trackApkCommit": "54e7b1ace59ee06fe3a0dd8af462353a03517d69",
+    "trackApkSha256": "3329bf5dd2bd6a2f99f34fc2e306c5eedc0da752ec51009e8a8d76f4bb230797",
+    "trackApkBytes": 17096232,
+    "trackDevice": "Android 16 / API 36 Google APIs x86_64 rev 7 emulator; 720 × 1480 px at 320 dpi (360 × 740 dp), KVM with software GPU.",
+    "trackBuild": "Passed: Rust core 15/15 tests, Android JVM 35/35 tests, debug APK and instrumentation APK build from the exact source revision.",
+    "trackUiTests": "Passed 18/18: six launcher smoke tests in each of system-dark 360 dp, system-light 360 dp, and 2× text with Android animation scales set to zero. Pairing and synchronization are outside this component inventory.",
+    "nativeCommit": "c96f25b3c844f16b30592c79f24f3be1a6f3872d",
+    "nativeApkSha256": "89187fb7207639751dd22ee199c89d27dc2a72e3da7f8e19999192e032a5206d",
+    "nativeDevice": "Android 16 / API 36 Google APIs x86_64 rev 7 emulator; 720 × 1480 px at 320 dpi (360 × 740 dp), KVM with software GPU.",
+    "nativeBuild": "Passed: 16 JVM unit tests, :demo:assembleDebug and :demo:assembleDebugAndroidTest locally and in GitHub Actions.",
+    "nativeBuildRun": "https://github.com/0xque/design/actions/runs/46432123370",
+    "nativeInteractionTests": "Passed 21/21: seven tests in each of system-dark 360 dp, system-light 360 dp, and 2× text with Android animation scales set to zero. Tests cover held drawer travel/cancel, Favorites preview/cancel/drop, a move command, anchored-menu display/Back, Android Tab/Enter/Menu/D-pad focus and activation, and explicit light-theme/reduced-motion commands.",
+    "nativeCaptures": "Nine real Android UIAutomation PNG captures per configuration, 27 total. These are separate from web catalog screenshots.",
+    "galleryCommit": "c96f25b3c844f16b30592c79f24f3be1a6f3872d",
+    "galleryRun": "https://github.com/0xque/design/actions/runs/46432123491",
+    "galleryChecks": "Passed: production build, physics tests and all 17 Chromium browser suites; keyboard, 320/360/390 px, themes and reduced motion. The native web page is documentation, not APK evidence.",
+    "limitations": [
+      "Emulator verification only; no physical phone was tested.",
+      "TalkBack was not run. The Android keyboard alternative was exercised.",
+      "No APK is published by this library PR or its CI."
+    ]
   },
   "excluded": [
     "Track Home, task, settings and pairing screens",
@@ -165,5 +181,6 @@
       "snippet": "MobileCommand(\n    label = \"Done\",\n    accessibilityLabel = \"Complete selected item\",\n    onClick = ::completeItem,\n)",
       "adaptation": "Reusable color tokens and a keyboard-focus treatment replace app globals; 48 dp sizing and accessible naming are retained."
     }
-  ]
+  ],
+  "extractionBaseCommit": "fb6a26b818b701fd40de58a0524b4cb5cc27fe01"
 }

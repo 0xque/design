@@ -67,12 +67,18 @@ const trackSource = (path: string) => `${inventory.sourceRepository}/blob/${inve
     <section class="mobile-evidence" aria-labelledby="mobile-evidence-heading">
       <h2 id="mobile-evidence-heading">Build and evidence</h2>
       <p>{inventory.sourceStatus}</p>
-      <p>Source revision: <a href={`${inventory.sourceRepository}/commit/${inventory.sourceCommit}`}><code>{inventory.sourceCommit.slice(0, 12)}</code></a></p>
+      <p>Track APK source: <a href={`${inventory.sourceRepository}/commit/${inventory.sourceCommit}`}><code>{inventory.sourceCommit.slice(0, 12)}</code></a> · Native sample source: <a href={`https://github.com/0xque/design/commit/${inventory.evidence.nativeCommit}`}><code>{inventory.evidence.nativeCommit.slice(0, 12)}</code></a></p>
       <dl>
+        <div><dt>Track APK SHA-256</dt><dd><code>{inventory.evidence.trackApkSha256}</code> ({inventory.evidence.trackApkBytes.toLocaleString("en-US")} bytes)</dd></div>
+        <div><dt>Track UI checks</dt><dd>{inventory.evidence.trackUiTests}</dd></div>
+        <div><dt>Emulator</dt><dd>{inventory.evidence.nativeDevice}</dd></div>
+        <div><dt>Native APK SHA-256</dt><dd><code>{inventory.evidence.nativeApkSha256}</code></dd></div>
         <div><dt>Native build</dt><dd>{inventory.evidence.nativeBuild}</dd></div>
         <div><dt>Native interaction tests</dt><dd>{inventory.evidence.nativeInteractionTests}</dd></div>
         <div><dt>Gallery checks</dt><dd>{inventory.evidence.galleryChecks}</dd></div>
       </dl>
+      <p>{inventory.evidence.limitations.join(" ")}</p>
+      <div class="mobile-links"><a href={inventory.evidence.nativeBuildRun}>Native build check</a><a href={inventory.evidence.galleryRun}>Gallery checks</a></div>
       <pre><code>cd native/compose{`\n`}./gradlew :mobile:testDebugUnitTest :demo:assembleDebug{`\n`}./gradlew :demo:connectedDebugAndroidTest</code></pre>
       <p>The sample uses local synthetic items. It requests no launcher role, permissions or server credentials. Its manifest has no Home intent filter.</p>
       <div class="mobile-links"><a href="/library/mobile/LICENSE">Native MIT license</a><a href="/library/mobile/NOTICE.md">Native notices</a><a href="/library/mobile/mobile/src/main/kotlin/art/querencia/mobile/MobileTheme.kt">Theme source</a></div>
