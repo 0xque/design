@@ -129,7 +129,11 @@ private fun MobileDemo(onThemeChange: (Boolean) -> Unit) {
                 }
             },
             drawer = { registerHandle ->
-                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp)) {
+                Column(
+                    Modifier.fillMaxSize()
+                        .verticalScroll(rememberScrollState(), enabled = drawer.target == DrawerAnchor.Open)
+                        .padding(horizontal = 24.dp),
+                ) {
                     Box(
                         Modifier.fillMaxWidth().heightIn(min = 56.dp).onGloballyPositioned(registerHandle)
                             .clickable(enabled = drawer.target == DrawerAnchor.Open, role = Role.Button) { drawer.settleAt(DrawerAnchor.Closed) }

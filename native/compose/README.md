@@ -87,9 +87,13 @@ and scroll state survive closing, which avoids mounting the entire subtree on th
 frame. Closed content is removed from the exposed semantics tree and blocked from keyboard
 focus. A partial drag clears background focus even before its destination changes; cancellation
 clears any sheet focus and hides the keyboard. The initial closed scene leaves caller focus alone.
-Pass `enabled = motion.target == DrawerAnchor.Open` to caller commands. Observe `motion.visible`
-to pause caller-owned work or reset search/scroll state after closing when your product needs it;
-closing the sheet no longer disposes that work or resets `remember` state automatically.
+Disable all caller-owned focusable controls and scrolling while the target is closed. Pass
+`enabled = motion.target == DrawerAnchor.Open` to commands and `verticalScroll`, or use the
+equivalent `userScrollEnabled` on a lazy container. This lets keyboard traversal skip retained
+content; the scene's focus boundary prevents entry but cannot disable arbitrary caller controls.
+Observe `motion.visible` to pause caller-owned work or reset search/scroll state after closing
+when your product needs it; closing the sheet no longer disposes that work or resets `remember`
+state automatically.
 
 ### Anchored actions
 
