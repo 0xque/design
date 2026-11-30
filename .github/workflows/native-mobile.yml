@@ -42,5 +42,5 @@ jobs:
           fi
           "$manager" --channel=3 --install "$platform"
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew :mobile:testDebugUnitTest :demo:assembleDebug
+      - run: ./gradlew :mobile:testDebugUnitTest :demo:assembleDebug :demo:assembleDebugAndroidTest
         working-directory: native/compose

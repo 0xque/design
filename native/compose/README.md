@@ -26,7 +26,7 @@ A connected emulator/device can run the five native interaction checks:
 ./gradlew :demo:connectedDebugAndroidTest
 ```
 
-No APK is published by the native CI. The workflow compiles the sample and runs
+No APK is published by the native CI. The workflow compiles the sample and instrumentation test APK and runs
 JVM unit tests; a green build alone does not establish physical-device or TalkBack behavior.
 See the inventory's evidence fields for what was actually exercised and on which commit.
 
