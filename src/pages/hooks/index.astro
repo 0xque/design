@@ -1,0 +1,7 @@
+---
+import HookPage from "../../design/HookPage.astro";
+import {hooks} from "../../design/hook-docs";
+const hook = hooks.find(item => item.name === "useSpring");
+if (!hook) throw new Error("Missing useSpring registry entry");
+---
+<HookPage hook={hook}/>

@@ -1,0 +1,15 @@
+---
+import HookPage from "../../design/HookPage.astro";
+import {hooks, type HookPageData} from "../../design/hook-docs";
+
+export function getStaticPaths() {
+  return hooks.filter(item => item.docs !== "/hooks/").map(hook => ({
+    params: {hook: hook.docs.split("/")[2]},
+    props: {hook},
+  }));
+}
+
+interface Props { hook: HookPageData }
+const {hook} = Astro.props;
+---
+<HookPage hook={hook}/>

@@ -1,7 +1,11 @@
 "use client";
-import {Fragment,useEffect,useId,useRef,useState,useMemo} from "react";
+import {Fragment,useEffect,useId,useRef,useState,useMemo,useSyncExternalStore} from "react";
 import type {CSSProperties,ReactNode,PointerEvent as ReactPointerEvent,KeyboardEvent} from "react";
 import {DEFAULT_SPRING,SPRING_PRESETS,springStep,springSettled,springResponse,normalizeSpring,type SpringConfig,type SpringState} from "./spring-physics";
+import {browserFrameClock,createFrameLoop} from "./hooks/core/frame";
+import {useMotionTimeline} from "./hooks/useMotionTimeline";
+import {useProximity} from "./hooks/useProximity";
+import {useReducedMotion} from "./hooks/useReducedMotion";
 import "./physics-motion.css";
 export {DEFAULT_SPRING,SPRING_PRESETS,springStep,springResponse} from "./spring-physics";
 export type {SpringConfig,SpringState} from "./spring-physics";
@@ -9,29 +13,25 @@ type Styled={className?:string;style?:CSSProperties};
 const clamp=(v:number,min=0,max=1)=>Math.min(max,Math.max(min,v));
 const lerp=(a:number,b:number,t:number)=>a+(b-a)*t;
 const css=(vars:Record<string,string|number>):CSSProperties=>vars as CSSProperties;
-function useReduced(){
- const [value,setValue]=useState(false);
- useEffect(()=>{const m=matchMedia("(prefers-reduced-motion: reduce)");const change=()=>setValue(m.matches);change();m.addEventListener("change",change);return()=>m.removeEventListener("change",change)},[]);
- return value;
-}
 /** Retargeting never resets the current position or velocity. RAF runs only while unsettled. */
 export function useSpringVector(target:readonly number[],config:SpringConfig=DEFAULT_SPRING,immediate=false){
  const states=useRef<SpringState[]>(target.map(position=>({position,velocity:0})));
- const [values,setValues]=useState<number[]>(()=>[...target]);const reduced=useReduced();
+ const [values,setValues]=useState<number[]>(()=>[...target]);const reduced=useReducedMotion();
  const key=target.join(",");
  const settings=useRef(config);settings.current=config;
  useEffect(()=>{
-  let frame=0,last=performance.now();
+  const loop=createFrameLoop(browserFrameClock);
   if(states.current.length!==target.length)states.current=target.map(position=>({position,velocity:0}));
   const snap=()=>{states.current=target.map(position=>({position,velocity:0}));setValues([...target])};
   if(reduced||immediate){snap();return}
-  const run=(now:number)=>{
-   const dt=Math.max(0,(now-last)/1000);last=now;let moving=false;
+  if(states.current.every((s,i)=>springSettled(s,target[i])))snap();
+  else loop.start(dt=>{
+   if(dt===0)return true;
+   let moving=false;
    states.current=states.current.map((s,i)=>{const next=springStep(s,target[i],dt,settings.current);if(springSettled(next,target[i]))return {position:target[i],velocity:0};moving=true;return next});
-   setValues(states.current.map(s=>s.position));if(moving)frame=requestAnimationFrame(run);
-  };
-  if(states.current.every((s,i)=>springSettled(s,target[i])))snap();else frame=requestAnimationFrame(run);
-  return()=>cancelAnimationFrame(frame);
+   setValues(states.current.map(s=>s.position));return moving;
+  });
+  return loop.stop;
  },[key,reduced,immediate,config.stiffness,config.damping,config.mass]);
  return values.length===target.length?values:[...target];
 }
@@ -76,10 +76,9 @@ export function ProximityDock({items,selected,onSelect,radius=106,baseSize=40,ma
  const restWidth=n*unit+(n-1)*gap+extra,restLeft=(available-restWidth)/2;
  const centers=items.map((_,i)=>restLeft+i*(unit+gap)+unit/2+items.slice(1,i+1).filter(item=>item.separatorBefore).length*(gap+1));
  const focal=focus!==null?centers[focus]:pointer;
- const targets=items.map((_,i)=>focal===null?1:1+(safeMag-1)*Math.exp(-.5*((centers[i]-focal)/(safeRadius*.43))**2));
- const scales=useSpringVector(targets,spring);
+ const {weights,nearest}=useProximity(centers,focal,{radius:safeRadius});
+ const scales=useSpringVector(weights.map(weight=>1+(safeMag-1)*weight),spring);
  const sum=scales.reduce((s,v)=>s+unit*Math.max(1,v),0),fit=Math.min(1,Math.max(1,available-20-gap*(n-1)-extra)/Math.max(1,sum));
- const nearest=focal===null?-1:centers.reduce((best,x,i)=>Math.abs(x-focal)<Math.abs(centers[best]-focal)?i:best,0);
  function move(e:ReactPointerEvent){if(e.pointerType==="touch")return;const b=host.current?.getBoundingClientRect();if(b){setFocus(null);setPointer(e.clientX-b.left)}}
  function keys(e:KeyboardEvent<HTMLButtonElement>,i:number){if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.preventDefault();const enabled=items.map((item,j)=>!item.disabled?j:-1).filter(j=>j>=0);if(!enabled.length)return;const at=enabled.indexOf(i),next=e.key==="Home"?enabled[0]:e.key==="End"?enabled.at(-1)!:enabled[(at+(e.key==="ArrowRight"?1:-1)+enabled.length)%enabled.length];buttons.current[next]?.focus()}
  return <div ref={host} className={"pm-dock-host "+className} style={style} onPointerMove={move} onPointerLeave={()=>setPointer(null)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocus(null)}}>
@@ -93,7 +92,7 @@ export type ReactiveFieldProps=Styled&{mode?:"repel"|"attract";radius?:number;st
 /** Canvas-only particle renderer; no per-frame React updates or permanent idle loop. */
 export function ReactiveField({mode="repel",radius=112,strength=34,spacing=17,dotRadius=1.3,color="#eeeeef",background="#19191c",spring={stiffness:190,damping:21,mass:1},label="Interactive particle field",className="",style}:ReactiveFieldProps){
  const ref=useRef<HTMLCanvasElement>(null),point=useRef<{x:number;y:number}|null>(null),keyboard=useRef({x:0,y:0}),wake=useRef<()=>void>(()=>{}),options=useRef({mode,radius,strength,dotRadius,color,background,spring});options.current={mode,radius,strength,dotRadius,color,background,spring};
- const reduced=useReduced();
+ const reduced=useReducedMotion();
  useEffect(()=>{
   const canvas=ref.current,ctx=canvas?.getContext("2d");if(!canvas||!ctx)return;
   let particles:Particle[]=[],w=0,h=0,frame=0,last=0,visible=true;
@@ -120,12 +119,10 @@ export function ReactiveField({mode="repel",radius=112,strength=34,spacing=17,do
 }
 export type SpringPlaygroundProps=Styled&{config:SpringConfig;onConfigChange:(value:SpringConfig)=>void;initialVelocity?:number;onVelocityChange?:(value:number)=>void;duration?:number;replay?:number;label?:string};
 export function SpringPlayground({config,onConfigChange,initialVelocity=0,onVelocityChange,duration=1.65,replay=0,label="Spring response",className="",style}:SpringPlaygroundProps){
- const reduced=useReduced(),[elapsed,setElapsed]=useState(0),[playing,setPlaying]=useState(false),[nonce,setNonce]=useState(0);
+ const [nonce,setNonce]=useState(0),timeline=useMotionTimeline();
  const total=clamp(duration,.25,10),c=normalizeSpring(config),configKey=[c.stiffness,c.damping,c.mass,initialVelocity,total,replay,nonce].join(",");
- useEffect(()=>{let frame=0;const start=performance.now();if(reduced){setElapsed(total);setPlaying(false);return}setElapsed(0);setPlaying(true);const tick=(now:number)=>{if(scrubbing.current)return;const t=Math.min(total,(now-start)/1000);setElapsed(t);if(t<total)frame=requestAnimationFrame(tick);else setPlaying(false)};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame)},[configKey,reduced]);
- // Scrubbing pauses the same animation; curve and moving object share the analytical response.
- const scrubbing=useRef(false);
- useEffect(()=>{scrubbing.current=false},[configKey]);
+ const {progress,playing}=useSyncExternalStore(timeline.subscribe,timeline.get,timeline.get),elapsed=progress*total;
+ useEffect(()=>{timeline.seek(0);timeline.play({duration:total*1000})},[timeline,configKey,total]);
  const response=useMemo(()=>Array.from({length:166},(_,i)=>springResponse(total*i/165,c,initialVelocity).position),[c.stiffness,c.damping,c.mass,initialVelocity,total]);
  const min=Math.min(-.12,...response),max=Math.max(1.45,...response)+.03,w=340,h=106,pad=8,plotW=w-pad*2,plotH=h-18;
  const px=(t:number)=>pad+t/total*plotW,py=(v:number)=>pad+(max-v)/(max-min)*plotH;
@@ -142,7 +139,7 @@ export function SpringPlayground({config,onConfigChange,initialVelocity=0,onVelo
    {[0,1,2,3].map(i=>{const t=i*total/3;return <text key={i} x={px(t)} y={h+7} textAnchor={i===0?"start":i===3?"end":"middle"} fontSize="8" fill="currentColor" opacity=".5">{Number(t.toFixed(2))}s</text>})}
   </svg>
   <div className="pm-spring-track" aria-hidden="true"><i/><span style={{left:(.055+clamp((current-min)/(max-min))*.89)*100+"%"}}/></div>
-  <div className="pm-spring-scrub"><input aria-label="Spring time" type="range" min="0" max={total} step=".01" value={elapsed} onChange={e=>{scrubbing.current=true;setPlaying(false);setElapsed(e.currentTarget.valueAsNumber)}}/><span>{playing?"":" "}</span></div>
+  <div className="pm-spring-scrub"><input aria-label="Spring time" type="range" min="0" max={total} step=".01" value={elapsed} onChange={e=>timeline.seek(e.currentTarget.valueAsNumber/total)}/><span>{playing?"":" "}</span></div>
   <div className="pm-spring-fields">
    <label>Stiffness<input type="number" aria-label="Stiffness" min="1" max="2000" value={c.stiffness} onChange={e=>edit("stiffness",e.currentTarget.valueAsNumber)}/></label>
    <label>Damping<input type="number" aria-label="Damping" min=".1" max="300" step="1" value={c.damping} onChange={e=>edit("damping",e.currentTarget.valueAsNumber)}/></label>

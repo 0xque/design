@@ -81,3 +81,29 @@ Six controlled React studies: query composition, hierarchical drag tree,
 constraint-aware split panes, timeline editing, advanced data table and
 transactional undo. See public/library/product-interactions.md for interfaces,
 constraints and keyboard behavior.
+
+## Headless motion hooks
+
+Open `/hooks/` in the gallery for interactive examples, keyboard controls,
+copyable source and an API reference. The
+[hook guide](public/library/hooks/README.md) maps the supported mechanics to
+their entry points. Copy the files listed for your hook in
+[the source registry](public/library/registry.json) into a React 19 project
+and keep their relative paths.
+
+The bounded motion checks run in Bun 1.4 with Happy DOM and React DOM.
+After installing the locked site dependencies, install the optional local
+test tools without updating the lock:
+
+```sh
+npm install --no-save happy-dom@20.11.6 typescript@5.9.3
+npm run test:motion
+npm run check:motion
+npm run bench:motion
+```
+
+They exercise the copied source and first-party consumers, check the subpath
+bundles, and measure JS work against an injected clock. Run
+`bun scripts/motion-distribution-test.ts --dist` after `npm run build`
+to also check the built docs routes and source files. The existing gallery
+browser suite covers native layout and real pointer behavior.

@@ -1,0 +1,81 @@
+import assert from "node:assert/strict";
+import {createFrameLoop} from "../public/library/hooks/core/frame";
+import {createSpring} from "../public/library/hooks/core/spring";
+import {resist} from "../public/library/hooks/core/elastic";
+import {springStep} from "../public/library/spring-physics";
+import {mockClock} from "./motion-clock";
+
+assert.equal(typeof window, "undefined");
+const clock = mockClock();
+const {signal, configure} = createSpring(0, {clock: clock.clock});
+let firstRest = 0;
+let secondRest = 0;
+let notifications = 0;
+const unsubscribe = signal.subscribe(() => { notifications++; });
+signal.animateTo(1, {onRest: () => { firstRest++; }});
+assert.equal(clock.pending, 1);
+clock.step(60);
+const first = signal.get();
+assert.deepEqual(first, springStep({position: 0, velocity: 0}, 1, .06));
+clock.step(20);
+clock.step(60);
+assert.equal(signal.get(), first);
+assert.equal(notifications, 1);
+signal.animateTo(0, {onRest: () => { secondRest++; }});
+assert.equal(signal.get(), first);
+clock.step(10_000);
+assert.deepEqual(signal.get(), {position: 0, velocity: 0});
+assert.equal(clock.pending, 0);
+assert.equal(firstRest, 0);
+assert.equal(secondRest, 1);
+unsubscribe();
+
+signal.set(.5, 2);
+signal.animateTo(0, {velocity: -3});
+assert.deepEqual(signal.get(), {position: .5, velocity: -3});
+clock.step(10_028);
+assert.deepEqual(signal.get(), springStep({position: .5, velocity: -3}, 0, .028));
+signal.stop();
+const paused = signal.get();
+clock.step(10_044);
+assert.equal(signal.get(), paused);
+assert.equal(clock.pending, 0);
+
+const other = mockClock();
+signal.animateTo(1);
+configure({clock: other.clock, maxStep: .05});
+assert.equal(clock.pending, 0);
+assert.equal(other.pending, 1);
+other.step(900);
+assert.deepEqual(signal.get(), springStep(paused, 1, .05));
+configure({clock: other.clock, reducedMotion: true});
+assert.deepEqual(signal.get(), {position: 1, velocity: 0});
+assert.equal(other.pending, 0);
+
+const reentrant = createSpring(0, {clock: clock.clock}).signal;
+const remove = reentrant.subscribe(state => {
+  if (state.position > 0) reentrant.animateTo(-1);
+});
+reentrant.animateTo(1);
+clock.step(10_064);
+assert.equal(clock.pending, 1);
+remove();
+clock.step(20_000);
+assert.deepEqual(reentrant.get(), {position: -1, velocity: 0});
+assert.equal(clock.pending, 0);
+
+const times: number[] = [];
+const frame = createFrameLoop(clock.clock, .05);
+frame.start(dt => { times.push(dt); return true; });
+clock.step(20_016);
+clock.step(19_982);
+clock.step(20_032);
+clock.step(200_000);
+frame.stop();
+assert.deepEqual(times, [.016, 0, .016, .05]);
+assert.equal(clock.pending, 0);
+assert.equal(resist(-40, 0, 100, .2), -8);
+assert.equal(resist(80, 0, 100, .2), 80);
+assert.equal(resist(120, 0, 100, .2), 104);
+
+console.log("Motion core: analytic trajectory, velocity override, retarget, time regression, long-frame policies, cancellation, clock replacement and elastic bounds PASS");
