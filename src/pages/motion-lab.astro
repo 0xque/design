@@ -1,0 +1,38 @@
+---
+import "../styles/app.css";
+import "../library/tokens.css";
+import "../design/gallery.css";
+import MotionLab from "../design/MotionLab";
+---
+<!doctype html>
+<html lang="en" class="dark" data-gallery-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Tune Querencia’s spring and compare how it responds when you change its target mid-flight." />
+    <link rel="icon" href="/library-icon.svg" />
+    <link rel="canonical" href={new URL("/motion-lab/", Astro.site)} />
+    <title>Motion lab · Querencia</title>
+    <script is:inline>
+      try {
+        if (localStorage.getItem("design-theme") === "light") {
+          document.documentElement.dataset.galleryTheme = "light";
+          document.documentElement.classList.remove("dark");
+        }
+      } catch {}
+    </script>
+  </head>
+  <body class="gallery-page">
+    <header class="gallery-header">
+      <a class="gallery-home" href="/">← Gallery</a>
+    </header>
+    <main class="motion-lab">
+      <header class="motion-lab-heading">
+        <h1>Motion lab</h1>
+        <p>Two springs, one target. Tune one and see what happens when you change direction.</p>
+      </header>
+      <noscript>Enable JavaScript to move the target and tune the spring.</noscript>
+      <MotionLab client:load />
+    </main>
+  </body>
+</html>

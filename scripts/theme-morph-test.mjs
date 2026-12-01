@@ -13,15 +13,36 @@ try{
  const initial=await measure(icon);assert.equal(initial.phase,1);assert.equal(initial.rays,0);assert.ok(initial.radius>8);
  await page.locator(".gallery-header").screenshot({path:"/tmp/theme-morph-header-dark.png"});
  const sample=async(el,click)=>{
-  await page.evaluate(()=>{window.__themeSamples=[];window.__sampleRunning=true});
-  const handle=await el.elementHandle();
-  await page.evaluate(e=>{const start=performance.now();function read(now){const c=getComputedStyle(e),disc=getComputedStyle(e.querySelector(".q-theme-disc")),cut=getComputedStyle(e.querySelector(".q-theme-cut"));window.__themeSamples.push({t:now-start,phase:Number(c.getPropertyValue("--q-theme-phase")),radius:parseFloat(disc.r),cutX:parseFloat(cut.cx),scale:Math.hypot(new DOMMatrix(getComputedStyle(e.querySelector(".q-theme-body")).transform).a,new DOMMatrix(getComputedStyle(e.querySelector(".q-theme-body")).transform).b),reveal:document.documentElement.classList.contains("gallery-theme-reveal")});if(window.__sampleRunning&&now-start<1200)requestAnimationFrame(read)}requestAnimationFrame(read)},handle);
+  await el.evaluate(e=>{
+   window.__themeSamples=null;
+   const samples=[],body=e.querySelector(".q-theme-body");
+   let frame;
+   const isPhase=event=>event.target===e&&event.propertyName==="--q-theme-phase";
+   function read(){
+    const phase=Number(getComputedStyle(e).getPropertyValue("--q-theme-phase"));
+    const transform=new DOMMatrix(getComputedStyle(body).transform);
+    samples.push({phase,scale:Math.hypot(transform.a,transform.b),reveal:document.documentElement.classList.contains("gallery-theme-reveal")});
+    frame=requestAnimationFrame(read);
+   }
+   function start(event){
+    if(!isPhase(event))return;
+    e.removeEventListener("transitionrun",start);
+    frame=requestAnimationFrame(read);
+   }
+   function finish(event){
+    if(!isPhase(event))return;
+    e.removeEventListener("transitionend",finish);
+    cancelAnimationFrame(frame);
+    window.__themeSamples=samples;
+   }
+   e.addEventListener("transitionrun",start);
+   e.addEventListener("transitionend",finish);
+  });
   await click();
-  await page.waitForFunction(()=>!document.documentElement.classList.contains("gallery-theme-reveal"));
-  await page.waitForTimeout(650);
-  const samples=await page.evaluate(()=>{window.__sampleRunning=false;return window.__themeSamples});
+  await page.waitForFunction(()=>window.__themeSamples&&!document.documentElement.classList.contains("gallery-theme-reveal"),undefined,{timeout:5000});
+  const samples=await page.evaluate(()=>window.__themeSamples);
   assert.ok(samples.some(s=>s.phase>.1&&s.phase<.9&&s.reveal),"no intermediate geometry during reveal");
-  assert.ok(samples.some(s=>s.phase<-.01||s.phase>1.01),"no overshoot");
+  assert.ok(samples.some(s=>s.phase<-.01||s.phase>1.01),"expected theme phase to overshoot");
   assert.ok(samples.some(s=>s.scale>1.03),"no physical rebound");
   return samples;
  };
