@@ -17,7 +17,27 @@ try{
  await page.keyboard.press("ArrowDown");assert.match(await page.evaluate(()=>document.activeElement.textContent),/Folder/);
  await page.keyboard.press("Enter");await menu.locator(".neutral-result").getByText("Folder",{exact:true}).waitFor();await page.waitForTimeout(350);assert.equal(await trigger.getAttribute("aria-expanded"),"false");
  await trigger.press("ArrowUp");await page.waitForTimeout(250);assert.match(await page.evaluate(()=>document.activeElement.textContent),/Image/);await page.keyboard.press("Escape");assert.equal(await trigger.getAttribute("aria-expanded"),"false");
- console.log("PASS liquid menu selection and keyboard");
+ const exit=await trigger.evaluate(async el=>{
+  const panel=el.closest(".mp-liquid").querySelector(".mp-liquid-pop");
+  if(!panel)throw new Error("expected a spring exit panel");
+  await new Promise(r=>requestAnimationFrame(r));
+  return {paintStillMounted:panel.isConnected,inert:panel.inert,hidden:panel.getAttribute("aria-hidden"),focusRestored:document.activeElement===el};
+ });
+ assert.deepEqual(exit,{paintStillMounted:true,inert:true,hidden:"true",focusRestored:true});
+ assert.equal(await menu.getByRole("menuitem").count(),0);
+ assert.equal(await trigger.getAttribute("aria-controls"),null);
+ // Reopen while the previous exit may still be running, and ensure it can take focus again.
+ await trigger.press("ArrowDown");await menu.getByRole("menuitem",{name:/Document/}).waitFor();
+ assert.equal(await menu.getByRole("menu").evaluate(e=>e.closest(".mp-liquid-pop").inert),false);
+ await page.keyboard.press("Tab");
+ assert.equal(await trigger.getAttribute("aria-expanded"),"false");
+ assert.equal(await menu.getByRole("menuitem").count(),0);
+ assert.equal(await menu.locator(".mp-liquid").evaluate(e=>e.contains(document.activeElement)),false);
+ await trigger.press("ArrowDown");await menu.getByRole("menuitem",{name:/Document/}).waitFor();
+ await page.keyboard.press("Shift+Tab");
+ assert.equal(await trigger.getAttribute("aria-expanded"),"false");
+ assert.equal(await trigger.evaluate(e=>document.activeElement===e),true);
+ console.log("PASS liquid menu selection, keyboard, exit accessibility and interrupted reopening");
  const island=page.locator("#activity-island");
  await island.getByRole("button",{name:"Activity",exact:true}).click();await island.getByRole("progressbar",{name:"Exporting progress"}).waitFor();assert.equal(await island.getByRole("progressbar").getAttribute("aria-valuenow"),"28");
  await island.getByRole("button",{name:"Advance",exact:true}).click();assert.equal(await island.getByRole("progressbar").getAttribute("aria-valuenow"),"52");
