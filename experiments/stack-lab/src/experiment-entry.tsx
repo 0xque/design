@@ -1,4 +1,4 @@
-import {useLayoutEffect,useRef,useState} from 'react'
+import {useCallback,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Icon} from './baseline/Icon'
 import {applyTheme,commands} from './shared'
@@ -19,16 +19,17 @@ function Experiment() {
   const [open,setOpen] = useState(false), [result,setResult] = useState('')
   const field = useRef<HTMLInputElement>(null), visual = useRef<HTMLDivElement>(null)
   const running = useRef<Tween|null>(null), closing = useRef(false)
-  useLayoutEffect(() => {
-    if (!open || !engine || !visual.current) return
-    const motion = engine.matchMedia(), node = visual.current
+  const mountVisual = useCallback((node:HTMLDivElement|null) => {
+    visual.current=node
+    if (!node || !engine) return
+    const motion = engine.matchMedia()
     motion.add('(prefers-reduced-motion: no-preference)',() => {
       const enter = engine.fromTo(node,{opacity:0.7,y:9,scale:.985}, {opacity:1,y:0,scale:1,duration:.19,ease:'power3.out',clearProps:'transform,opacity',overwrite:'auto'})
       running.current=enter
       return () => enter.kill()
     })
-    return () => { running.current?.kill(); running.current=null; motion.revert(); closing.current=false }
-  },[open])
+    return () => { running.current?.kill(); running.current=null; motion.revert(); closing.current=false; visual.current=null }
+  },[])
   function change(next:boolean) {
     if (next) {
       if (closing.current) {running.current?.kill(); visual.current?.removeAttribute('style'); closing.current=false}
@@ -49,7 +50,7 @@ function Experiment() {
         <DialogContent className="comparison-dialog" showCloseButton={false} onOpenAutoFocus={e=>{e.preventDefault();field.current?.focus()}}>
           <DialogTitle className="sr-only">Command menu</DialogTitle>
           <DialogDescription className="sr-only">Search and run an available command.</DialogDescription>
-          <div className="sc-command-dialog experimental-surface" ref={visual}>
+          <div className="sc-command-dialog experimental-surface" ref={mountVisual}>
             <Command label="Search commands" loop filter={(value,query)=>value.toLocaleLowerCase().includes(query.toLocaleLowerCase())?1:0}>
               <div className="sc-command-search command-field">
                 <CommandInput aria-label="Search commands" ref={field} placeholder="Search commands…"/>
