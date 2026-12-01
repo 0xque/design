@@ -34,7 +34,7 @@ const flips: {frames: Keyframe[]; cancelled: boolean}[] = [];
 Object.defineProperty(win.HTMLElement.prototype, "animate", {
   value: function (frames: Keyframe[]) {
     const flip = {frames, cancelled: false};
-    flips.push(flip);
+    if (this.matches("td[data-column],th[data-column]")) flips.push(flip);
     return {cancel() { flip.cancelled = true; }, finished: new Promise(() => {})};
   },
 });
@@ -180,7 +180,7 @@ assert.equal(select(".pm-spring").getAttribute("data-time"), "1.65000");
 assert.deepEqual(Array.from(host.querySelectorAll("tr[data-row]"), row => row.getAttribute("data-row")), ["a", "b"]);
 await click("th[data-column=b] .pi-column-title");
 assert.deepEqual(Array.from(host.querySelectorAll("tr[data-row]"), row => row.getAttribute("data-row")), ["b", "a"]);
-assert.ok(flips.some(flip => String(flip.frames[0].transform).includes("-20px")));
+assert.ok(flips.some(flip => String(flip.frames[0]?.transform).includes("-20px")));
 const firstFlips = flips.slice();
 await key("th[data-column=b] .pi-column-grip", "ArrowLeft");
 assert.equal(select("th[data-column]").getAttribute("data-column"), "b");

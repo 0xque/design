@@ -23,7 +23,7 @@ function Instrument({reducedMotion}: {reducedMotion?: boolean}) {
 
 assert.equal(typeof window, "undefined");
 assert.match(renderToString(<Instrument/>), /x2="0"/);
-assert.match(renderToString(<FileDisclosure filename="notes.txt" defaultOpen/>), /data-progress="1.0000"/);
+assert.match(renderToString(<FileDisclosure filename="notes.txt" defaultOpen/>), /data-progress="1"/);
 
 const win = new Window();
 Object.assign(globalThis, {
@@ -64,7 +64,7 @@ const input = host.querySelector("input");
 input?.focus();
 await act(() => root.render(show(true, false)));
 assert.equal(disclosure?.getAttribute("open"), "");
-assert.equal(disclosure?.getAttribute("data-progress"), inFlight.toFixed(4));
+assert.equal(Number(disclosure?.getAttribute("data-progress")), inFlight);
 assert.equal(document.activeElement, host.querySelector("summary"));
 await act(() => disclosureClock.step(frameOrigin + 6_000));
 assert.ok(!disclosure?.hasAttribute("open"));
