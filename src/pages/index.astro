@@ -21,6 +21,7 @@ import {SectionNavigatorDemo,IntelligentInputDemo,InlineEditDemo} from "../desig
 import {BrightnessDemo,WheelInputDemo,ExclusionTabsDemo,CopyPasteDemo,HoldConfirmDemo,CommandMenuDemo} from "../design/SelectedCraftGallery";
 import {ThemeMorphIcon} from "../library/ThemeMorphIcon";
 import {SpatialTooltipDemo,VanishInputDemo} from "../design/ReferenceGallery";
+import {PasswordRequirementsDemo,IntentAwareSubmenuDemo,InlineLinkPreviewDemo} from "../design/PremiumControlGallery";
 const canonical = new URL("/", Astro.site);
 const shareImage = new URL("/share/querencia-design-v1.png", canonical);
 const shareTitle = "querencia";
@@ -104,6 +105,7 @@ const selectedStudies=[{"id":"fluid-reorder-grid","name":"Fluid reorder grid","d
     <div class="gallery-group"><CollectionGallery group="motion" client:load/></div>
   </Discipline>
   <Discipline featured={selectedStudies.filter(study=>study.discipline==="input")} id="input" name="Input">
+    <Specimen name="Password requirements" id="password-requirements" source="/library/PremiumControls.tsx"><PasswordRequirementsDemo client:visible/></Specimen>
     <Specimen name="Vanish input" id="vanish-input" source="/library/ReferenceInteractions.tsx"><VanishInputDemo client:visible/></Specimen>
     <Specimen name="Brightness" id="brightness" source="/library/SelectedCraftStudies.tsx"><BrightnessDemo client:visible/></Specimen>
     <Specimen name="Wheel Input" id="wheel-input" source="/library/SelectedCraftStudies.tsx"><WheelInputDemo client:visible/></Specimen>
@@ -125,6 +127,8 @@ const selectedStudies=[{"id":"fluid-reorder-grid","name":"Fluid reorder grid","d
     <div class="gallery-group" id="primitives"><PrimitiveGallery group="input" client:load/></div>
   </Discipline>
   <Discipline featured={selectedStudies.filter(study=>study.discipline==="spatial-ui")} id="spatial-ui" name="Spatial UI">
+    <Specimen name="Intent-aware submenu" id="intent-aware-submenu" source="/library/PremiumControls.tsx"><IntentAwareSubmenuDemo client:visible/></Specimen>
+    <Specimen name="Inline link preview" id="inline-link-preview" source="/library/PremiumControls.tsx"><InlineLinkPreviewDemo client:visible/></Specimen>
     <Specimen name="Spatial tooltip" id="spatial-tooltip" source="/library/ReferenceInteractions.tsx"><SpatialTooltipDemo client:visible/></Specimen>
     <Specimen name="Command Menu" id="command-menu" source="/library/SelectedCraftStudies.tsx"><CommandMenuDemo client:visible/></Specimen>
     <Specimen name="Scroll-linked section navigator" id="scroll-linked-section-navigator" source="/library/WebsiteInputs.tsx"><SectionNavigatorDemo client:visible/></Specimen>

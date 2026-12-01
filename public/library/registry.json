@@ -1,6 +1,6 @@
 {
   "name": "querencia-design",
-  "version": "0.14.1",
+  "version": "0.15.0",
   "distribution": "source modules",
   "license": "AGPL-3.0",
   "dependencies": {
@@ -815,6 +815,30 @@
         "theme-morph-icon.css"
       ],
       "description": "Continuous sun/crescent geometry with retracting rays, spring-like overshoot and reduced motion. Controlled mode or inherited theme."
+    },
+    {
+      "name": "PasswordRequirements",
+      "files": [
+        "PremiumControls.tsx",
+        "premium-controls.css"
+      ],
+      "description": "Controlled password field, configurable live requirements, visibility toggle and animated checklist."
+    },
+    {
+      "name": "IntentAwareSubmenu",
+      "files": [
+        "PremiumControls.tsx",
+        "premium-controls.css"
+      ],
+      "description": "Two-level menu with diagonal pointer protection, keyboard navigation and compact layout."
+    },
+    {
+      "name": "InlineLinkPreview",
+      "files": [
+        "PremiumControls.tsx",
+        "premium-controls.css"
+      ],
+      "description": "Hover/focus metadata preview with collision-aware placement and native link navigation."
     }
   ],
   "sourceArchive": "source.tar.gz",
@@ -852,6 +876,7 @@
       "id": "input",
       "label": "Input",
       "specimens": [
+        "password-requirements",
         "vanish-input",
         "brightness",
         "wheel-input",
@@ -884,6 +909,8 @@
       "id": "spatial-ui",
       "label": "Spatial UI",
       "specimens": [
+        "inline-link-preview",
+        "intent-aware-submenu",
         "spatial-tooltip",
         "command-menu",
         "scroll-linked-section-navigator",
