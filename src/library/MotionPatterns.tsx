@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useId,useRef,useState} from "react";
 import type {CSSProperties,KeyboardEvent,ReactNode} from "react";
-import {AnimatePresence,LayoutGroup,motion,useReducedMotion} from "motion/react";
+import {AnimatePresence,LayoutGroup,motion,useIsPresent,useReducedMotion} from "motion/react";
 import "./motion-patterns.css";
 
 export type PatternTheme = CSSProperties & {
@@ -21,6 +21,11 @@ function Glyph({name,size=16}:{name:"plus"|"search"|"check"|"close"|"chevron"|"a
 
 export type MenuAction={id:string;label:string;description?:string;icon?:ReactNode;disabled?:boolean};
 export type LiquidMenuProps=Styled&{label:string;icon?:ReactNode;items:readonly MenuAction[];onSelect:(id:string)=>void;align?:"start"|"center"|"end";disabled?:boolean};
+function LiquidMenuPanel({children,reduce}:{children:ReactNode;reduce:boolean|null}){
+ const present=useIsPresent();
+ // Keep the spring paint-only during exit without exposing dismissed controls.
+ return <motion.div className="mp-liquid-pop" inert={!present} aria-hidden={!present||undefined} initial={reduce?{opacity:0}:{opacity:0,scaleX:.32,scaleY:.08,y:-16}} animate={{opacity:1,scaleX:1,scaleY:1,y:0}} exit={reduce?{opacity:0}:{opacity:0,scaleX:.4,scaleY:.12,y:-12}} transition={reduce?calm:spring}>{children}</motion.div>
+}
 /** A spring-open action menu, independent of application navigation or backend. */
 export function LiquidMenu({label,icon,items,onSelect,align="end",disabled,className,style}:LiquidMenuProps){
  const id=useId(),reduce=useReducedMotion(),root=useRef<HTMLDivElement>(null),trigger=useRef<HTMLButtonElement>(null),list=useRef<HTMLDivElement>(null),[open,setOpen]=useState(false),[focusIndex,setFocusIndex]=useState(0);
@@ -32,15 +37,15 @@ export function LiquidMenu({label,icon,items,onSelect,align="end",disabled,class
  function keys(e:KeyboardEvent){if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close(true)}else if(e.key==="Tab"){setOpen(false)}else if(["ArrowDown","ArrowUp","Home","End"].includes(e.key)){e.preventDefault();setFocusIndex(i=>e.key==="Home"?0:e.key==="End"?Math.max(0,usable.length-1):usable.length?(i+(e.key==="ArrowDown"?1:-1)+usable.length)%usable.length:0)}else if(e.key.length===1&&!e.ctrlKey&&!e.metaKey){const next=usable.findIndex(i=>i.label.toLowerCase().startsWith(e.key.toLowerCase()));if(next>=0){e.preventDefault();setFocusIndex(next)}}}
  const filterId="goo-"+id.replace(/[^a-zA-Z0-9_-]/g,"");
  return <div ref={root} className={cx("mp mp-liquid",className)} style={style} data-align={align} onBlur={e=>{if(e.relatedTarget&&!root.current?.contains(e.relatedTarget as Node))close()}}>
-  <motion.button ref={trigger} type="button" className="mp-trigger" disabled={disabled||!usable.length} aria-haspopup="menu" aria-expanded={open} aria-controls={id} whileTap={reduce?undefined:{scale:.96}} onClick={()=>open?close():show()} onKeyDown={e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();show(e.key==="ArrowUp")}else if(e.key==="Escape")close(true)}}>
+  <motion.button ref={trigger} type="button" className="mp-trigger" disabled={disabled||!usable.length} aria-haspopup="menu" aria-expanded={open} aria-controls={open?id:undefined} whileTap={reduce?undefined:{scale:.96}} onClick={()=>open?close():show()} onKeyDown={e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();show(e.key==="ArrowUp")}else if(e.key==="Escape")close(true)}}>
    <motion.span className="mp-trigger-icon" animate={{rotate:reduce?0:open?45:0}} transition={reduce?calm:spring}>{icon??<Glyph name="plus"/>}</motion.span>{label}
   </motion.button>
-  <AnimatePresence initial={false}>{open&&<motion.div key="menu" className="mp-liquid-pop" initial={reduce?{opacity:0}:{opacity:0,scaleX:.32,scaleY:.08,y:-16}} animate={{opacity:1,scaleX:1,scaleY:1,y:0}} exit={reduce?{opacity:0}:{opacity:0,scaleX:.4,scaleY:.12,y:-12}} transition={reduce?calm:spring}>
+  <AnimatePresence initial={false}>{open&&<LiquidMenuPanel key="menu" reduce={reduce}>
    <svg className="mp-liquid-bridge" viewBox="0 0 90 45" aria-hidden="true"><defs><filter id={filterId} x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="5"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 18 -8"/></filter></defs><g filter={"url(#"+filterId+")"} fill="currentColor"><rect x="22" width="50" height="20" rx="10"/><rect x="12" y="15" width="70" height="29" rx="12"/><rect x="35" y="8" width="24" height="30" rx="10"/></g></svg>
    <div ref={list} id={id} className="mp-liquid-list" role="menu" aria-label={label} onKeyDown={keys}>
     {items.map((item,i)=><motion.button type="button" role="menuitem" key={item.id} disabled={item.disabled} tabIndex={-1} initial={reduce?false:{opacity:0,y:-7}} animate={{opacity:1,y:0}} transition={reduce?calm:{...spring,delay:i*.035}} onFocus={()=>{const n=usable.findIndex(x=>x.id===item.id);if(n>=0)setFocusIndex(n)}} onClick={()=>{onSelect(item.id);close(true)}}>{item.icon&&<span className="mp-item-icon">{item.icon}</span>}<span className="mp-item-label">{item.label}{item.description&&<small>{item.description}</small>}</span><Glyph name="arrow" size={14}/></motion.button>)}
    </div>
-  </motion.div>}</AnimatePresence>
+  </LiquidMenuPanel>}</AnimatePresence>
  </div>
 }
 
