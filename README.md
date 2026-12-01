@@ -42,7 +42,7 @@ before running scripts/physics-gallery-test.cjs (BASE_URL, PLAYWRIGHT_MODULE, CH
 
 ## Pull requests and checks
 
-Use the Node version in .node-version. Install dependencies with `npm ci --ignore-scripts`, then `npx playwright install chromium` (on Linux CI use `--with-deps chromium`). Run `npm test` to build, check the spring solver and run the four public gallery browser suites. The browser runner starts and stops its own local preview. If using an existing Chromium installation, set CHROMIUM_PATH to its executable. No separate project checkout is required.
+Use the Node version in .node-version and Bun 1.4.5. Install dependencies with `npm ci --ignore-scripts`, then `npx playwright install chromium` (on Linux CI use `--with-deps chromium`). Run `npm test` to build, check the spring solver and motion types, and run the motion and browser suites. The browser runner starts and stops its own local preview. If using an existing Chromium installation, set CHROMIUM_PATH to its executable. No separate project checkout is required.
 
 Create a feature branch from main, commit the change, push the branch and open a pull request. The Gallery checks workflow runs on pull requests and pushes to main. Deployments remain separate from CI; no Cloudflare credentials are required for tests. The archived Orchard reference is excluded from the public gallery and its CI suite.
 
@@ -81,3 +81,28 @@ Six controlled React studies: query composition, hierarchical drag tree,
 constraint-aware split panes, timeline editing, advanced data table and
 transactional undo. See public/library/product-interactions.md for interfaces,
 constraints and keyboard behavior.
+
+## Headless motion hooks
+
+Open `/hooks/` in the gallery for interactive examples, keyboard controls,
+copyable source and an API reference. The
+[hook guide](public/library/hooks/README.md) maps the supported mechanics to
+their entry points. Copy the files listed for your hook in
+[the source registry](public/library/registry.json) into a React 19 project
+and keep their relative paths.
+
+The bounded motion checks use Bun 1.4.5 and the development dependencies
+from the site lockfile. Run the focused checks separately if needed:
+
+```sh
+npm run test:motion
+npm run check:motion
+npm run bench:motion
+```
+
+They exercise the copied source and first-party consumers, check the subpath
+bundles, and measure JS work against an injected clock. Run
+`bun scripts/motion-distribution-test.ts --dist` after `npm run build`
+to also check the built docs routes and source files. The gallery browser
+suite also verifies a deep Hooks route, keyboard interaction, theme
+persistence and real source downloads and clipboard copies.

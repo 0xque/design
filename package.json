@@ -7,9 +7,12 @@
     "build": "astro build",
     "preview": "astro preview",
     "build:orchard": "npm --prefix orchard-preview run build",
-    "test": "npm run build && npm run test:physics && npm run test:browser",
+    "test": "npm run build && npm run test:physics && npm run check:motion && npm run test:motion && npm run test:browser",
     "test:physics": "node --experimental-strip-types scripts/physics-test.mjs",
-    "test:browser": "node scripts/run-gallery-tests.mjs"
+    "test:browser": "node scripts/run-gallery-tests.mjs",
+    "test:motion": "bun scripts/motion-core-test.ts && bun scripts/motion-test.tsx && bun scripts/motion-interactions-test.tsx && bun scripts/motion-consumers-test.tsx && bun scripts/motion-distribution-test.ts && bun scripts/motion-site-test.tsx",
+    "check:motion": "tsc --noEmit --strict --skipLibCheck --module esnext --moduleResolution bundler --target es2022 --jsx react-jsx src/library/hooks/*.ts src/library/examples/*.tsx src/design/HookDemo.tsx src/design/HookSource.tsx src/design/hook-docs.ts",
+    "bench:motion": "bun scripts/motion-bench.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
@@ -37,6 +40,8 @@
   "devDependencies": {
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "playwright": "1.65.1"
+    "happy-dom": "21.0.4",
+    "playwright": "1.65.1",
+    "typescript": "5.9.3"
   }
 }

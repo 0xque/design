@@ -137,7 +137,11 @@
       "files": [
         "FileDisclosure.tsx",
         "file-disclosure.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "hooks/useSpring.ts",
+        "hooks/core/spring.ts",
+        "hooks/core/frame.ts",
+        "hooks/useReducedMotion.ts"
       ],
       "source": "Adapted from REPRO's native details specimen; arbitrary entries, diffs, command and copy state",
       "description": "Interruptible spring disclosure with dark and light themes, file tree, diff rows, controlled or uncontrolled state, and clipboard feedback."
@@ -203,7 +207,12 @@
       "files": [
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts"
       ],
       "description": "A single shared surface with spring-driven thumbnail, title and geometry; retarget without losing velocity."
     },
@@ -212,7 +221,12 @@
       "files": [
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts"
       ],
       "description": "Compact, toolbar and panel layouts with continuous spring geometry and caller-owned tool icons."
     },
@@ -221,7 +235,12 @@
       "files": [
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts"
       ],
       "description": "Distance-based magnification, spring sizes, custom items, keyboard navigation and selection."
     },
@@ -230,7 +249,12 @@
       "files": [
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts"
       ],
       "description": "Responsive Canvas particle field with attraction/repulsion, configurable spacing and on-demand spring simulation."
     },
@@ -239,7 +263,12 @@
       "files": [
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts"
       ],
       "description": "Analytical spring curve, synchronized moving object, replay and time scrub; arbitrary spring configuration."
     },
@@ -253,7 +282,17 @@
         "spring-physics.ts",
         "DataReadout.tsx",
         "data-readout.css",
-        "chart-theme.css"
+        "chart-theme.css",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts",
+        "hooks/useElasticDrag.ts",
+        "hooks/useGesture.ts",
+        "hooks/useSpring.ts",
+        "hooks/core/spring.ts",
+        "hooks/useFluidReorder.ts"
       ],
       "description": "Velocity-based elastic sheet with configurable snap points, keyboard controls and arbitrary content.",
       "dependencies": [
@@ -276,7 +315,17 @@
         "spring-physics.ts",
         "DataReadout.tsx",
         "data-readout.css",
-        "chart-theme.css"
+        "chart-theme.css",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts",
+        "hooks/useElasticDrag.ts",
+        "hooks/useGesture.ts",
+        "hooks/useSpring.ts",
+        "hooks/core/spring.ts",
+        "hooks/useFluidReorder.ts"
       ],
       "description": "Stable item identity, pointer and keyboard reordering, spring neighbor movement.",
       "dependencies": [
@@ -299,7 +348,17 @@
         "spring-physics.ts",
         "DataReadout.tsx",
         "data-readout.css",
-        "chart-theme.css"
+        "chart-theme.css",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts",
+        "hooks/useElasticDrag.ts",
+        "hooks/useGesture.ts",
+        "hooks/useSpring.ts",
+        "hooks/core/spring.ts",
+        "hooks/useFluidReorder.ts"
       ],
       "description": "Controlled viewport, caller SVG scene, synchronized overview, panning and zoom.",
       "dependencies": [
@@ -322,7 +381,17 @@
         "spring-physics.ts",
         "DataReadout.tsx",
         "data-readout.css",
-        "chart-theme.css"
+        "chart-theme.css",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts",
+        "hooks/useElasticDrag.ts",
+        "hooks/useGesture.ts",
+        "hooks/useSpring.ts",
+        "hooks/core/spring.ts",
+        "hooks/useFluidReorder.ts"
       ],
       "description": "Scoped morphing cursor with magnetic, text, grab and resize targets, with native fallback.",
       "dependencies": [
@@ -345,7 +414,17 @@
         "spring-physics.ts",
         "DataReadout.tsx",
         "data-readout.css",
-        "chart-theme.css"
+        "chart-theme.css",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts",
+        "hooks/useElasticDrag.ts",
+        "hooks/useGesture.ts",
+        "hooks/useSpring.ts",
+        "hooks/core/spring.ts",
+        "hooks/useFluidReorder.ts"
       ],
       "description": "Spring-based bar-to-line geometry with stable data identifiers and accessible values.",
       "dependencies": [
@@ -365,7 +444,15 @@
         "advanced-interactions.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts",
+        "hooks/useSpring.ts",
+        "hooks/core/spring.ts",
+        "hooks/useGesture.ts"
       ],
       "description": "Two controlled thumbs with bounded values and elastic overshoot on release."
     },
@@ -376,7 +463,15 @@
         "advanced-interactions.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts",
+        "hooks/useSpring.ts",
+        "hooks/core/spring.ts",
+        "hooks/useGesture.ts"
       ],
       "description": "Floating action toolbar anchored to real DOM text selection."
     },
@@ -387,7 +482,15 @@
         "advanced-interactions.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts",
+        "hooks/useSpring.ts",
+        "hooks/core/spring.ts",
+        "hooks/useGesture.ts"
       ],
       "description": "Controlled page stack with directional spring transitions and breadcrumbs."
     },
@@ -398,7 +501,15 @@
         "advanced-interactions.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts",
+        "hooks/useSpring.ts",
+        "hooks/core/spring.ts",
+        "hooks/useGesture.ts"
       ],
       "description": "Fixed glyph cells with spring-driven variable font weight proximity."
     },
@@ -409,7 +520,15 @@
         "advanced-interactions.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts",
+        "hooks/useSpring.ts",
+        "hooks/core/spring.ts",
+        "hooks/useGesture.ts"
       ],
       "description": "Controlled timeline, anchored zoom, scrubber and synchronized overview."
     },
@@ -420,7 +539,12 @@
         "physical-studies.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts"
       ],
       "description": "Controlled multi-item selection and spring-driven group drag between lanes."
     },
@@ -431,7 +555,12 @@
         "physical-studies.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts"
       ],
       "description": "Stable asset geometry morphs between list and grid representations."
     },
@@ -442,7 +571,12 @@
         "physical-studies.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts"
       ],
       "description": "Shared-element hierarchy from collections to records to detail."
     },
@@ -453,7 +587,12 @@
         "physical-studies.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts"
       ],
       "description": "Rectangular brushing synchronizes scatter points, category totals and histogram counts; optional category colors carry through all three views."
     },
@@ -464,7 +603,12 @@
         "physical-studies.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts"
       ],
       "description": "Pointer-driven fixed-boundary damped wave equation on Canvas."
     },
@@ -475,7 +619,12 @@
         "physical-studies.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts"
       ],
       "description": "Deterministic ordered Bayer mask applied to arbitrary React content."
     },
@@ -486,7 +635,12 @@
         "physical-studies.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts"
       ],
       "description": "Measured browser word wrapping with shared-layout transitions and resizable surface."
     },
@@ -497,7 +651,12 @@
         "physical-studies.css",
         "PhysicsMotion.tsx",
         "physics-motion.css",
-        "spring-physics.ts"
+        "spring-physics.ts",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts"
       ],
       "description": "Real edge/center alignment and equal spacing with hysteresis."
     },
@@ -512,7 +671,16 @@
         "PhysicsMotion.tsx",
         "physics-motion.css",
         "spring-physics.ts",
-        "chart-theme.css"
+        "chart-theme.css",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts",
+        "hooks/useElasticDrag.ts",
+        "hooks/useGesture.ts",
+        "hooks/useSpring.ts",
+        "hooks/core/spring.ts"
       ],
       "description": "Controlled floating/docked workspace with live layout preview.",
       "dependencies": [
@@ -536,7 +704,16 @@
         "PhysicsMotion.tsx",
         "physics-motion.css",
         "spring-physics.ts",
-        "chart-theme.css"
+        "chart-theme.css",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts",
+        "hooks/useElasticDrag.ts",
+        "hooks/useGesture.ts",
+        "hooks/useSpring.ts",
+        "hooks/core/spring.ts"
       ],
       "description": "Spring-resized rows preserve a fixed viewport and surrounding context.",
       "dependencies": [
@@ -560,7 +737,16 @@
         "PhysicsMotion.tsx",
         "physics-motion.css",
         "spring-physics.ts",
-        "chart-theme.css"
+        "chart-theme.css",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts",
+        "hooks/useElasticDrag.ts",
+        "hooks/useGesture.ts",
+        "hooks/useSpring.ts",
+        "hooks/core/spring.ts"
       ],
       "description": "Obstacle-aware orthogonal routes, compatible ports, movable nodes and keyboard connection.",
       "dependencies": [
@@ -584,7 +770,16 @@
         "PhysicsMotion.tsx",
         "physics-motion.css",
         "spring-physics.ts",
-        "chart-theme.css"
+        "chart-theme.css",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts",
+        "hooks/useElasticDrag.ts",
+        "hooks/useGesture.ts",
+        "hooks/useSpring.ts",
+        "hooks/core/spring.ts"
       ],
       "description": "Measured release velocity is passed to the continuous expansion spring.",
       "dependencies": [
@@ -608,7 +803,16 @@
         "PhysicsMotion.tsx",
         "physics-motion.css",
         "spring-physics.ts",
-        "chart-theme.css"
+        "chart-theme.css",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts",
+        "hooks/useElasticDrag.ts",
+        "hooks/useGesture.ts",
+        "hooks/useSpring.ts",
+        "hooks/core/spring.ts"
       ],
       "description": "Arc-length resampling and least-squares geometric stroke fitting.",
       "dependencies": [
@@ -632,7 +836,16 @@
         "PhysicsMotion.tsx",
         "physics-motion.css",
         "spring-physics.ts",
-        "chart-theme.css"
+        "chart-theme.css",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts",
+        "hooks/useElasticDrag.ts",
+        "hooks/useGesture.ts",
+        "hooks/useSpring.ts",
+        "hooks/core/spring.ts"
       ],
       "description": "Real height-field normals, moving light and sampled occlusion shadows.",
       "dependencies": [
@@ -656,7 +869,16 @@
         "PhysicsMotion.tsx",
         "physics-motion.css",
         "spring-physics.ts",
-        "chart-theme.css"
+        "chart-theme.css",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts",
+        "hooks/useElasticDrag.ts",
+        "hooks/useGesture.ts",
+        "hooks/useSpring.ts",
+        "hooks/core/spring.ts"
       ],
       "description": "Rasterized glyph particles with fixed rest positions and damped spring recovery.",
       "dependencies": [
@@ -680,7 +902,16 @@
         "PhysicsMotion.tsx",
         "physics-motion.css",
         "spring-physics.ts",
-        "chart-theme.css"
+        "chart-theme.css",
+        "hooks/core/frame.ts",
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts",
+        "hooks/useProximity.ts",
+        "hooks/useElasticDrag.ts",
+        "hooks/useGesture.ts",
+        "hooks/useSpring.ts",
+        "hooks/core/spring.ts"
       ],
       "description": "Synchronized two-series chart, shared cursor and anchored data readout.",
       "dependencies": [
@@ -715,7 +946,9 @@
       "name": "SmartQueryComposer",
       "files": [
         "ProductInteractions.tsx",
-        "product-interactions.css"
+        "product-interactions.css",
+        "hooks/useSharedLayout.ts",
+        "hooks/useReducedMotion.ts"
       ],
       "description": "Editable nested query AST with field suggestions and actual record matching."
     },
@@ -723,7 +956,9 @@
       "name": "HierarchicalDragTree",
       "files": [
         "ProductInteractions.tsx",
-        "product-interactions.css"
+        "product-interactions.css",
+        "hooks/useSharedLayout.ts",
+        "hooks/useReducedMotion.ts"
       ],
       "description": "Pointer and keyboard tree moves, hover expansion, cycle-safe nesting and visible drop indicators."
     },
@@ -731,7 +966,9 @@
       "name": "ConstraintSplitPanes",
       "files": [
         "ProductInteractions.tsx",
-        "product-interactions.css"
+        "product-interactions.css",
+        "hooks/useSharedLayout.ts",
+        "hooks/useReducedMotion.ts"
       ],
       "description": "Direct pointer resizing, constrained widths, snap hysteresis and interruptible collapse/restore."
     },
@@ -739,7 +976,9 @@
       "name": "TimelineEditor",
       "files": [
         "ProductInteractions.tsx",
-        "product-interactions.css"
+        "product-interactions.css",
+        "hooks/useSharedLayout.ts",
+        "hooks/useReducedMotion.ts"
       ],
       "description": "Controlled clips, collision-aware movement and trim, edge snapping and playhead scrubbing."
     },
@@ -747,7 +986,9 @@
       "name": "AdvancedDataTable",
       "files": [
         "ProductInteractions.tsx",
-        "product-interactions.css"
+        "product-interactions.css",
+        "hooks/useSharedLayout.ts",
+        "hooks/useReducedMotion.ts"
       ],
       "description": "Controlled column order, width, pinning, sorting and animated column placement."
     },
@@ -755,7 +996,9 @@
       "name": "TransactionalUndo",
       "files": [
         "ProductInteractions.tsx",
-        "product-interactions.css"
+        "product-interactions.css",
+        "hooks/useSharedLayout.ts",
+        "hooks/useReducedMotion.ts"
       ],
       "description": "Compact in-flow notification and generic inverse-operation state hook."
     },
@@ -961,5 +1204,199 @@
     "proximity-dock",
     "focus-lens",
     "contextual-toolbar"
+  ],
+  "hooks": [
+    {
+      "name": "useSpring",
+      "entry": "hooks/useSpring.ts",
+      "files": [
+        "hooks/useSpring.ts",
+        "hooks/core/spring.ts",
+        "spring-physics.ts",
+        "hooks/core/frame.ts",
+        "hooks/useReducedMotion.ts"
+      ],
+      "dependencies": {
+        "react": "19"
+      },
+      "docs": "/hooks/",
+      "example": {
+        "entry": "examples/spring.tsx",
+        "exports": [
+          "Pendulum",
+          "Dimmer"
+        ],
+        "files": [
+          "examples/spring.tsx",
+          "hooks/useSpring.ts",
+          "hooks/core/spring.ts",
+          "spring-physics.ts",
+          "hooks/core/frame.ts",
+          "hooks/useReducedMotion.ts",
+          "examples/examples.css"
+        ]
+      }
+    },
+    {
+      "name": "useElasticDrag",
+      "entry": "hooks/useElasticDrag.ts",
+      "files": [
+        "hooks/useElasticDrag.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useGesture.ts",
+        "hooks/useSpring.ts",
+        "hooks/core/spring.ts",
+        "spring-physics.ts",
+        "hooks/core/frame.ts",
+        "hooks/useReducedMotion.ts"
+      ],
+      "dependencies": {
+        "react": "19"
+      },
+      "docs": "/hooks/elastic-drag/",
+      "example": {
+        "entry": "examples/elastic-drag.tsx",
+        "exports": [
+          "Shuttle",
+          "Lift"
+        ],
+        "files": [
+          "examples/elastic-drag.tsx",
+          "hooks/useElasticDrag.ts",
+          "hooks/core/elastic.ts",
+          "hooks/useGesture.ts",
+          "hooks/useSpring.ts",
+          "hooks/core/spring.ts",
+          "spring-physics.ts",
+          "hooks/core/frame.ts",
+          "hooks/useReducedMotion.ts",
+          "examples/examples.css"
+        ]
+      }
+    },
+    {
+      "name": "useGesture",
+      "entry": "hooks/useGesture.ts",
+      "files": [
+        "hooks/useGesture.ts"
+      ],
+      "dependencies": {
+        "react": "19"
+      },
+      "docs": "/hooks/gesture/",
+      "example": {
+        "entry": "examples/gesture.tsx",
+        "exports": [
+          "Plotter",
+          "Wipe"
+        ],
+        "files": [
+          "examples/gesture.tsx",
+          "hooks/useGesture.ts",
+          "examples/examples.css"
+        ]
+      }
+    },
+    {
+      "name": "useProximity",
+      "entry": "hooks/useProximity.ts",
+      "files": [
+        "hooks/useProximity.ts"
+      ],
+      "dependencies": {
+        "react": "19"
+      },
+      "docs": "/hooks/proximity/",
+      "example": {
+        "entry": "examples/proximity.tsx",
+        "exports": [
+          "SignalBars",
+          "TypeFinder"
+        ],
+        "files": [
+          "examples/proximity.tsx",
+          "hooks/useProximity.ts",
+          "examples/examples.css"
+        ]
+      }
+    },
+    {
+      "name": "useFluidReorder",
+      "entry": "hooks/useFluidReorder.ts",
+      "files": [
+        "hooks/useFluidReorder.ts"
+      ],
+      "dependencies": {
+        "react": "19"
+      },
+      "docs": "/hooks/fluid-reorder/",
+      "example": {
+        "entry": "examples/fluid-reorder.tsx",
+        "exports": [
+          "RunningOrder",
+          "Palette"
+        ],
+        "files": [
+          "examples/fluid-reorder.tsx",
+          "hooks/useFluidReorder.ts",
+          "hooks/useGesture.ts",
+          "examples/examples.css"
+        ]
+      }
+    },
+    {
+      "name": "useSharedLayout",
+      "entry": "hooks/useSharedLayout.ts",
+      "files": [
+        "hooks/useSharedLayout.ts",
+        "hooks/useReducedMotion.ts"
+      ],
+      "dependencies": {
+        "react": "19"
+      },
+      "docs": "/hooks/shared-layout/",
+      "example": {
+        "entry": "examples/shared-layout.tsx",
+        "exports": [
+          "Dispatch",
+          "IndexLayout"
+        ],
+        "files": [
+          "examples/shared-layout.tsx",
+          "hooks/useSharedLayout.ts",
+          "hooks/useReducedMotion.ts",
+          "examples/examples.css"
+        ]
+      }
+    },
+    {
+      "name": "useMotionTimeline",
+      "entry": "hooks/useMotionTimeline.ts",
+      "files": [
+        "hooks/useMotionTimeline.ts",
+        "hooks/core/frame.ts",
+        "hooks/core/elastic.ts",
+        "hooks/useReducedMotion.ts"
+      ],
+      "dependencies": {
+        "react": "19"
+      },
+      "docs": "/hooks/motion-timeline/",
+      "example": {
+        "entry": "examples/motion-timeline.tsx",
+        "exports": [
+          "Scanner",
+          "ReadingProgress"
+        ],
+        "files": [
+          "examples/motion-timeline.tsx",
+          "hooks/useMotionTimeline.ts",
+          "hooks/core/frame.ts",
+          "hooks/core/elastic.ts",
+          "hooks/useReducedMotion.ts",
+          "examples/examples.css"
+        ]
+      }
+    }
   ]
 }

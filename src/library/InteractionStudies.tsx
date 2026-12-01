@@ -1,9 +1,13 @@
 "use client";
-import {useEffect,useId,useRef,useState} from "react";
+import {useEffect,useId,useRef,useState,useSyncExternalStore} from "react";
 import type {CSSProperties,ReactNode,PointerEvent as PE,KeyboardEvent as KE} from "react";
 import {motion} from "motion/react";
 import {useSpringVector} from "./PhysicsMotion";
-import {springStep,springSettled,DEFAULT_SPRING,type SpringConfig,type SpringState} from "./spring-physics";
+import {DEFAULT_SPRING,type SpringConfig} from "./spring-physics";
+import {useElasticDrag} from "./hooks/useElasticDrag";
+import {useFluidReorder} from "./hooks/useFluidReorder";
+import {useGesture} from "./hooks/useGesture";
+import {useReducedMotion as useReducedMotionPreference} from "./hooks/useReducedMotion";
 import "./interaction-studies.css";
 import {DataReadout} from "./DataReadout";
 type Styled={className?:string;style?:CSSProperties};
@@ -11,11 +15,6 @@ const clamp=(v:number,lo=0,hi=1)=>Math.max(lo,Math.min(hi,v));
 const mix=(a:number,b:number,t:number)=>a+(b-a)*t;
 const fastSpring:SpringConfig={stiffness:270,damping:26,mass:.85};
 const transition={type:"spring" as const,stiffness:370,damping:32,mass:.75};
-function useReducedMotionPreference(){
- const [reduced,setReduced]=useState(false);
- useEffect(()=>{const mq=matchMedia("(prefers-reduced-motion: reduce)");const sync=()=>setReduced(mq.matches);sync();mq.addEventListener("change",sync);return()=>mq.removeEventListener("change",sync)},[]);
- return reduced;
-}
 function useSize<T extends HTMLElement>(){
  const ref=useRef<T>(null),[size,setSize]=useState({width:320,height:240});
  useEffect(()=>{const el=ref.current;if(!el)return;const measure=()=>{const r=el.getBoundingClientRect();if(r.width>0&&r.height>0)setSize({width:r.width,height:r.height})};measure();const observer=new ResizeObserver(measure);observer.observe(el);return()=>observer.disconnect()},[]);
@@ -31,33 +30,22 @@ export function ElasticDrawer({value,onSnapChange,snapPoints=[0,.5,1],spring=DEF
  const points=[...new Set(snapPoints.filter(Number.isFinite).map(n=>clamp(n)))].sort((a,b)=>a-b);
  if(!points.length)points.push(0);
  const nearest=(n:number)=>points.reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a,points[0]);
- const target=nearest(Number.isFinite(value)?value:0),[root,size]=useSize<HTMLDivElement>(),reduced=useReducedMotionPreference(),id=useId();
- const state=useRef<SpringState>({position:target,velocity:0}),[position,setPosition]=useState(target),frame=useRef(0),drag=useRef<{id:number;startY:number;start:number;lastY:number;lastTime:number;velocity:number}|null>(null);
- const config=useRef(spring);config.current=spring;
- const paint=(n:number,v=0)=>{state.current={position:n,velocity:v};setPosition(n)};
- function stop(){cancelAnimationFrame(frame.current);frame.current=0}
- function settle(to:number,velocity=state.current.velocity){
-  stop();state.current.velocity=velocity;
-  if(reduced){paint(to);return}
-  let last=performance.now();
-  function run(now:number){const dt=Math.max(0,(now-last)/1000);last=now;const next=springStep(state.current,to,dt,config.current);
-   if(springSettled(next,to)){paint(to);frame.current=0;return}paint(next.position,next.velocity);frame.current=requestAnimationFrame(run)}
-  frame.current=requestAnimationFrame(run);
- }
- useEffect(()=>{if(!drag.current)settle(target);return stop},[target,reduced,spring.stiffness,spring.damping,spring.mass]);
+ const target=nearest(Number.isFinite(value)?value:0),[root,size]=useSize<HTMLDivElement>(),id=useId();
  const inset=clamp(topInset,0,Math.max(0,size.height-handleHeight)),range=Math.max(1,size.height-handleHeight-inset);
- function choose(n:number){const next=nearest(n);onSnapChange(next);settle(next)}
- function down(e:PE<HTMLDivElement>){if(!e.isPrimary||e.button!==0)return;e.preventDefault();e.currentTarget.focus({preventScroll:true});stop();drag.current={id:e.pointerId,startY:e.clientY,start:state.current.position,lastY:e.clientY,lastTime:performance.now(),velocity:0};e.currentTarget.setPointerCapture(e.pointerId)}
- function move(e:PE<HTMLDivElement>){const d=drag.current;if(d?.id!==e.pointerId)return;const now=performance.now(),dt=Math.max(8,now-d.lastTime)/1000;d.velocity=.6*d.velocity+.4*(d.lastY-e.clientY)/range/dt;d.lastY=e.clientY;d.lastTime=now;
-  const raw=d.start+(d.startY-e.clientY)/range,lo=points[0],hi=points.at(-1)!;
-  const rubber=raw<lo?lo+(raw-lo)*.2:raw>hi?hi+(raw-hi)*.2:raw;paint(clamp(rubber,-.09,1.09),d.velocity)}
- function end(e:PE<HTMLDivElement>,cancel=false){const d=drag.current;if(d?.id!==e.pointerId)return;drag.current=null;const velocity=performance.now()-d.lastTime>100?0:clamp(d.velocity,-5,5),next=cancel?target:nearest(state.current.position+velocity*.18);onSnapChange(next);settle(next,cancel?0:velocity)}
+ const drag=useElasticDrag<HTMLDivElement>({
+  target,spring,bounds:[points[0],points[points.length-1]],axis:"y",unitsPerPixel:-1/range,
+  overshootBounds:[-.09,1.09],velocityLimit:5,
+  onPress:e=>{e.preventDefault();e.currentTarget.focus({preventScroll:true})},
+  resolveTarget:({projected})=>nearest(projected),onTargetChange:onSnapChange,
+ });
+ const {position}=useSyncExternalStore(drag.spring.subscribe,drag.spring.get,drag.spring.get);
+ function choose(n:number){const next=nearest(n);onSnapChange(next);drag.spring.animateTo(next)}
  function key(e:KE<HTMLDivElement>){const index=points.indexOf(target);if(!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Home","End","Escape"].includes(e.key))return;e.preventDefault();choose(e.key==="Home"||e.key==="Escape"?points[0]:e.key==="End"?points.at(-1)!:points[clamp(index+(e.key==="ArrowUp"||e.key==="ArrowRight"?1:-1),0,points.length-1)])}
  const closed=target===0&&position<.04;
  return <div ref={root} className={"is-root is-drawer "+className} style={style} data-snap={target} data-position={position.toFixed(4)}>
   <div className="is-drawer-backdrop">{backdrop}</div>
   <div className="is-drawer-sheet" style={{height:"calc("+handleHeight+"px + "+position+" * (100% - "+(handleHeight+inset)+"px))"}} role="region" aria-label={label}>
-   <div className="is-drawer-handle" role="slider" aria-label={handleLabel} aria-controls={id} aria-orientation="vertical" aria-valuemin={Math.round(points[0]*100)} aria-valuemax={Math.round(points.at(-1)!*100)} aria-valuenow={Math.round(target*100)} aria-valuetext={Math.round(target*100)+" percent"} tabIndex={0} style={{height:handleHeight}} onPointerDown={down} onPointerMove={move} onPointerUp={e=>end(e)} onPointerCancel={e=>end(e,true)} onLostPointerCapture={e=>end(e,true)} onKeyDown={key}><span/></div>
+   <div className="is-drawer-handle" role="slider" aria-label={handleLabel} aria-controls={id} aria-orientation="vertical" aria-valuemin={Math.round(points[0]*100)} aria-valuemax={Math.round(points.at(-1)!*100)} aria-valuenow={Math.round(target*100)} aria-valuetext={Math.round(target*100)+" percent"} tabIndex={0} style={{height:handleHeight}} {...drag.bind} onKeyDown={key}><span/></div>
    <div id={id} className="is-drawer-content" inert={closed} aria-hidden={closed}>{children}</div>
   </div>
  </div>
@@ -67,24 +55,45 @@ export type ReorderItem={id:string;label:string;content:ReactNode;disabled?:bool
 export type FluidReorderGridProps=Styled&{items:readonly ReorderItem[];onReorder:(ids:string[])=>void;columns?:number;gap?:number;label?:string};
 /** Stable item identity; the active tile follows the pointer while its neighbors spring to new slots. */
 export function FluidReorderGrid({items,onReorder,columns=3,gap=7,label="Reorder items",className="",style}:FluidReorderGridProps){
- const [root,size]=useSize<HTMLDivElement>(),reduced=useReducedMotionPreference(),hint=useId(),[draft,setDraft]=useState<string[]|null>(null),[active,setActive]=useState<string|null>(null),[point,setPoint]=useState<{x:number;y:number}|null>(null),[announcement,setAnnouncement]=useState("");
- const order=draft??items.map(i=>i.id),n=clamp(Math.floor(columns),1,Math.max(1,items.length)),cell=Math.max(1,(size.width-gap*(n-1))/n),pitch=cell+gap,rows=Math.ceil(items.length/n);
- const orderRef=useRef(order);orderRef.current=order;
- const drag=useRef<{id:string;pointer:number;dx:number;dy:number;startX:number;startY:number;original:string[];moved:boolean}|null>(null);
+ const [root,size]=useSize<HTMLDivElement>(),reduced=useReducedMotionPreference(),hint=useId(),[point,setPoint]=useState<{x:number;y:number}|null>(null),[announcement,setAnnouncement]=useState("");
+ const {order,active,start,preview,commit,cancel,move}=useFluidReorder({keys:items.map(i=>i.id),onReorder});
+ const n=clamp(Math.floor(columns),1,Math.max(1,items.length)),cell=Math.max(1,(size.width-gap*(n-1))/n),pitch=cell+gap,rows=Math.ceil(items.length/n);
+ const origin=useRef<{x:number;y:number}|null>(null),moved=useRef(false);
  const at=(i:number)=>({x:(i%n)*pitch,y:Math.floor(i/n)*pitch});
- function coords(e:PE){const r=root.current!.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
- function down(e:PE<HTMLButtonElement>,item:ReorderItem){if(item.disabled||!e.isPrimary||e.button!==0)return;e.preventDefault();e.currentTarget.focus({preventScroll:true});const p=coords(e),s=at(order.indexOf(item.id));drag.current={id:item.id,pointer:e.pointerId,dx:p.x-s.x,dy:p.y-s.y,startX:p.x,startY:p.y,original:[...order],moved:false};setActive(item.id);setPoint(s);setDraft([...order]);e.currentTarget.setPointerCapture(e.pointerId)}
- function move(e:PE){const d=drag.current;if(d?.pointer!==e.pointerId)return;const p=coords(e);if(!d.moved&&Math.hypot(p.x-d.startX,p.y-d.startY)<4)return;d.moved=true;
-  const x=clamp(p.x-d.dx,-cell*.18,size.width-cell+cell*.18),y=clamp(p.y-d.dy,-cell*.18,Math.max(0,rows*pitch-gap-cell)+cell*.18);setPoint({x,y});
-  const current=orderRef.current,from=current.indexOf(d.id),to=clamp(Math.round(y/pitch)*n+clamp(Math.round(x/pitch),0,n-1),0,current.length-1);
-  if(from!==to){const next=[...current];next.splice(from,1);next.splice(to,0,d.id);orderRef.current=next;setDraft(next)}
+ const gesture=useGesture<HTMLButtonElement,ReorderItem>({
+  onStart({point},item,e){
+   const box=root.current?.getBoundingClientRect();if(!box||item.disabled||!start(item.id))return false;
+   e.preventDefault();e.currentTarget.focus({preventScroll:true});const slot=at(order.indexOf(item.id));origin.current={x:point.x-box.left-slot.x,y:point.y-box.top-slot.y};moved.current=false;setPoint(slot);
+  },
+  onMove({point,delta}){
+   const slot=origin.current,box=root.current?.getBoundingClientRect();if(!slot||!box||!moved.current&&Math.hypot(delta.x,delta.y)<4)return;
+   moved.current=true;
+   const x=clamp(point.x-box.left-slot.x,-cell*.18,size.width-cell+cell*.18),y=clamp(point.y-box.top-slot.y,-cell*.18,Math.max(0,rows*pitch-gap-cell)+cell*.18);
+   setPoint({x,y});preview(Math.round(y/pitch)*n+clamp(Math.round(x/pitch),0,n-1));
+  },
+  onEnd(_,item,reason){
+   origin.current=null;setPoint(null);
+   if(reason!=="release"){cancel();return}
+   const next=commit();
+   if(next)setAnnouncement(item.label+" moved to position "+(next.indexOf(item.id)+1));
+   else if(moved.current&&active===item.id){
+    const unchanged=items.map(candidate=>candidate.id);
+    onReorder(unchanged);setAnnouncement(item.label+" moved to position "+(unchanged.indexOf(item.id)+1));
+   }
+  },
+ });
+ function keys(e:KE<HTMLButtonElement>,item:ReorderItem){
+  const offsets:Record<string,number>={ArrowLeft:-1,ArrowRight:1,ArrowUp:-n,ArrowDown:n};
+  if(e.key==="Escape"&&active!==null){e.preventDefault();gesture.cancel();return}
+  if(!(e.key in offsets)&&e.key!=="Home"&&e.key!=="End")return;
+  e.preventDefault();
+  const to=e.key==="Home"?0:e.key==="End"?order.length-1:clamp(order.indexOf(item.id)+offsets[e.key],0,order.length-1);
+  if(move(item.id,to))setAnnouncement(item.label+" moved to position "+(to+1));
  }
- function end(e:PE,cancel=false){const d=drag.current;if(d?.pointer!==e.pointerId)return;drag.current=null;const next=cancel?d.original:orderRef.current;setDraft(null);setActive(null);setPoint(null);if(!cancel&&d.moved){onReorder([...next]);setAnnouncement((items.find(i=>i.id===d.id)?.label??"Item")+" moved to position "+(next.indexOf(d.id)+1))}}
- function keys(e:KE<HTMLButtonElement>,item:ReorderItem){const offsets:Record<string,number>={ArrowLeft:-1,ArrowRight:1,ArrowUp:-n,ArrowDown:n};if(e.key==="Escape"&&drag.current){e.preventDefault();const d=drag.current;drag.current=null;setActive(null);setPoint(null);setDraft(null);orderRef.current=d.original;return}if(!(e.key in offsets)&&e.key!=="Home"&&e.key!=="End")return;e.preventDefault();const from=order.indexOf(item.id),to=e.key==="Home"?0:e.key==="End"?order.length-1:clamp(from+offsets[e.key],0,order.length-1);if(from===to)return;const next=[...order];next.splice(from,1);next.splice(to,0,item.id);onReorder(next);setAnnouncement(item.label+" moved to position "+(to+1))}
  return <div className={"is-root is-grid-wrap "+className} style={style}><span id={hint} className="is-sr">Drag a tile or focus it and use arrow keys to change its position.</span>
   <div ref={root} className="is-reorder-grid" role="group" aria-label={label} aria-describedby={hint} data-order={order.join(",")} style={{height:Math.max(0,rows*pitch-gap)}}>
    {items.map(item=>{const index=order.indexOf(item.id);if(index<0)return null;const picked=active===item.id,s=picked&&point?point:at(index);return <motion.div key={item.id} className="is-reorder-slot" initial={false} animate={{x:s.x,y:s.y,scale:picked&&!reduced?1.085:1,rotate:picked&&!reduced?-3:0}} transition={picked||reduced?{duration:0}:transition} style={{width:cell,height:cell,zIndex:picked?3:1}}>
-    <button type="button" className="is-reorder-tile" aria-label={item.label} aria-roledescription="reorderable item" aria-pressed={picked} disabled={item.disabled} data-id={item.id} onPointerDown={e=>down(e,item)} onPointerMove={move} onPointerUp={e=>end(e)} onPointerCancel={e=>end(e,true)} onLostPointerCapture={e=>end(e,true)} onKeyDown={e=>keys(e,item)}>{item.content}</button>
+    <button type="button" className="is-reorder-tile" aria-label={item.label} aria-roledescription="reorderable item" aria-pressed={picked} disabled={item.disabled} data-id={item.id} {...gesture.bind(item)} onKeyDown={e=>keys(e,item)}>{item.content}</button>
    </motion.div>})}
   </div><span className="is-sr" role="status">{announcement}</span>
  </div>

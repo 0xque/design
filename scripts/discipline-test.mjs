@@ -37,7 +37,8 @@ try{
  await page.waitForFunction(()=>document.documentElement.classList.contains("lenis"));
  const ids=["selected","motion","input","spatial-ui","typography","data","materials"];
  assert.deepEqual(await page.locator(".gallery-discipline").evaluateAll(els=>els.map(el=>el.id)),ids);
- assert.deepEqual(await page.locator(".discipline-nav a").evaluateAll(els=>els.map(el=>el.hash)),ids.map(id=>"#"+id));
+ assert.deepEqual(await page.locator('.discipline-nav a[href^="#"]').evaluateAll(els=>els.map(el=>el.hash)),ids.map(id=>"#"+id));
+ assert.equal(await page.getByRole("link",{name:"Hooks",exact:true}).getAttribute("href"),"/hooks/");
  assert.equal(await page.locator(".gallery-tile").count(),76);
  const featured=["fluid-reorder-grid", "linked-data-brushing", "workspace-docking", "elastic-drawer", "spotlight-search", "proximity-dock", "focus-lens", "contextual-toolbar"];
  assert.deepEqual(await page.locator("#selected .gallery-tile").evaluateAll(els=>els.map(el=>el.id)),featured);

@@ -1,7 +1,7 @@
 "use client";
-import {useEffect,useId,useRef,useState} from "react";
+import {useEffect,useId,useRef,useState,useSyncExternalStore} from "react";
 import type {ReactNode,CSSProperties} from "react";
-import {springStep,springSettled,type SpringConfig,type SpringState} from "./spring-physics";
+import {useSpring,type SpringConfig} from "./hooks/useSpring";
 import "./file-disclosure.css";
 
 export interface FileDisclosureProps {
@@ -27,15 +27,13 @@ function FileIcon({folder=false}:{folder?:boolean}){
 export function FileDisclosure({filename,subtitle,entries=[],changes=[],command,children,defaultOpen=false,open,onOpenChange,theme="dark",spring=DEFAULT_FILE_SPRING,className="",style}:FileDisclosureProps){
  const [localOpen,setLocalOpen]=useState(defaultOpen);
  const expanded=open??localOpen;
- const [retained,setRetained]=useState(expanded),[progress,setProgress]=useState(expanded?1:0),[height,setHeight]=useState(0),[reduced,setReduced]=useState(false);
+ const [retained,setRetained]=useState(expanded),[height,setHeight]=useState(0);
+ const motion=useSpring(expanded?1:0,{spring});
+ const {position:progress}=useSyncExternalStore(motion.subscribe,motion.get,motion.get);
  const [status,setStatus]=useState<"idle"|"copied"|"failed">("idle");
- const body=useRef<HTMLDivElement>(null),summary=useRef<HTMLElement>(null),motionState=useRef<SpringState>({position:expanded?1:0,velocity:0});
+ const body=useRef<HTMLDivElement>(null),summary=useRef<HTMLElement>(null);
  const resetTimer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined),request=useRef(0),panelId=useId();
  const present=expanded||retained;
- useEffect(()=>{
-  const mq=matchMedia("(prefers-reduced-motion: reduce)"),sync=()=>setReduced(mq.matches);
-  sync();mq.addEventListener("change",sync);return()=>mq.removeEventListener("change",sync);
- },[]);
  useEffect(()=>{
   const el=body.current;if(!el||!present)return;
   const measure=()=>{const h=el.getBoundingClientRect().height;if(h>0)setHeight(h)};
@@ -45,17 +43,8 @@ export function FileDisclosure({filename,subtitle,entries=[],changes=[],command,
   const target=expanded?1:0;
   if(expanded)setRetained(true);
   if(!expanded&&body.current?.contains(document.activeElement))summary.current?.focus({preventScroll:true});
-  let frame=0,last=performance.now();
-  const finish=()=>{motionState.current={position:target,velocity:0};setProgress(target);if(!expanded)setRetained(false)};
-  if(reduced||springSettled(motionState.current,target)){finish();return}
-  function tick(now:number){
-   const dt=Math.max(0,(now-last)/1000);last=now;
-   const next=springStep(motionState.current,target,dt,spring);
-   if(springSettled(next,target)){finish();return}
-   motionState.current=next;setProgress(next.position);frame=requestAnimationFrame(tick);
-  }
-  frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame);
- },[expanded,reduced,spring.stiffness,spring.damping,spring.mass]);
+  motion.animateTo(target,{onRest:()=>{if(!expanded)setRetained(false)}});
+ },[expanded,motion]);
  useEffect(()=>()=>{request.current++;clearTimeout(resetTimer.current)},[]);
  function change(next:boolean){if(open===undefined)setLocalOpen(next);onOpenChange?.(next)}
  async function copy(){
@@ -66,7 +55,10 @@ export function FileDisclosure({filename,subtitle,entries=[],changes=[],command,
   if(next==="copied")resetTimer.current=setTimeout(()=>{if(token===request.current)setStatus("idle")},1800);
  }
  const phase=Math.max(0,Math.min(1,progress)),settled=expanded&&progress===1;
- return <details className={"q-file-disclosure "+className} open={present} data-theme={theme} data-expanded={expanded} data-progress={progress.toFixed(4)} style={style}>
+ // Expose the closed endpoint only after the native disclosure has actually closed.
+ // Rounding an in-flight value near zero can otherwise announce completion early.
+ const reportedProgress=!present?0:progress===0?Number.EPSILON:progress;
+ return <details className={"q-file-disclosure "+className} open={present} data-theme={theme} data-expanded={expanded} data-progress={reportedProgress} style={style}>
   <summary ref={summary} aria-expanded={expanded} aria-controls={panelId} onClick={e=>{e.preventDefault();change(!expanded)}}>
    <span className="q-file-icon"><FileIcon/></span>
    <span className="q-file-heading"><span className="q-file-name">{filename}</span>{subtitle&&<small>{subtitle}</small>}</span>

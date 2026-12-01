@@ -1,9 +1,12 @@
 "use client";
-import {useEffect,useId,useLayoutEffect,useMemo,useRef,useState} from "react";
+import {useEffect,useId,useLayoutEffect,useMemo,useRef,useState,useSyncExternalStore} from "react";
 import type {CSSProperties,ReactNode,PointerEvent as PE,KeyboardEvent as KE} from "react";
 import {AnimatePresence,motion,useIsPresent,useReducedMotion} from "motion/react";
 import {useSpringVector} from "./PhysicsMotion";
-import {springStep,springSettled,type SpringConfig,type SpringState} from "./spring-physics";
+import {type SpringConfig} from "./spring-physics";
+import {useSpring} from "./hooks/useSpring";
+import {useGesture} from "./hooks/useGesture";
+import {useProximity} from "./hooks/useProximity";
 import "./advanced-interactions.css";
 
 type Styled={className?:string;style?:CSSProperties};
@@ -52,28 +55,29 @@ export type ElasticRangeSliderProps=Styled&{value:readonly [number,number];onCha
 export function ElasticRangeSlider({value,onChange,min=0,max=100,step=1,minGap=0,label="Range",format=String,spring:config=spring,className="",style}:ElasticRangeSliderProps){
  const span=Math.max(.000001,max-min),unit=Number.isFinite(step)&&step>0?step:1,gap=clamp(minGap,0,span);
  const lo=clamp(value[0],min,max-gap),hi=clamp(value[1],lo+gap,max),values:[number,number]=[lo,hi];
- const track=useRef<HTMLDivElement>(null),drag=useRef<{id:number;index:0|1;offset:number}|null>(null),[active,setActive]=useState<0|1|null>(null),[over,setOver]=useState(0),[last,setLast]=useState<0|1>(1);
- const frame=useRef(0),physics=useRef<SpringState>({position:0,velocity:0}),reduced=useReducedMotion(),labelId=useId();
- function stop(){cancelAnimationFrame(frame.current);frame.current=0}
- useEffect(()=>()=>stop(),[]);
- useEffect(()=>{if(reduced){stop();physics.current={position:0,velocity:0};setOver(0)}},[reduced]);
+ const track=useRef<HTMLDivElement>(null),offset=useRef(0),[active,setActive]=useState<0|1|null>(null),[last,setLast]=useState<0|1>(1);
+ const reduced=useReducedMotion(),labelId=useId(),motion=useSpring(0,{spring:config,epsilon:.01,reducedMotion:reduced??undefined});
+ const {position:over}=useSyncExternalStore(motion.subscribe,motion.get,motion.get);
+ useEffect(()=>{if(reduced)motion.set(0)},[reduced,motion]);
  const bounds=(index:0|1):[number,number]=>index===0?[min,hi-gap]:[lo+gap,max];
  function update(index:0|1,raw:number){const [a,b]=bounds(index),next=round(clamp(min+Math.round((raw-min)/unit)*unit,a,b));if(next!==values[index])onChange(index===0?[next,hi]:[lo,next])}
- function move(e:PE<HTMLButtonElement>){
-  const d=drag.current;if(!d||e.pointerId!==d.id||!track.current)return;
-  const r=track.current.getBoundingClientRect(),px=e.clientX-d.offset-r.left,raw=min+px/Math.max(1,r.width)*span,[a,b]=bounds(d.index),legal=clamp(raw,a,b),overflow=(raw-legal)/span*r.width;
-  const rubber=reduced?0:Math.sign(overflow)*Math.min(28,Math.abs(overflow)*.34/(1+Math.abs(overflow)/100));
-  physics.current={position:rubber,velocity:0};setOver(rubber);update(d.index,raw);
- }
- function down(e:PE<HTMLButtonElement>,index:0|1){if(!e.isPrimary||e.button!==0)return;e.preventDefault();e.currentTarget.focus({preventScroll:true});stop();const r=e.currentTarget.getBoundingClientRect();drag.current={id:e.pointerId,index,offset:e.clientX-(r.left+r.width/2)};setLast(index);setActive(index);e.currentTarget.setPointerCapture(e.pointerId)}
- function release(e:PE<HTMLButtonElement>){if(drag.current?.id!==e.pointerId)return;drag.current=null;setActive(null);stop();if(reduced){setOver(0);return}let prev=performance.now();function tick(now:number){const next=springStep(physics.current,0,Math.max(0,(now-prev)/1000),config);prev=now;if(springSettled(next,0,.01)){physics.current={position:0,velocity:0};setOver(0);frame.current=0;return}physics.current=next;setOver(next.position);frame.current=requestAnimationFrame(tick)}frame.current=requestAnimationFrame(tick)}
+ const gesture=useGesture<HTMLButtonElement,0|1>({
+  onStart(_,index,e){e.preventDefault();e.currentTarget.focus({preventScroll:true});motion.stop();const r=e.currentTarget.getBoundingClientRect();offset.current=e.clientX-(r.left+r.width/2);setLast(index);setActive(index)},
+  onMove({point},index){
+   const r=track.current?.getBoundingClientRect();if(!r)return;
+   const raw=min+(point.x-offset.current-r.left)/Math.max(1,r.width)*span,[a,b]=bounds(index),legal=clamp(raw,a,b),overflow=(raw-legal)/span*r.width;
+   const rubber=reduced?0:Math.sign(overflow)*Math.min(28,Math.abs(overflow)*.34/(1+Math.abs(overflow)/100));
+   motion.set(rubber);update(index,raw);
+  },
+  onEnd(){setActive(null);motion.animateTo(0)},
+ });
  function keys(e:KE<HTMLButtonElement>,index:0|1){const [a,b]=bounds(index);const v=e.key==="Home"?a:e.key==="End"?b:e.key==="ArrowLeft"||e.key==="ArrowDown"?values[index]-unit:e.key==="ArrowRight"||e.key==="ArrowUp"?values[index]+unit:e.key==="PageUp"?values[index]+unit*10:e.key==="PageDown"?values[index]-unit*10:undefined;if(v===undefined)return;e.preventDefault();update(index,v)}
  const pos=(n:number)=>(n-min)/span*100,shift=(i:0|1)=>last===i?over:0;
  return <div className={"ai-root ai-range "+className} style={style} data-low={lo} data-high={hi} data-over={over.toFixed(3)} data-dragging={active!==null}>
   <header><span id={labelId}>{label}</span><output>{format(lo)} – {format(hi)}</output></header>
   <div className="ai-range-track" ref={track} onPointerDown={e=>{if(e.target!==e.currentTarget||!e.isPrimary||e.button!==0)return;const r=e.currentTarget.getBoundingClientRect(),raw=min+(e.clientX-r.left)/Math.max(1,r.width)*span;update(Math.abs(raw-lo)<Math.abs(raw-hi)?0:1,raw)}}>
    <span className="ai-range-fill" style={{left:"calc("+pos(lo)+"% + "+shift(0)+"px)",right:"calc("+(100-pos(hi))+"% - "+shift(1)+"px)"}}/>
-   {([0,1] as const).map(i=>{const [a,b]=bounds(i);return <button key={i} type="button" role="slider" className="ai-range-thumb" aria-label={i===0?label+" minimum":label+" maximum"} aria-valuemin={a} aria-valuemax={b} aria-valuenow={values[i]} aria-valuetext={format(values[i])} data-active={active===i} style={{left:"calc("+pos(values[i])+"% + "+shift(i)+"px)",zIndex:last===i?3:2}} onPointerDown={e=>down(e,i)} onPointerMove={move} onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release} onKeyDown={e=>keys(e,i)}><span className="ai-range-bubble" aria-hidden="true">{format(values[i])}</span></button>})}
+   {([0,1] as const).map(i=>{const [a,b]=bounds(i);return <button key={i} type="button" role="slider" className="ai-range-thumb" aria-label={i===0?label+" minimum":label+" maximum"} aria-valuemin={a} aria-valuemax={b} aria-valuenow={values[i]} aria-valuetext={format(values[i])} data-active={active===i} style={{left:"calc("+pos(values[i])+"% + "+shift(i)+"px)",zIndex:last===i?3:2}} {...gesture.bind(i)} onKeyDown={e=>keys(e,i)}><span className="ai-range-bubble" aria-hidden="true">{format(values[i])}</span></button>})}
   </div>
   <div className="ai-range-ticks" aria-hidden="true">{[0,.25,.5,.75,1].map(t=><span key={t}>{format(round(min+span*t))}</span>)}</div>
  </div>
@@ -86,8 +90,9 @@ export function VariableTypography({text,minWeight=200,maxWeight=800,radius=84,f
  const root=useRef<HTMLDivElement>(null),cells=useRef<(HTMLSpanElement|null)[]>([]),[pointer,setPointer]=useState<number|null>(null),[focus,setFocus]=useState<number|null>(null),[centers,setCenters]=useState<number[]>([]),reduced=useReducedMotion();
  const lower=clamp(Math.min(minWeight,maxWeight),1,1000),upper=clamp(Math.max(minWeight,maxWeight),lower,1000);
  useEffect(()=>{const el=root.current;if(!el)return;const measure=()=>{const r=el.getBoundingClientRect();setCenters(cells.current.slice(0,letters.length).map(c=>{const b=c?.getBoundingClientRect();return b?b.left+b.width/2-r.left:0}))};const ro=new ResizeObserver(measure);ro.observe(el);for(const c of cells.current)if(c)ro.observe(c);measure();return()=>ro.disconnect()},[text,fontFamily,fontSize,letterGap]);
- const targets=letters.map((_,i)=>{const x=focus===null?pointer:centers[focus]??null;return x===null||reduced?lower:lower+(upper-lower)*Math.exp(-.5*((x-(centers[i]??0))/Math.max(1,radius*.45))**2)});
- const weights=useSpringVector(targets,config);
+ const focal=focus===null?pointer:centers[focus]??null;
+ const {weights:near}=useProximity(letters.map((_,i)=>centers[i]??0),reduced?null:focal,{radius,spread:.45});
+ const weights=useSpringVector(near.map(weight=>lower+(upper-lower)*weight),config);
  return <div ref={root} className={"ai-root ai-type "+className} style={{...style,fontFamily,fontSize,columnGap:letterGap}} aria-label={label+": "+text} role="group" tabIndex={0} data-text={text} onPointerMove={e=>{if(e.pointerType==="touch")return;setFocus(null);setPointer(e.clientX-e.currentTarget.getBoundingClientRect().left)}} onPointerLeave={()=>setPointer(null)} onBlur={()=>setFocus(null)} onKeyDown={e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();setFocus(n=>clamp((n??(e.key==="ArrowRight"?-1:letters.length))+(e.key==="ArrowRight"?1:-1),0,letters.length-1))}else if(e.key==="Escape"){setFocus(null);setPointer(null)}}}>
  {letters.map((c,i)=>{const weight=clamp(weights[i]??lower,lower,upper);return <span ref={el=>{cells.current[i]=el}} className="ai-type-cell" key={i} aria-hidden="true" data-weight={Math.round(weight)}><span className="ai-type-measure" style={{fontWeight:upper,fontVariationSettings:'"wght" '+upper}}>{c===" "?"\u00a0":c}</span><span className="ai-type-letter" style={{fontWeight:weight,fontVariationSettings:'"wght" '+weight}}>{c===" "?"\u00a0":c}</span>{showWeights&&<span className="ai-type-weight"><i style={{width:(weight-lower)/Math.max(1,upper-lower)*100+"%"}}/>{Math.round(weight)}</span>}</span>})}
  </div>

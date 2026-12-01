@@ -1,9 +1,10 @@
 "use client";
-import {useEffect,useId,useRef,useState,useMemo} from "react";
+import {useEffect,useId,useRef,useState,useMemo,useSyncExternalStore} from "react";
 import type {CSSProperties,ReactNode,PointerEvent as PE,KeyboardEvent as KE} from "react";
 import {useReducedMotion} from "motion/react";
 import {useSpringVector} from "./PhysicsMotion";
-import {springStep,springSettled,type SpringConfig,type SpringState} from "./spring-physics";
+import type {SpringConfig} from "./spring-physics";
+import {useElasticDrag} from "./hooks/useElasticDrag";
 import {DataReadout} from "./DataReadout";
 import "./signature-studies.css";
 type Styled={className?:string;style?:CSSProperties};
@@ -113,19 +114,20 @@ export function IntelligentConnectors({nodes,links,onNodeMove,onConnect,width=52
 export type MomentumHandoffProps=Styled&{expanded:boolean;onExpandedChange:(expanded:boolean)=>void;title:ReactNode;subtitle?:ReactNode;artwork:ReactNode;children?:ReactNode;spring?:SpringConfig;label?:string};
 /** One integrator handles drag and release. Initial release velocity is carried into expansion. */
 export function MomentumHandoff({expanded,onExpandedChange,title,subtitle,artwork,children,spring:config={stiffness:180,damping:20,mass:1},label="Reading queue",className="",style}:MomentumHandoffProps){
- const root=useRef<HTMLDivElement>(null),[size,setSize]=useState(380),state=useRef<SpringState>({position:expanded?1:0,velocity:0}),[pose,setPose]=useState(state.current),frame=useRef(0),drag=useRef<{id:number;y:number;p:number;lastY:number;time:number;v:number;moved:boolean}|null>(null),still=useReducedMotion(),[held,setHeld]=useState(false);
+ const root=useRef<HTMLDivElement>(null),[size,setSize]=useState(380);
  const nextTarget=expanded?1:0,travel=108;
- function paint(s:SpringState){state.current=s;setPose(s)}
- function stop(){cancelAnimationFrame(frame.current);frame.current=0}
- function settle(target:number,velocity=state.current.velocity){stop();state.current.velocity=velocity;if(still){paint({position:target,velocity:0});return}let last=performance.now();const tick=(now:number)=>{const s=springStep(state.current,target,Math.min(.05,(now-last)/1000),config);last=now;if(springSettled(s,target)){paint({position:target,velocity:0});frame.current=0}else{paint(s);frame.current=requestAnimationFrame(tick)}};frame.current=requestAnimationFrame(tick)}
- useEffect(()=>{if(!drag.current)settle(nextTarget);return stop},[nextTarget,still,config.stiffness,config.damping,config.mass]);
+ const drag=useElasticDrag<HTMLButtonElement>({
+  target:nextTarget,spring:config,bounds:[0,1],axis:"y",unitsPerPixel:-1/travel,
+  resistance:.24,projectionSeconds:.16,velocityLimit:7,smoothing:.45,idleMs:110,maxStep:.05,
+  onPress:e=>{e.preventDefault();e.currentTarget.focus()},
+  resolveTarget:({projected,sample})=>sample.maxDelta.y>3?Number(projected>.5):1-nextTarget,
+  onTargetChange:to=>onExpandedChange(!!to),
+ });
+ const pose=useSyncExternalStore(drag.spring.subscribe,drag.spring.get,drag.spring.get),held=drag.held;
  useEffect(()=>{const el=root.current;if(!el)return;const ro=new ResizeObserver(()=>setSize(el.clientWidth));ro.observe(el);setSize(el.clientWidth);return()=>ro.disconnect()},[]);
- function down(e:PE<HTMLButtonElement>){if(!e.isPrimary||e.button!==0)return;e.preventDefault();e.currentTarget.focus();stop();drag.current={id:e.pointerId,y:e.clientY,p:state.current.position,lastY:e.clientY,time:performance.now(),v:0,moved:false};setHeld(true);e.currentTarget.setPointerCapture(e.pointerId)}
- function move(e:PE<HTMLButtonElement>){const d=drag.current;if(d?.id!==e.pointerId)return;if(Math.abs(e.clientY-d.y)>3)d.moved=true;const now=performance.now(),v=(d.lastY-e.clientY)/travel/Math.max(.008,(now-d.time)/1000);d.v=.55*d.v+.45*v;d.lastY=e.clientY;d.time=now;const raw=d.p+(d.y-e.clientY)/travel;paint({position:raw<0?raw*.24:raw>1?1+(raw-1)*.24:raw,velocity:d.v})}
- function end(e:PE<HTMLButtonElement>,cancel=false){const d=drag.current;if(d?.id!==e.pointerId)return;drag.current=null;setHeld(false);const v=cancel||performance.now()-d.time>110?0:clamp(d.v,-7,7),to=cancel?nextTarget:d.moved?Number(state.current.position+v*.16>.5):1-nextTarget;onExpandedChange(!!to);settle(to,v)}
  const t=clamp(pose.position),width=mix(Math.min(118,size*.35),Math.min(300,size*.82),t),height=mix(72,196,t),top=mix(153,22,t)+(t-pose.position)*travel;
  return <section className={"sig-root sig-momentum "+className} style={style} data-progress={pose.position.toFixed(4)} data-velocity={pose.velocity.toFixed(4)} data-held={held}><header className="sig-header"><b>{label}</b><span>{Math.round(pose.velocity*travel)} px/s</span></header><div className="sig-momentum-body" ref={root}><div className="sig-momentum-target"/><div className="sig-queue-ghosts" aria-hidden="true"><i/><i/><i/></div><div className="sig-momentum-card" style={{width,height,top,left:"50%",transform:"translateX(-50%)",borderRadius:mix(7,10,t)}}>
- <button type="button" className="sig-momentum-grab" aria-label={expanded?"Collapse card":"Expand card"} aria-expanded={expanded} onPointerDown={down} onPointerMove={move} onPointerUp={e=>end(e)} onPointerCancel={e=>end(e,true)} onLostPointerCapture={e=>end(e,true)} onClick={e=>{if(e.detail===0)onExpandedChange(!expanded)}}><span className="sig-momentum-art" style={{height:mix(38,131,t)}}>{artwork}</span><span className="sig-momentum-title">{title}</span>{subtitle&&<small style={{opacity:t}}>{subtitle}</small>}</button>{children&&<div inert={!expanded} style={{opacity:t}}>{children}</div>}</div></div></section>
+ <button type="button" className="sig-momentum-grab" aria-label={expanded?"Collapse card":"Expand card"} aria-expanded={expanded} {...drag.bind} onClick={e=>{if(e.detail===0)onExpandedChange(!expanded)}}><span className="sig-momentum-art" style={{height:mix(38,131,t)}}>{artwork}</span><span className="sig-momentum-title">{title}</span>{subtitle&&<small style={{opacity:t}}>{subtitle}</small>}</button>{children&&<div inert={!expanded} style={{opacity:t}}>{children}</div>}</div></div></section>
 }
 
 export type FittedStroke={kind:"line"|"circle"|"rectangle"|"freeform";points:StudyPoint[];original:StudyPoint[];error:number};

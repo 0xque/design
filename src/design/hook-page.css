@@ -1,0 +1,76 @@
+.hooks-page {
+  max-width: 1010px;
+  margin-inline: auto;
+  padding: 48px 24px 72px;
+  display: grid;
+  grid-template-columns: minmax(135px, 172px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 74px);
+}
+.hooks-index { display: grid; gap: 2px; position: sticky; top: 72px; }
+.hooks-index a {
+  display: block;
+  border-left: 1px solid var(--gallery-border);
+  padding: 9px 12px;
+  font: 12px/1.2 var(--font-family-mono, monospace);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+.hooks-index a:hover, .hooks-index a[aria-current=page] { color: var(--color-text-primary); border-color: currentColor; }
+.hook-detail { min-width: 0; scroll-margin-top: 56px; }
+.hook-detail-header { margin-block-end: 25px; }
+.hook-detail h1 {
+  font-size: clamp(29px, 5vw, 46px);
+  line-height: 1.04;
+  font-weight: 620;
+  letter-spacing: -.055em;
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+.hook-detail p { color: var(--color-text-secondary); font-size: 13px; line-height: 1.55; max-width: 68ch; margin: 8px 0; }
+.hook-detail-header p { font-size: 15px; }
+.hook-demo { border: 1px solid var(--gallery-border); border-radius: 10px; overflow: clip; }
+.hook-demo-bar, .hook-source-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 11px; flex-wrap: wrap; }
+.hook-demo-switch { display: flex; gap: 3px; flex-wrap: wrap; }
+.hook-demo-switch button, .hook-motion-select select, .hook-source button, .hook-source select, .hooks-theme {
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: var(--color-text-secondary);
+  background: var(--color-surface-canvas);
+  cursor: pointer;
+  font: 500 12px/1.4 var(--font-family-sans, system-ui);
+  padding: 4px 8px;
+}
+.hook-demo-switch button[aria-pressed=true], .hook-demo-switch button:hover, .hook-source button:hover, .hooks-theme:hover {
+  color: var(--color-text-primary);
+  background: var(--color-control-hover);
+}
+.hook-motion-select, .hook-source label { font-size: 12px; color: var(--color-text-secondary); }
+.hook-motion-select select, .hook-source select { border-color: var(--gallery-border); margin-left: 5px; }
+.hook-stage { display: grid; place-items: center; min-height: 248px; padding: 20px 18px; background: var(--gallery-stage); border-block: 1px solid var(--gallery-border); }
+.hook-detail .hook-key-hint { margin: 0; padding: 9px 12px; font-size: 11px; }
+.hook-doc-section { margin-block-start: 28px; padding-block-start: 20px; border-top: 1px solid var(--gallery-border); }
+.hook-doc-section h2 { font-size: 17px; font-weight: 620; letter-spacing: -.015em; margin: 0 0 9px; }
+.hook-doc-section h3 { font-size: 13px; font-weight: 600; margin: 20px 0 8px; }
+.hook-doc-section a { color: var(--color-text-primary); text-underline-offset: .16em; }
+.hook-doc-section code { font: 11px/1.6 var(--font-family-mono, monospace); }
+.hook-install, .hook-source { margin-top: 7px; border: 1px solid var(--gallery-border); border-radius: 6px; padding: 8px 10px; }
+.hook-install summary, .hook-source summary { font-size: 12px; cursor: pointer; }
+.hook-source-bar { justify-content: flex-start; padding-inline: 0; }
+.hook-source-bar label, .hook-source-bar select { max-width: 100%; }
+.hook-source-bar a, .hook-source-bar span { font-size: 12px; }
+.hook-source button:disabled { opacity: .5; cursor: default; }
+.hook-detail pre { max-height: 24rem; overflow: auto; margin: 8px 0; padding: 9px; border-radius: 4px; background: var(--gallery-stage); border: 1px solid var(--gallery-border); }
+.hook-detail .hook-licence { font-size: 11px; }
+.hook-api { margin: 11px 0; }
+.hook-api > div { display: grid; grid-template-columns: minmax(105px, 1fr) minmax(0, 2fr); gap: 8px; padding: 8px 0; border-top: 1px solid var(--gallery-border); }
+.hook-api dt { overflow-wrap: anywhere; }
+.hook-api dd { margin: 0; font-size: 13px; color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.hook-api dd span { display: block; font-size: 11px; margin-top: 3px; }
+.hook-api dd p { margin: 3px 0 0; }
+@media (max-width: 740px) {
+  .hooks-page { grid-template-columns: minmax(0,1fr); gap: 22px; padding: 20px 14px 42px; }
+  .hooks-index { display: flex; flex-wrap: wrap; position: static; }
+  .hooks-index a { border-left: 0; border-bottom: 1px solid var(--gallery-border); padding: 7px; }
+  .hook-stage { min-height: 220px; }
+}

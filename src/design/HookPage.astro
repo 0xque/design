@@ -1,0 +1,111 @@
+---
+import "../styles/app.css";
+import "../library/tokens.css";
+import "./library.css";
+import "./gallery.css";
+import "./hook-page.css";
+import {HookDemo} from "./HookDemo";
+import {HookSource} from "./HookSource";
+import {hooks, type HookPageData} from "./hook-docs";
+
+interface Props { hook: HookPageData }
+const {hook} = Astro.props;
+const title = `${hook.name} · Querencia Hooks`;
+const install = [
+  'QUERENCIA_SRC=/path/to/design/public/library',
+  ...hook.example.files.map(file =>
+    `install -D "$QUERENCIA_SRC/${file}" "src/querencia/${file}"`
+  ),
+].join("\n");
+const path = hook.entry.replace(/\.ts$/, "");
+const examplePath = hook.example.entry.replace(/\.tsx$/, "");
+const exampleExport = hook.example.exports[0];
+const usage = `import { ${exampleExport} } from "./querencia/${examplePath}";
+
+export default function Example() {
+  return <${exampleExport} />;
+}`;
+---
+<!doctype html>
+<html lang="en" class="dark" data-gallery-theme="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="description" content={hook.summary}/>
+  <link rel="icon" href="/library-icon.svg"/>
+  <title>{title}</title>
+  <script is:inline>
+    try {
+      if (localStorage.getItem("design-theme") === "light") {
+        document.documentElement.dataset.galleryTheme = "light";
+        document.documentElement.classList.remove("dark");
+      }
+    } catch {}
+  </script>
+</head>
+<body class="gallery-page">
+  <a class="gallery-skip" href="#hook-detail">Skip to hook</a>
+  <header class="gallery-header">
+    <a class="gallery-home" href="/" aria-label="Design home"><svg width="21" height="21" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M40 32H176V80H88Q80 80 88 88V176H32V40Q32 32 40 32Z"/><rect x="108" y="108" width="116" height="116" rx="8"/></svg><span>design.</span></a>
+    <button class="hooks-theme" id="hooks-theme" type="button" hidden>Light mode</button>
+  </header>
+  <nav class="discipline-nav" aria-label="Library">
+    <div class="discipline-nav-inner"><a href="/">Gallery</a><a href="/hooks/" aria-current="location">Hooks</a></div>
+  </nav>
+  <main class="hooks-page">
+    <nav class="hooks-index" aria-label="Motion hooks">
+      {hooks.map(item => <a href={item.docs} aria-current={item.name === hook.name ? "page" : undefined}>{item.name}</a>)}
+    </nav>
+    <article class="hook-detail" id="hook-detail">
+      <header class="hook-detail-header">
+        <h1>{hook.name}</h1>
+        <p>{hook.summary}</p>
+      </header>
+      <HookDemo name={hook.name} labels={hook.examples} keys={hook.keys} client:load/>
+      <section class="hook-doc-section">
+        <h2>Use with React</h2>
+        <p>Copy the source files into a React 19 project. Keep their relative paths. For the hook alone, the <a href="/library/registry.json">source registry</a> lists the files under <code>hooks[].files</code>.</p>
+        <details class="hook-install">
+          <summary>Copy files for both examples</summary>
+          <p>Run these commands from your React project and set <code>QUERENCIA_SRC</code> to the checkout’s copy-source directory.</p>
+          <pre tabindex="0"><code>{install}</code></pre>
+          <p>Render an example from a file under <code>src/</code>.</p>
+          <pre tabindex="0"><code>{usage}</code></pre>
+          <p>Import <code>{hook.name}</code> from <code>{`./querencia/${path}`}</code> for your own markup.</p>
+        </details>
+        <HookSource files={hook.example.files} client:load/>
+        <p class="hook-licence">Source is AGPL-3.0. <a href="/library/LICENSE">License</a> · <a href="/library/UPSTREAM-NOTICE.md">Upstream notice</a></p>
+      </section>
+      <section class="hook-doc-section">
+        <h2>API</h2>
+        <pre tabindex="0"><code>{hook.signature}</code></pre>
+        <dl class="hook-api">
+          {hook.options.map(([name, type, fallback, description]) =>
+            <div><dt><code>{name}</code></dt><dd><code>{type}</code><span>Default <code>{fallback}</code></span><p>{description}</p></dd></div>
+          )}
+        </dl>
+        <h3>Returns</h3>
+        <dl class="hook-api">
+          {hook.methods.map(([name, description]) => <div><dt><code>{name}</code></dt><dd>{description}</dd></div>)}
+        </dl>
+        <p>{hook.preference}</p>
+      </section>
+    </article>
+  </main>
+  <script>
+    const button = document.querySelector<HTMLButtonElement>("#hooks-theme");
+    const html = document.documentElement;
+    if (button) {
+      function label() { if (button) button.textContent = html.classList.contains("dark") ? "Light mode" : "Dark mode"; }
+      label();
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const dark = html.classList.toggle("dark");
+        html.dataset.galleryTheme = dark ? "dark" : "light";
+        try { localStorage.setItem("design-theme", dark ? "dark" : "light"); } catch {}
+        label();
+      });
+    }
+  </script>
+</body>
+</html>
